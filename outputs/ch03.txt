@@ -1,0 +1,355 @@
+### ch03 | 2026-11-15 22:32 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+--- cell 2: # Compute correlation of levels
+Correlation of levels:  0.9042234578692562
+Correlation of changes:  0.047683307302687744
+--- cell 3: levels.plot(subplots=True, title=['US online retail sales (million USD)', 'CO2 (ppm)'],
+[figure fig-1.pdf]
+--- cell 4: # Import the statsmodels module
+The correlation between x and y is -0.89
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.785
+Model:                            OLS   Adj. R-squared:                  0.785
+Method:                 Least Squares   F-statistic:                     9314.
+Date:                Sun, 15 Nov 2026   Prob (F-statistic):               0.00
+Time:                        22:32:45   Log-Likelihood:                -20291.
+No. Observations:                2557   AIC:                         4.059e+04
+Df Residuals:                    2555   BIC:                         4.060e+04
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const       1.039e+04     17.468    594.893      0.000    1.04e+04    1.04e+04
+x           -156.1759      1.618    -96.508      0.000    -159.349    -153.003
+==============================================================================
+Omnibus:                        6.019   Durbin-Watson:                   0.387
+Prob(Omnibus):                  0.049   Jarque-Bera (JB):                6.076
+Skew:                           0.112   Prob(JB):                       0.0479
+Kurtosis:                       2.919   Cond. No.                         14.1
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+--- cell 5: # Simulate a series with positive and one with negative autocorrelation
+[figure fig-2.pdf]
+--- cell 6: # Monthly US natural gas consumption (billion cubic feet)
+[1.   0.81 0.52 0.25 0.13 0.12 0.12 0.11 0.12 0.24 0.51 0.78 0.9  0.74
+ 0.47 0.22 0.1  0.09 0.09 0.08 0.09 0.21 0.46 0.72 0.82]
+[figure fig-3.pdf]
+--- cell 7: np.random.seed(42)
+[figure fig-4.pdf]
+[figure fig-5.pdf]
+--- cell 8: from statsmodels.tsa.stattools import adfuller
+0.2360087585221325
+--- cell 9: # Transforming a random walk into a stationary series
+[figure fig-6.pdf]
+--- cell 10: # Transforming Nonstationary Series Into Stationary Series
+[figure fig-7.pdf]
+--- cell 11: # Transforming Nonstationary Series Into Stationary Series
+[figure fig-8.pdf]
+--- cell 12: results = adfuller(brent, result_object=True)
+ADFullerResult
+ADF Statistic: -2.12137
+P-value: 0.23601
+Used Lag: 16
+Nobs: 4030
+Critical Values: {'1%': np.float64(-3.431973689863888), '5%': np.float64(-2.862257457341372), '10%': np.float64(-2.5671519099310998)}
+
+--- cell 13: from statsmodels.tsa.stattools import kpss
+KPSS p-value, price:  0.01
+KPSS p-value, change: 0.1
+ADF p-value, change:  1.4916052478293553e-27
+/tmp/ipykernel_74019/2202329771.py:4: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+  print('KPSS p-value, price: ', kpss(brent, regression='c', nlags='auto', result_object=True).pvalue)
+/tmp/ipykernel_74019/2202329771.py:5: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+  print('KPSS p-value, change:', kpss(change, regression='c', nlags='auto', result_object=True).pvalue)
+--- cell 14: # Import the module for simulating data
+[figure fig-9.pdf]
+--- cell 15: # Import the plot_acf module from statsmodels
+[figure fig-10.pdf]
+--- cell 16: from statsmodels.tsa.arima.model import ARIMA
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                 1000
+Model:                 ARIMA(1, 0, 0)   Log Likelihood               -1398.152
+Date:                Sun, 15 Nov 2026   AIC                           2802.303
+Time:                        22:32:46   BIC                           2817.027
+Sample:                             0   HQIC                          2807.899
+                               - 1000                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.1955      0.307      0.638      0.524      -0.406       0.797
+ar.L1          0.8988      0.014     63.843      0.000       0.871       0.926
+sigma2         0.9577      0.042     22.660      0.000       0.875       1.041
+===================================================================================
+Ljung-Box (L1) (Q):                   0.04   Jarque-Bera (JB):                 2.51
+Prob(Q):                              0.84   Prob(JB):                         0.29
+Heteroskedasticity (H):               1.02   Skew:                             0.12
+Prob(H) (two-sided):                  0.87   Kurtosis:                         3.07
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 17: # Import the modules for simulating data and for plotting the PACF
+[figure fig-11.pdf]
+[figure fig-12.pdf]
+--- cell 18: mod = ARIMA(simulated_data_2, order=(2,0,0))
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                 5000
+Model:                 ARIMA(2, 0, 0)   Log Likelihood               -7144.423
+Date:                Sun, 15 Nov 2026   AIC                          14296.846
+Time:                        22:32:46   BIC                          14322.915
+Sample:                             0   HQIC                         14305.983
+                               - 5000                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -0.0975      0.122     -0.797      0.426      -0.337       0.142
+ar.L1          0.5892      0.014     43.255      0.000       0.562       0.616
+ar.L2          0.2941      0.014     21.712      0.000       0.268       0.321
+sigma2         1.0197      0.020     50.090      0.000       0.980       1.060
+===================================================================================
+Ljung-Box (L1) (Q):                   0.15   Jarque-Bera (JB):                 0.23
+Prob(Q):                              0.70   Prob(JB):                         0.89
+Heteroskedasticity (H):               0.92   Skew:                             0.02
+Prob(H) (two-sided):                  0.08   Kurtosis:                         3.01
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 19: # Fit the data to an AR(p) for p = 0,...,6, and save the BIC
+[figure fig-13.pdf]
+--- cell 20: np.random.seed(42)
+[figure fig-14.pdf]
+--- cell 21: mod = ARIMA(simulated_data, order=(0,0,1))
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                 1000
+Model:                 ARIMA(0, 0, 1)   Log Likelihood               -1397.538
+Date:                Sun, 15 Nov 2026   AIC                           2801.076
+Time:                        22:32:47   BIC                           2815.799
+Sample:                             0   HQIC                          2806.672
+                               - 1000                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0292      0.047      0.624      0.532      -0.062       0.121
+ma.L1          0.5040      0.027     18.340      0.000       0.450       0.558
+sigma2         0.9578      0.042     22.610      0.000       0.875       1.041
+===================================================================================
+Ljung-Box (L1) (Q):                   0.13   Jarque-Bera (JB):                 2.48
+Prob(Q):                              0.72   Prob(JB):                         0.29
+Heteroskedasticity (H):               1.02   Skew:                             0.12
+Prob(H) (two-sided):                  0.88   Kurtosis:                         3.07
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 22: # Yearly average temperature in Helsinki
+[figure fig-15.pdf]
+The p-value for the ADF test is  0.002834397970193476
+The p-value for the KPSS test is  0.01
+/tmp/ipykernel_74019/3720549540.py:9: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+  kpss(temp_hel, regression='c', nlags='auto', result_object=True).pvalue)
+--- cell 23: # Import the modules for plotting the sample ACF and PACF
+[figure fig-16.pdf]
+--- cell 24: # Import the module for estimating an ARIMA model
+The AIC for an AR(1) is:  241.83524920856962
+The AIC for an AR(2) is:  242.55685091589007
+The AIC for an ARMA(1,1) is:  225.96295125668703
+--- cell 25: # Fit an ARMA(1,1) to the yearly changes, with a drift, and forecast 30 years
+[figure fig-17.pdf]
+7.341632010126464 [5.55761974 9.12564428]
+6.739821768096414
+
+### 2026-11-15 22:32 | arm64 | Python 3.13.7 | in exercises/ch03
+$ ../../.venv/bin/python solution.py
+daily load         ADF p-value: 0.0330   KPSS p-value: 0.10
+weekly difference  ADF p-value: 0.0000   KPSS p-value: 0.10
+ACF at lag  1: 0.96
+ACF at lag  6: 0.87
+ACF at lag  7: 0.88
+ACF at lag  8: 0.85
+ACF at lag 14: 0.83
+ACF at lag 30: 0.69
+ACF at lag 60: 0.37
+[exit 0]
+
+### ch03 | 2026-12-03 18:20 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+--- cell 2: # Compute correlation of levels
+Correlation of levels:  0.9042234578692562
+Correlation of changes:  0.047683307302687744
+--- cell 3: levels.plot(subplots=True,
+[figure fig-1.pdf]
+--- cell 4: # Import the statsmodels module
+The correlation between x and y is -0.89
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.785
+Model:                            OLS   Adj. R-squared:                  0.785
+Method:                 Least Squares   F-statistic:                     9314.
+Date:                Thu, 03 Dec 2026   Prob (F-statistic):               0.00
+Time:                        18:20:03   Log-Likelihood:                -20291.
+No. Observations:                2557   AIC:                         4.059e+04
+Df Residuals:                    2555   BIC:                         4.060e+04
+Df Model:                           1                                         
+Covariance Type:            nonrobust                                         
+==============================================================================
+                 coef    std err          t      P>|t|      [0.025      0.975]
+------------------------------------------------------------------------------
+const       1.039e+04     17.468    594.893      0.000    1.04e+04    1.04e+04
+x           -156.1759      1.618    -96.508      0.000    -159.349    -153.003
+==============================================================================
+Omnibus:                        6.019   Durbin-Watson:                   0.387
+Prob(Omnibus):                  0.049   Jarque-Bera (JB):                6.076
+Skew:                           0.112   Prob(JB):                       0.0479
+Kurtosis:                       2.919   Cond. No.                         14.1
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+--- cell 5: # Simulate a series with positive and one with negative autocorrelation
+[figure fig-2.pdf]
+--- cell 6: # Monthly US natural gas consumption (billion cubic feet)
+[1.   0.81 0.52 0.25 0.13 0.12 0.12 0.11 0.12 0.24 0.51 0.78 0.9  0.74
+ 0.47 0.22 0.1  0.09 0.09 0.08 0.09 0.21 0.46 0.72 0.82]
+[figure fig-3.pdf]
+--- cell 7: np.random.seed(42)
+[figure fig-4.pdf]
+[figure fig-5.pdf]
+--- cell 8: from statsmodels.tsa.stattools import adfuller
+0.2360087585221325
+--- cell 9: # Transforming a random walk into a stationary series
+[figure fig-6.pdf]
+--- cell 10: # Transforming Nonstationary Series Into Stationary Series
+[figure fig-7.pdf]
+--- cell 11: # Transforming Nonstationary Series Into Stationary Series
+[figure fig-8.pdf]
+--- cell 12: results = adfuller(brent, result_object=True)
+ADFullerResult
+ADF Statistic: -2.12137
+P-value: 0.23601
+Used Lag: 16
+Nobs: 4030
+Critical Values: {'1%': np.float64(-3.431973689863888), '5%': np.float64(-2.862257457341372), '10%': np.float64(-2.5671519099310998)}
+
+--- cell 13: from statsmodels.tsa.stattools import kpss
+KPSS p-value, price:  0.01
+KPSS p-value, change: 0.1
+ADF p-value, change:  1.4916052478293553e-27
+/tmp/ipykernel_55842/4259518069.py:5: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+  kpss(brent, regression='c', nlags='auto', result_object=True).pvalue)
+/tmp/ipykernel_55842/4259518069.py:7: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is greater than the p-value returned.
+  kpss(change, regression='c', nlags='auto', result_object=True).pvalue)
+--- cell 14: # Import the module for simulating data
+[figure fig-9.pdf]
+--- cell 15: # Import the plot_acf module from statsmodels
+[figure fig-10.pdf]
+--- cell 16: from statsmodels.tsa.arima.model import ARIMA
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                 1000
+Model:                 ARIMA(1, 0, 0)   Log Likelihood               -1398.152
+Date:                Thu, 03 Dec 2026   AIC                           2802.303
+Time:                        18:20:03   BIC                           2817.027
+Sample:                             0   HQIC                          2807.899
+                               - 1000                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.1955      0.307      0.638      0.524      -0.406       0.797
+ar.L1          0.8988      0.014     63.843      0.000       0.871       0.926
+sigma2         0.9577      0.042     22.660      0.000       0.875       1.041
+===================================================================================
+Ljung-Box (L1) (Q):                   0.04   Jarque-Bera (JB):                 2.51
+Prob(Q):                              0.84   Prob(JB):                         0.29
+Heteroskedasticity (H):               1.02   Skew:                             0.12
+Prob(H) (two-sided):                  0.87   Kurtosis:                         3.07
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 17: # Import the modules for simulating data and for plotting the PACF
+[figure fig-11.pdf]
+[figure fig-12.pdf]
+--- cell 18: mod = ARIMA(simulated_data_2, order=(2,0,0))
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                 5000
+Model:                 ARIMA(2, 0, 0)   Log Likelihood               -7144.423
+Date:                Thu, 03 Dec 2026   AIC                          14296.846
+Time:                        18:20:04   BIC                          14322.915
+Sample:                             0   HQIC                         14305.983
+                               - 5000                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -0.0975      0.122     -0.797      0.426      -0.337       0.142
+ar.L1          0.5892      0.014     43.255      0.000       0.562       0.616
+ar.L2          0.2941      0.014     21.712      0.000       0.268       0.321
+sigma2         1.0197      0.020     50.090      0.000       0.980       1.060
+===================================================================================
+Ljung-Box (L1) (Q):                   0.15   Jarque-Bera (JB):                 0.23
+Prob(Q):                              0.70   Prob(JB):                         0.89
+Heteroskedasticity (H):               0.92   Skew:                             0.02
+Prob(H) (two-sided):                  0.08   Kurtosis:                         3.01
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 19: # Fit the data to an AR(p) for p = 0,...,6, and save the BIC
+[figure fig-13.pdf]
+--- cell 20: np.random.seed(42)
+[figure fig-14.pdf]
+--- cell 21: mod = ARIMA(simulated_data, order=(0,0,1))
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                 1000
+Model:                 ARIMA(0, 0, 1)   Log Likelihood               -1397.538
+Date:                Thu, 03 Dec 2026   AIC                           2801.076
+Time:                        18:20:05   BIC                           2815.799
+Sample:                             0   HQIC                          2806.672
+                               - 1000                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0292      0.047      0.624      0.532      -0.062       0.121
+ma.L1          0.5040      0.027     18.340      0.000       0.450       0.558
+sigma2         0.9578      0.042     22.610      0.000       0.875       1.041
+===================================================================================
+Ljung-Box (L1) (Q):                   0.13   Jarque-Bera (JB):                 2.48
+Prob(Q):                              0.72   Prob(JB):                         0.29
+Heteroskedasticity (H):               1.02   Skew:                             0.12
+Prob(H) (two-sided):                  0.88   Kurtosis:                         3.07
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 22: # Yearly average temperature in Helsinki
+[figure fig-15.pdf]
+The p-value for the ADF test is  0.002834397970193476
+The p-value for the KPSS test is  0.01
+/tmp/ipykernel_55842/1918513909.py:10: InterpolationWarning: The test statistic is outside of the range of p-values available in the look-up table. The actual p-value is smaller than the p-value returned.
+  kpss(temp_hel, regression='c', nlags='auto',
+--- cell 23: # Import the modules for plotting the sample ACF and PACF
+[figure fig-16.pdf]
+--- cell 24: # Import the module for estimating an ARIMA model
+The AIC for an AR(1) is:  241.83524920856962
+The AIC for an AR(2) is:  242.55685091589007
+The AIC for an ARMA(1,1) is:  225.96295125668703
+--- cell 25: # Fit an ARMA(1,1) to the yearly changes, with a drift, and forecast 30 years
+[figure fig-17.pdf]
+7.341632010126464 [5.55761974 9.12564428]
+6.739821768096414
+

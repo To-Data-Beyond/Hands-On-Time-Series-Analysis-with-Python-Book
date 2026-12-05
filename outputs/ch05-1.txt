@@ -1,0 +1,502 @@
+### ch05 | 2026-11-16 00:42 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+[figure fig-1.pdf]
+--- cell 2: # Split the data into a train and test set
+[figure fig-2.pdf]
+--- cell 3: from statsmodels.tsa.stattools import adfuller
+ADFullerResult
+ADF Statistic: -1.17115
+P-value: 0.68588
+Used Lag: 16
+Nobs: 631
+Critical Values: {'1%': np.float64(-3.440755866431696), '5%': np.float64(-2.86613130039063), '10%': np.float64(-2.569215089800357)}
+
+--- cell 4: # Calculate the first difference and drop the nans
+1.4139126418577892e-14
+--- cell 5: from statsmodels.tsa.arima_process import arma_generate_sample
+[figure fig-3.pdf]
+--- cell 6: from statsmodels.tsa.arima.model import ARIMA
+--- cell 7: from statsmodels.tsa.arima.model import ARIMA
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                  100
+Model:                 ARIMA(1, 0, 1)   Log Likelihood                 -62.564
+Date:                Mon, 16 Nov 2026   AIC                            133.127
+Time:                        00:37:28   BIC                            143.548
+Sample:                             0   HQIC                           137.345
+                                - 100                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -0.1193      0.099     -1.200      0.230      -0.314       0.076
+ar.L1          0.4334      0.168      2.584      0.010       0.105       0.762
+ma.L1          0.2417      0.185      1.308      0.191      -0.120       0.604
+sigma2         0.2037      0.031      6.575      0.000       0.143       0.264
+===================================================================================
+Ljung-Box (L1) (Q):                   0.00   Jarque-Bera (JB):                 0.62
+Prob(Q):                              0.98   Prob(JB):                         0.73
+Heteroskedasticity (H):               0.96   Skew:                            -0.17
+Prob(H) (two-sided):                  0.91   Kurtosis:                         2.82
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 8: # Daily electricity load of Finland (MW) and daily mean temperature in Helsinki (°C)
+2501 56
+--- cell 9: # ARMA(7,0) without and with the temperature as an exogenous variable
+AIC without temperature: 36540.5
+AIC with temperature:    35958.2
+temperature   -80.2
+dtype: float64
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+--- cell 10: # Forecast the 56 test days with both models
+MAE without temperature: 1307 MW
+MAE with temperature:    743 MW
+--- cell 11: # Plot the ARMAX forecast, its 95% interval and the actual load
+[figure fig-4.pdf]
+--- cell 12: prices = pd.read_csv('../data/energy_prices_daily.csv', index_col='date', parse_dates=True)
+[figure fig-5.pdf]
+--- cell 13: from statsmodels.tsa.stattools import adfuller
+The test statistic: -2.1363647095405205
+The p-value: 0.23014572191577548
+--- cell 14: # Take the first diff
+The test statistic: -14.859853956677032
+The p-value: 1.7258538438210842e-27
+--- cell 15: from statsmodels.tsa.arima.model import ARIMA
+[64.22 64.22 64.22 64.22 64.22]
+--- cell 16: # ARIMA(1,1,1) on the prices: the model takes the difference for us
+[64.22 64.22 64.22 64.22 64.22]
+--- cell 17: # Compare with the naive forecast on the 20 test days
+MAE ARIMA(1,1,1): 1.78
+MAE naive:        1.78
+--- cell 18: from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+[figure fig-6.pdf]
+--- cell 19: # Make PACF plot
+[figure fig-7.pdf]
+--- cell 20: from statsmodels.tsa.arima_process import ArmaProcess
+[figure fig-8.pdf]
+
+--- cell 21: import statsmodels.api as sm
+Sorted by AIC
+   p  q          aic          bic
+0  2  1  4377.552325  4397.309340
+1  2  2  4379.486314  4404.182583
+2  1  2  4383.479459  4403.236474
+3  1  1  4405.139579  4419.957341
+4  2  0  4407.340990  4422.158752
+Sorted by BIC
+   p  q          aic          bic
+0  2  1  4377.552325  4397.309340
+1  1  2  4383.479459  4403.236474
+2  2  2  4379.486314  4404.182583
+3  1  0  4408.874415  4418.752923
+4  1  1  4405.139579  4419.957341
+--- cell 22: # The model with the best p and q found from the previous step
+date
+1940-01-01   -5.154726
+1940-02-01   -3.324870
+1940-03-01   -1.523370
+1940-04-01    0.924033
+1940-05-01    1.230227
+Freq: MS, dtype: float64
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:679: EstimationWarning: Non-stationary starting autoregressive parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+--- cell 23: # The mean absolute error
+1.5459287469858667
+--- cell 24: # Create the 4 diagnostic plots
+[figure fig-9.pdf]
+--- cell 25: # Summary statistics
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:            temperature   No. Observations:                 1032
+Model:               SARIMAX(2, 0, 1)   Log Likelihood               -2184.776
+Date:                Mon, 16 Nov 2026   AIC                           4377.552
+Time:                        00:37:32   BIC                           4397.309
+Sample:                    01-01-1940   HQIC                          4385.050
+                         - 12-01-2025                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+ar.L1          1.3312      0.027     49.385      0.000       1.278       1.384
+ar.L2         -0.3331      0.027    -12.535      0.000      -0.385      -0.281
+ma.L1         -0.9755      0.011    -89.971      0.000      -0.997      -0.954
+sigma2         4.0350      0.133     30.254      0.000       3.774       4.296
+===================================================================================
+Ljung-Box (L1) (Q):                   0.02   Jarque-Bera (JB):               171.30
+Prob(Q):                              0.88   Prob(JB):                         0.00
+Heteroskedasticity (H):               1.09   Skew:                            -0.53
+Prob(H) (two-sided):                  0.45   Kurtosis:                         4.69
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 26: co2 = pd.read_csv('../data/world_co2_emissions.csv', index_col='year')['co2_mt']
+[figure fig-10.pdf]
+--- cell 27: from statsmodels.tsa.stattools import adfuller
+The test statistic: 0.08240071062352944
+The p-value: 0.9648387631437253
+--- cell 28: co2_diff = co2.diff()
+[figure fig-11.pdf]
+The test statistic: -3.0479349999182843
+The p-value: 0.03065394121760236
+--- cell 29: from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+[figure fig-12.pdf]
+--- cell 30: order_aic_bic = []
+Models sorted by AIC
+   p  q          aic          bic
+0  0  0  1125.384160  1129.965079
+1  0  1  1127.384100  1134.255478
+2  1  0  1127.391011  1134.262390
+3  0  2  1129.249961  1138.411799
+4  2  0  1129.252381  1138.414219
+Models sorted by BIC
+   p  q          aic          bic
+0  0  0  1125.384160  1129.965079
+1  0  1  1127.384100  1134.255478
+2  1  0  1127.391011  1134.262390
+3  0  2  1129.249961  1138.411799
+4  2  0  1129.252381  1138.414219
+--- cell 31: # Create and fit model
+[figure fig-13.pdf]
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                 co2_mt   No. Observations:                   74
+Model:               SARIMAX(0, 1, 0)   Log Likelihood                -560.692
+Date:                Mon, 16 Nov 2026   AIC                           1125.384
+Time:                        00:37:33   BIC                           1129.965
+Sample:                    12-31-1950   HQIC                          1127.210
+                         - 12-31-2023                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+intercept    436.4565     65.400      6.674      0.000     308.275     564.639
+sigma2      2.747e+05   2.49e+04     11.014      0.000    2.26e+05    3.24e+05
+===================================================================================
+Ljung-Box (L1) (Q):                   0.00   Jarque-Bera (JB):               104.87
+Prob(Q):                              0.99   Prob(JB):                         0.00
+Heteroskedasticity (H):               7.40   Skew:                            -0.95
+Prob(H) (two-sided):                  0.00   Kurtosis:                         8.55
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 32: # Forecast 12 years ahead, until 2035
+[figure fig-14.pdf]
+43029.0 [39470. 46588.]
+--- cell 33: from statsmodels.tsa.seasonal import seasonal_decompose
+[figure fig-15.pdf]
+--- cell 34: # Subtract a long rolling average over 15 steps
+[figure fig-16.pdf]
+--- cell 35: # Seasonal differencing
+[figure fig-17.pdf]
+
+--- cell 36: # one step differencing
+[figure fig-18.pdf]
+--- cell 37: # Run Dickey-Fuller test
+The test statistic: -10.308743330293174
+The p-value: 3.2269138830908283e-18
+--- cell 38: # find the non-seasonal model parameters
+[figure fig-19.pdf]
+--- cell 39: order_aic_bic = []
+Models sorted by AIC
+   p  q          aic          bic
+0  4  3  2646.915754  2681.581991
+1  3  3  2650.724395  2681.057352
+2  4  4  2676.288452  2715.287968
+3  3  4  2676.715015  2711.381252
+4  2  4  2683.581018  2713.913976
+Models sorted by BIC
+   p  q          aic          bic
+0  3  3  2650.724395  2681.057352
+1  4  3  2646.915754  2681.581991
+2  3  1  2686.412986  2708.079384
+3  4  1  2683.591085  2709.590763
+4  2  2  2688.979760  2710.646158
+--- cell 40: # Plotting seasonal ACF and PACF
+[figure fig-20.pdf]
+--- cell 41: from statsmodels.tsa.statespace.sarimax import SARIMAX
+MAE SARIMA:         3.04
+MAE seasonal naive: 3.71
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+--- cell 42: conf_int = sarima_forecast.conf_int(alpha=0.05)
+[figure fig-21.pdf]
+--- cell 43: # Searching over model orders
+ ARIMA(2,1,5)(0,0,0)[0] intercept
+--- cell 44: # Seasonal search parameters
+ ARIMA(3,0,3)(2,1,2)[12] intercept
+[figure fig-22.pdf]
+--- cell 45: from statsforecast import StatsForecast
+AutoARIMA MAE: 2.97
+SeasonalNaive MAE: 3.50
+--- cell 46: import joblib
+(3, 0, 3) (2, 1, 2, 12)
+--- cell 47: from statsforecast.models import ARIMA as SF_ARIMA
+ARIMA(2,0,0)(1,1,2)[24] with drift        
+--- cell 48: # The Chapter 4 backtest: 56 day-ahead forecasts, one per day
+SARIMA MAE: 394.2 MW
+SeasonalNaiveDay MAE: 541.2 MW
+
+### 2026-11-16 00:44 | arm64 | Python 3.13.7 | in exercises/ch05
+$ ../../.venv/bin/python solution.py
+metric            mae   mase
+AutoARIMA       97.88  0.857
+SeasonalNaive  102.22  0.895
+      abs_err_AutoARIMA  abs_err_SeasonalNaive
+year                                          
+2021               75.9                   72.0
+2022              117.1                  144.4
+2023               88.5                  117.7
+2024              117.1                  101.3
+2025               90.8                   75.7
+[exit 0]
+
+### ch05 | 2026-12-03 18:24 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+[figure fig-1.pdf]
+--- cell 2: # Split the data into a train and test set
+[figure fig-2.pdf]
+--- cell 3: from statsmodels.tsa.stattools import adfuller
+ADFullerResult
+ADF Statistic: -1.17115
+P-value: 0.68588
+Used Lag: 16
+Nobs: 631
+Critical Values: {'1%': np.float64(-3.440755866431696), '5%': np.float64(-2.86613130039063), '10%': np.float64(-2.569215089800357)}
+
+--- cell 4: # Calculate the first difference and drop the nans
+1.4139126418577892e-14
+--- cell 5: from statsmodels.tsa.arima_process import arma_generate_sample
+[figure fig-3.pdf]
+--- cell 6: from statsmodels.tsa.arima.model import ARIMA
+--- cell 7: from statsmodels.tsa.arima.model import ARIMA
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                      y   No. Observations:                  100
+Model:                 ARIMA(1, 0, 1)   Log Likelihood                 -62.564
+Date:                Thu, 03 Dec 2026   AIC                            133.127
+Time:                        18:20:09   BIC                            143.548
+Sample:                             0   HQIC                           137.345
+                                - 100                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const         -0.1193      0.099     -1.200      0.230      -0.314       0.076
+ar.L1          0.4334      0.168      2.584      0.010       0.105       0.762
+ma.L1          0.2417      0.185      1.308      0.191      -0.120       0.604
+sigma2         0.2037      0.031      6.575      0.000       0.143       0.264
+===================================================================================
+Ljung-Box (L1) (Q):                   0.00   Jarque-Bera (JB):                 0.62
+Prob(Q):                              0.98   Prob(JB):                         0.73
+Heteroskedasticity (H):               0.96   Skew:                            -0.17
+Prob(H) (two-sided):                  0.91   Kurtosis:                         2.82
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 8: # Daily electricity load of Finland (MW) and daily mean temperature in
+2501 56
+--- cell 9: # ARMA(7,0) without and with the temperature as an exogenous variable
+AIC without temperature: 36540.5
+AIC with temperature:    35958.2
+temperature   -80.2
+dtype: float64
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+--- cell 10: # Forecast the 56 test days with both models
+MAE without temperature: 1307 MW
+MAE with temperature:    743 MW
+--- cell 11: # Plot the ARMAX forecast, its 95% interval and the actual load
+[figure fig-4.pdf]
+--- cell 12: prices = pd.read_csv('../data/energy_prices_daily.csv', index_col='date',
+[figure fig-5.pdf]
+--- cell 13: from statsmodels.tsa.stattools import adfuller
+The test statistic: -2.1363647095405205
+The p-value: 0.23014572191577548
+--- cell 14: # Take the first diff
+The test statistic: -14.859853956677032
+The p-value: 1.7258538438210842e-27
+--- cell 15: from statsmodels.tsa.arima.model import ARIMA
+[64.22 64.22 64.22 64.22 64.22]
+--- cell 16: # ARIMA(1,1,1) on the prices: the model takes the difference for us
+[64.22 64.22 64.22 64.22 64.22]
+--- cell 17: # Compare with the naive forecast on the 20 test days
+MAE ARIMA(1,1,1): 1.78
+MAE naive:        1.78
+--- cell 18: from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+[figure fig-6.pdf]
+--- cell 19: # Make PACF plot
+[figure fig-7.pdf]
+--- cell 20: from statsmodels.tsa.arima_process import ArmaProcess
+[figure fig-8.pdf]
+--- cell 21: import statsmodels.api as sm
+Sorted by AIC
+   p  q          aic          bic
+0  2  1  4377.552325  4397.309340
+1  2  2  4379.486314  4404.182583
+2  1  2  4383.479459  4403.236474
+3  1  1  4405.139579  4419.957341
+4  2  0  4407.340990  4422.158752
+Sorted by BIC
+   p  q          aic          bic
+0  2  1  4377.552325  4397.309340
+1  1  2  4383.479459  4403.236474
+2  2  2  4379.486314  4404.182583
+3  1  0  4408.874415  4418.752923
+4  1  1  4405.139579  4419.957341
+--- cell 22: # The model with the best p and q found from the previous step
+date
+1940-01-01   -5.154726
+1940-02-01   -3.324870
+1940-03-01   -1.523370
+1940-04-01    0.924033
+1940-05-01    1.230227
+Freq: MS, dtype: float64
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:679: EstimationWarning: Non-stationary starting autoregressive parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:679: EstimationWarning: Non-invertible starting MA parameters found. Using zeros as starting parameters.
+  start_params = self.start_params
+--- cell 23: # The mean absolute error
+1.5459287469858667
+--- cell 24: # Create the 4 diagnostic plots
+[figure fig-9.pdf]
+--- cell 25: # Summary statistics
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:            temperature   No. Observations:                 1032
+Model:               SARIMAX(2, 0, 1)   Log Likelihood               -2184.776
+Date:                Thu, 03 Dec 2026   AIC                           4377.552
+Time:                        18:20:12   BIC                           4397.309
+Sample:                    01-01-1940   HQIC                          4385.050
+                         - 12-01-2025                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+ar.L1          1.3312      0.027     49.385      0.000       1.278       1.384
+ar.L2         -0.3331      0.027    -12.535      0.000      -0.385      -0.281
+ma.L1         -0.9755      0.011    -89.971      0.000      -0.997      -0.954
+sigma2         4.0350      0.133     30.254      0.000       3.774       4.296
+===================================================================================
+Ljung-Box (L1) (Q):                   0.02   Jarque-Bera (JB):               171.30
+Prob(Q):                              0.88   Prob(JB):                         0.00
+Heteroskedasticity (H):               1.09   Skew:                            -0.53
+Prob(H) (two-sided):                  0.45   Kurtosis:                         4.69
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 26: co2 = pd.read_csv('../data/world_co2_emissions.csv',
+[figure fig-10.pdf]
+--- cell 27: from statsmodels.tsa.stattools import adfuller
+The test statistic: 0.08240071062352944
+The p-value: 0.9648387631437253
+--- cell 28: co2_diff = co2.diff()
+[figure fig-11.pdf]
+The test statistic: -3.0479349999182843
+The p-value: 0.03065394121760236
+--- cell 29: from statsmodels.graphics.tsaplots import plot_acf, plot_pacf
+[figure fig-12.pdf]
+--- cell 30: order_aic_bic = []
+Models sorted by AIC
+   p  q          aic          bic
+0  0  0  1125.384160  1129.965079
+1  0  1  1127.384100  1134.255478
+2  1  0  1127.391011  1134.262390
+3  0  2  1129.249961  1138.411799
+4  2  0  1129.252381  1138.414219
+Models sorted by BIC
+   p  q          aic          bic
+0  0  0  1125.384160  1129.965079
+1  0  1  1127.384100  1134.255478
+2  1  0  1127.391011  1134.262390
+3  0  2  1129.249961  1138.411799
+4  2  0  1129.252381  1138.414219
+--- cell 31: # Create and fit model
+[figure fig-13.pdf]
+                               SARIMAX Results                                
+==============================================================================
+Dep. Variable:                 co2_mt   No. Observations:                   74
+Model:               SARIMAX(0, 1, 0)   Log Likelihood                -560.692
+Date:                Thu, 03 Dec 2026   AIC                           1125.384
+Time:                        18:20:13   BIC                           1129.965
+Sample:                    12-31-1950   HQIC                          1127.210
+                         - 12-31-2023                                         
+Covariance Type:                  opg                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+intercept    436.4565     65.400      6.674      0.000     308.275     564.639
+sigma2      2.747e+05   2.49e+04     11.014      0.000    2.26e+05    3.24e+05
+===================================================================================
+Ljung-Box (L1) (Q):                   0.00   Jarque-Bera (JB):               104.87
+Prob(Q):                              0.99   Prob(JB):                         0.00
+Heteroskedasticity (H):               7.40   Skew:                            -0.95
+Prob(H) (two-sided):                  0.00   Kurtosis:                         8.55
+===================================================================================
+
+Warnings:
+[1] Covariance matrix calculated using the outer product of gradients (complex-step).
+--- cell 32: # Forecast 12 years ahead, until 2035
+[figure fig-14.pdf]
+43029.0 [39470. 46588.]
+--- cell 33: from statsmodels.tsa.seasonal import seasonal_decompose
+[figure fig-15.pdf]
+--- cell 34: # Subtract a long rolling average over 15 steps
+[figure fig-16.pdf]
+--- cell 35: # Seasonal differencing
+[figure fig-17.pdf]
+--- cell 36: # one step differencing
+[figure fig-18.pdf]
+--- cell 37: # Run Dickey-Fuller test
+The test statistic: -10.308743330293174
+The p-value: 3.2269138830908283e-18
+--- cell 38: # find the non-seasonal model parameters
+[figure fig-19.pdf]
+--- cell 39: order_aic_bic = []
+Models sorted by AIC
+   p  q          aic          bic
+0  4  3  2646.915754  2681.581991
+1  3  3  2650.724395  2681.057352
+2  4  4  2676.288452  2715.287968
+3  3  4  2676.715015  2711.381252
+4  2  4  2683.581018  2713.913976
+Models sorted by BIC
+   p  q          aic          bic
+0  3  3  2650.724395  2681.057352
+1  4  3  2646.915754  2681.581991
+2  3  1  2686.412986  2708.079384
+3  4  1  2683.591085  2709.590763
+4  2  2  2688.979760  2710.646158
+--- cell 40: # Plotting seasonal ACF and PACF
+[figure fig-20.pdf]
+--- cell 41: from statsmodels.tsa.statespace.sarimax import SARIMAX
+MAE SARIMA:         3.04
+MAE seasonal naive: 3.71
+.venv/lib/python3.13/site-packages/statsmodels/tsa/statespace/mlemodel.py:737: ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  mlefit = super().fit(
+--- cell 42: conf_int = sarima_forecast.conf_int(alpha=0.05)
+[figure fig-21.pdf]
+--- cell 43: # Searching over model orders
+ ARIMA(2,1,5)(0,0,0)[0] intercept
+--- cell 44: # Seasonal search parameters
+ ARIMA(3,0,3)(2,1,2)[12] intercept
+[figure fig-22.pdf]
+--- cell 45: from statsforecast import StatsForecast
+AutoARIMA MAE: 2.97
+SeasonalNaive MAE: 3.50
+--- cell 46: import joblib
+(3, 0, 3) (2, 1, 2, 12)
+--- cell 47: from statsforecast.models import ARIMA as SF_ARIMA
+ARIMA(2,0,0)(1,1,2)[24] with drift        
+--- cell 48: # The Chapter 4 backtest: 56 day-ahead forecasts, one per day
+SARIMA MAE: 394.2 MW
+SeasonalNaiveDay MAE: 541.2 MW
+

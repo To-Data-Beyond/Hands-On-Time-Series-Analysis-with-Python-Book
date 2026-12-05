@@ -1,0 +1,28 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
+.env
+.claude/
+data/cache/
+# files the notebooks create when you run them (e.g. the saved model in ch05)
+*.pkl
+# large datasets: downloaded by data/get_data.py, not stored in git
+data/freshretailnet/
+# models saved by fine-tuning in ch10
+chronos-2-finetuned/
+# NASA C-MAPSS engine data, downloaded by get_data.py cmapss
+data/cmapss/
+# SKAB pump data (GPL-3.0), downloaded by get_data.py skab
+data/skab/
+# car parts sales (GPL in expsmooth, CC BY 4.0 in the Monash copy), downloaded by get_data.py carparts
+data/carparts/
+# files the Chapter 14 job creates: saved models, the forecast store, the log
+ch14/models/
+ch14/forecasts.db
+ch14/job.log
+ch14/api.log
+ch15/orders.parquet
+ch15/chronos_valid.parquet
+ch15/chronos_*.parquet
+ch15/nhits_*.parquet

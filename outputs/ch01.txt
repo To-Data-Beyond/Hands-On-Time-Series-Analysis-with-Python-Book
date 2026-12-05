@@ -1,0 +1,473 @@
+### ch01 | 2026-11-15 22:32 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+--- cell 2: time_stamp.year
+2017
+--- cell 3: period = pd.Period('2017-01')
+Period('2017-01', 'M')
+--- cell 4: period.asfreq('D') # convert to daily
+Period('2017-01-31', 'D')
+--- cell 5: period.to_timestamp().to_period('M')
+Period('2017-01', 'M')
+--- cell 6: period = pd.Period('2017-01')
+Period('2017-03', 'M')
+--- cell 7: index = pd.date_range(start='2017-1-1', periods=12, freq='ME')
+DatetimeIndex(['2017-01-31', '2017-02-28', '2017-03-31', '2017-04-30',
+               '2017-05-31', '2017-06-30', '2017-07-31', '2017-08-31',
+               '2017-09-30', '2017-10-31', '2017-11-30', '2017-12-31'],
+              dtype='datetime64[ns]', freq='ME')
+--- cell 8: prices = pd.read_csv('../data/energy_prices_daily.csv')
+<class 'pandas.core.frame.DataFrame'>
+RangeIndex: 4174 entries, 0 to 4173
+Data columns (total 5 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   date         4174 non-null   object 
+ 1   brent        4047 non-null   float64
+ 2   wti          3959 non-null   float64
+ 3   natural_gas  4021 non-null   float64
+ 4   heating_oil  4008 non-null   float64
+dtypes: float64(4), object(1)
+memory usage: 163.2+ KB
+--- cell 9: prices['date'] = pd.to_datetime(prices['date'])
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 4174 entries, 2010-01-01 to 2025-12-31
+Data columns (total 4 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   brent        4047 non-null   float64
+ 1   wti          3959 non-null   float64
+ 2   natural_gas  4021 non-null   float64
+ 3   heating_oil  4008 non-null   float64
+dtypes: float64(4)
+memory usage: 163.0 KB
+--- cell 10: import matplotlib.pyplot as plt
+[figure fig-1.pdf]
+--- cell 11: prices.loc['2020'].info() # Pass string for part of date
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 262 entries, 2020-01-01 to 2020-12-31
+Data columns (total 4 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   brent        255 non-null    float64
+ 1   wti          252 non-null    float64
+ 2   natural_gas  252 non-null    float64
+ 3   heating_oil  252 non-null    float64
+dtypes: float64(4)
+memory usage: 10.2 KB
+--- cell 12: prices.asfreq('D').info() # set calendar day frequency
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 5844 entries, 2010-01-01 to 2025-12-31
+Freq: D
+Data columns (total 4 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   brent        4047 non-null   float64
+ 1   wti          3959 non-null   float64
+ 2   natural_gas  4021 non-null   float64
+ 3   heating_oil  4008 non-null   float64
+dtypes: float64(4)
+memory usage: 228.3 KB
+--- cell 13: prices.asfreq('D').head()
+            brent    wti  natural_gas  heating_oil
+date                                              
+2010-01-01    NaN    NaN          NaN          NaN
+2010-01-02    NaN    NaN          NaN          NaN
+2010-01-03    NaN    NaN          NaN          NaN
+2010-01-04  79.05  81.52         6.09        2.179
+2010-01-05  79.27  81.74         6.19        2.190
+--- cell 14: prices = prices.asfreq('B') # Change to business day frequency
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 4174 entries, 2010-01-01 to 2025-12-31
+Freq: B
+Data columns (total 4 columns):
+ #   Column       Non-Null Count  Dtype  
+---  ------       --------------  -----  
+ 0   brent        4047 non-null   float64
+ 1   wti          3959 non-null   float64
+ 2   natural_gas  4021 non-null   float64
+ 3   heating_oil  4008 non-null   float64
+dtypes: float64(4)
+memory usage: 163.0 KB
+--- cell 15: # Load Finland's electricity load (MW), stored with UTC timestamps
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 114006 entries, 2019-01-01 00:00:00+00:00 to 2025-12-31 23:45:00+00:00
+Data columns (total 1 columns):
+ #   Column   Non-Null Count   Dtype  
+---  ------   --------------   -----  
+ 0   load_mw  114006 non-null  float64
+dtypes: float64(1)
+memory usage: 1.7 MB
+--- cell 16: # Convert the timestamps from UTC to Finnish local time
+                           load_mw
+time                              
+2019-01-01 02:00:00+02:00  10152.0
+2019-01-01 03:00:00+02:00   9920.0
+2019-01-01 04:00:00+02:00   9844.8
+--- cell 17: # Count the readings in each local day of 2023
+time
+2023-03-26 00:00:00+02:00    23
+2023-10-29 00:00:00+03:00    25
+dtype: int64
+--- cell 18: # How far apart are the timestamps?
+time
+0 days 00:15:00    70183
+0 days 01:00:00    43822
+Name: count, dtype: int64
+--- cell 19: # Put every year on the same hourly frequency
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 61368 entries, 2019-01-01 02:00:00+02:00 to 2026-01-01 01:00:00+02:00
+Freq: h
+Data columns (total 1 columns):
+ #   Column   Non-Null Count  Dtype  
+---  ------   --------------  -----  
+ 0   load_mw  61368 non-null  float64
+dtypes: float64(1)
+memory usage: 958.9 KB
+--- cell 20: oil = prices[['brent']].dropna()
+            brent  shifted
+date                      
+2010-01-04  79.05      NaN
+2010-01-05  79.27    79.05
+2010-01-06  80.14    79.27
+--- cell 21: oil['lagged'] = oil.brent.shift(periods=-1)
+            brent  lagged  shifted
+date                              
+2025-12-29  63.10   62.30     63.7
+2025-12-30  62.30   61.35     63.1
+2025-12-31  61.35     NaN     62.3
+--- cell 22: oil['change'] = oil.brent.div(oil.shifted)
+            brent  shifted    change    return
+date                                          
+2010-01-04  79.05      NaN       NaN       NaN
+2010-01-05  79.27    79.05  1.002783  0.278305
+2010-01-06  80.14    79.27  1.010975  1.097515
+--- cell 23: oil['pct_change'] = oil.brent.pct_change().mul(100)
+            brent    return  pct_change
+date                                   
+2010-01-04  79.05       NaN         NaN
+2010-01-05  79.27  0.278305    0.278305
+2010-01-06  80.14  1.097515    1.097515
+--- cell 24: oil['return_3d'] = oil.brent.pct_change(periods=3).mul(100)
+            brent  return_3d
+date                        
+2010-01-04  79.05        NaN
+2010-01-05  79.27        NaN
+2010-01-06  80.14        NaN
+2010-01-07  80.57   1.922834
+2010-01-08  80.06   0.996594
+--- cell 25: prices.loc['2020-04-17':'2020-04-22', ['brent', 'wti']]
+            brent    wti
+date                    
+2020-04-17  19.75  18.31
+2020-04-20  17.36 -36.98
+2020-04-21   9.12   8.91
+2020-04-22  13.77  13.64
+--- cell 26: # Creating Quarterly data
+2016-03-31    1
+2016-06-30    2
+2016-09-30    3
+2016-12-31    4
+Freq: QE-DEC, dtype: int64
+--- cell 27: monthly = quarterly.asfreq('ME') # to month-end frequency
+            baseline
+2016-03-31       1.0
+2016-04-30       NaN
+2016-05-31       NaN
+2016-06-30       2.0
+2016-07-31       NaN
+2016-08-31       NaN
+2016-09-30       3.0
+2016-10-31       NaN
+2016-11-30       NaN
+2016-12-31       4.0
+--- cell 28: # Different Upsampling fill methods
+            baseline  ffill  bfill  value
+2016-03-31       1.0      1      1      1
+2016-04-30       NaN      1      2      0
+2016-05-31       NaN      1      2      0
+2016-06-30       2.0      2      2      2
+2016-07-31       NaN      2      3      0
+2016-08-31       NaN      2      3      0
+2016-09-30       3.0      3      3      3
+2016-10-31       NaN      3      4      0
+2016-11-30       NaN      3      4      0
+2016-12-31       4.0      4      4      4
+--- cell 29: # using reindex
+2016-01-31    NaN
+2016-02-29    NaN
+2016-03-31    1.0
+2016-04-30    NaN
+2016-05-31    NaN
+2016-06-30    2.0
+2016-07-31    NaN
+2016-08-31    NaN
+2016-09-30    3.0
+2016-10-31    NaN
+2016-11-30    NaN
+2016-12-31    4.0
+Freq: ME, dtype: float64
+--- cell 30: ip = pd.read_csv('../data/industrial_production_monthly.csv', parse_dates=['date'],
+            industrial_production
+date                             
+2000-01-01                91.5380
+2000-02-01                91.8239
+2000-03-01                92.1504
+2000-04-01                92.6989
+2000-05-01                92.9499
+--- cell 31: ip.asfreq('MS').info()
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 312 entries, 2000-01-01 to 2025-12-01
+Freq: MS
+Data columns (total 1 columns):
+ #   Column                 Non-Null Count  Dtype  
+---  ------                 --------------  -----  
+ 0   industrial_production  312 non-null    float64
+dtypes: float64(1)
+memory usage: 4.9 KB
+--- cell 32: ip.resample('MS') # creates Resampler object
+<pandas.core.resample.DatetimeIndexResampler object at 0x1167fac10>
+--- cell 33: ip.asfreq('MS').equals(ip.resample('MS').asfreq())
+True
+--- cell 34: # Upload the GDP growth
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 104 entries, 2000-01-01 to 2025-10-01
+Data columns (total 1 columns):
+ #   Column      Non-Null Count  Dtype  
+---  ------      --------------  -----  
+ 0   gdp_growth  104 non-null    float64
+dtypes: float64(1)
+memory usage: 1.6 KB
+--- cell 35: gdp_1 = gdp.resample('MS').ffill().add_suffix('_ffill')
+            gdp_growth_ffill
+date                        
+2000-01-01               1.5
+2000-02-01               1.5
+2000-03-01               1.5
+2000-04-01               7.5
+2000-05-01               7.5
+--- cell 36: gdp_2 = gdp.resample('MS').interpolate().add_suffix('_inter')
+            gdp_growth_inter
+date                        
+2000-01-01          1.500000
+2000-02-01          3.500000
+2000-03-01          5.500000
+2000-04-01          7.500000
+2000-05-01          5.133333
+--- cell 37: # Plot interpolated real GDP growth
+[figure fig-2.pdf]
+--- cell 38: # Combine GDP growth & industrial production growth
+[figure fig-3.pdf]
+--- cell 39: # Load the hourly air quality readings; -200 means a missing reading
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 9357 entries, 2004-03-10 18:00:00 to 2005-04-04 14:00:00
+Data columns (total 1 columns):
+ #   Column  Non-Null Count  Dtype  
+---  ------  --------------  -----  
+ 0   CO      7674 non-null   float64
+dtypes: float64(1)
+memory usage: 146.2 KB
+--- cell 40: co = co.resample('h').asfreq()
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 9357 entries, 2004-03-10 18:00:00 to 2005-04-04 14:00:00
+Freq: h
+Data columns (total 1 columns):
+ #   Column  Non-Null Count  Dtype  
+---  ------  --------------  -----  
+ 0   CO      7674 non-null   float64
+dtypes: float64(1)
+memory usage: 146.2 KB
+--- cell 41: co.resample('D').mean().head()
+                  CO
+2004-03-10  1.966667
+2004-03-11  2.239130
+2004-03-12  2.804545
+2004-03-13  2.695652
+2004-03-14  2.469565
+--- cell 42: co.resample('D').median().head()
+             CO
+2004-03-10  2.1
+2004-03-11  1.7
+2004-03-12  2.7
+2004-03-13  2.7
+2004-03-14  2.4
+--- cell 43: co.resample('D').agg(['mean', 'std']).head()
+                  CO          
+                mean       std
+2004-03-10  1.966667  0.496655
+2004-03-11  2.239130  1.698325
+2004-03-12  2.804545  1.519235
+2004-03-13  2.695652  0.995663
+2004-03-14  2.469565  1.119430
+--- cell 44: co_nov = co.loc['2004-11']
+[figure fig-4.pdf]
+--- cell 45: # Integer-based window size
+                brent
+date                 
+2010-01-04  79.050000
+2010-01-05  79.160000
+2010-01-06  79.486667
+2010-01-07  79.757500
+2010-01-08  79.818000
+...               ...
+2025-12-23  63.018333
+2025-12-24  63.079000
+2025-12-29  63.111000
+2025-12-30  63.072667
+2025-12-31  63.012333
+
+[4047 rows x 1 columns]
+--- cell 46: # Offset-based window size
+                brent
+date                 
+2010-01-04  79.050000
+2010-01-05  79.160000
+2010-01-06  79.486667
+2010-01-07  79.757500
+2010-01-08  79.818000
+...               ...
+2025-12-23  62.948182
+2025-12-24  62.896818
+2025-12-29  62.620000
+2025-12-30  62.604000
+2025-12-31  62.460500
+
+[4047 rows x 1 columns]
+--- cell 47: r90 = data.rolling(window='90D').mean()
+[figure fig-5.pdf]
+--- cell 48: data = data.copy()
+[figure fig-6.pdf]
+--- cell 49: r = data.brent.rolling('90D').agg(['mean', 'std'])
+[figure fig-7.pdf]
+--- cell 50: rolling = data.brent.rolling('360D')
+[figure fig-8.pdf]
+--- cell 51: data = oil[['brent']].copy()
+[figure fig-9.pdf]
+--- cell 52: # The lowest and the latest cumulative return, in percent
+date
+2020-04-21   -88.5
+2025-12-31   -22.4
+Name: brent, dtype: float64
+--- cell 53: data['running_min'] = data.brent.expanding().min()
+[figure fig-10.pdf]
+--- cell 54: import numpy as np
+[figure fig-11.pdf]
+--- cell 55: # Generate random numbers
+[figure fig-12.pdf]
+--- cell 56: # Create a random price path
+[figure fig-13.pdf]
+--- cell 57: # Brent prices & returns
+[figure fig-14.pdf]
+--- cell 58: from numpy.random import choice
+date
+2010-01-05   -0.004756
+2010-01-06   -0.028987
+2010-01-07   -0.017647
+2010-01-08   -0.042448
+2010-01-11    0.005563
+dtype: float64
+--- cell 59: # Random Brent prices
+[figure fig-15.pdf]
+--- cell 60: daily_returns = prices.pct_change(fill_method=None) # don't fill holidays with the day before
+[figure fig-16.pdf]
+--- cell 61: correlations = daily_returns.corr()
+                brent       wti  natural_gas  heating_oil
+brent        1.000000  0.459222     0.022130     0.553991
+wti          0.459222  1.000000    -0.001927     0.347729
+natural_gas  0.022130 -0.001927     1.000000     0.022346
+heating_oil  0.553991  0.347729     0.022346     1.000000
+--- cell 62: sns.heatmap(correlations, annot=True, fmt='.2f', cmap='Blues')
+[figure fig-17.pdf]
+--- cell 63: # Load monthly US retail sales by category (million USD)
+<class 'pandas.core.frame.DataFrame'>
+DatetimeIndex: 408 entries, 1992-01-01 to 2025-12-01
+Data columns (total 9 columns):
+ #   Column                Non-Null Count  Dtype
+---  ------                --------------  -----
+ 0   total_retail          408 non-null    int64
+ 1   motor_vehicles        408 non-null    int64
+ 2   food_beverage_stores  408 non-null    int64
+ 3   general_merchandise   408 non-null    int64
+ 4   nonstore_online       408 non-null    int64
+ 5   gasoline_stations     408 non-null    int64
+ 6   clothing              408 non-null    int64
+ 7   building_materials    408 non-null    int64
+ 8   health_personal_care  408 non-null    int64
+dtypes: int64(9)
+memory usage: 31.9 KB
+--- cell 64: # Total sales of each category in the base year
+motor_vehicles          1243249
+food_beverage_stores     765058
+general_merchandise      736414
+nonstore_online          639449
+gasoline_stations        509484
+building_materials       376241
+dtype: int64
+--- cell 65: categories = components.index.tolist()
+            motor_vehicles  food_beverage_stores  general_merchandise  \
+date                                                                    
+2019-01-01           88246                 62395                53106   
+2019-02-01           90032                 56470                51790   
+2019-03-01          110715                 63051                60159   
+
+            nonstore_online  gasoline_stations  building_materials  
+date                                                                
+2019-01-01            46430              36333               26848  
+2019-02-01            43575              35366               24230  
+2019-03-01            47379              41889               30232  
+--- cell 66: # Sales-based weights
+building_materials       8.811481
+gasoline_stations       11.932003
+nonstore_online         14.975755
+general_merchandise     17.246654
+food_beverage_stores    17.917490
+motor_vehicles          29.116618
+dtype: float64
+--- cell 67: # Aggregate sales per period
+[figure fig-18.pdf]
+--- cell 68: # Sales-weighted index, 2019 = 100
+[figure fig-19.pdf]
+--- cell 69: # Sales contribution by category, December 2019 vs December 2025
+gasoline_stations        9529.0
+building_materials      11173.0
+general_merchandise     15738.0
+food_beverage_stores    21883.0
+motor_vehicles          33713.0
+nonstore_online         61366.0
+Name: 2025-12-01 00:00:00, dtype: float64
+--- cell 70: # Performance vs benchmark
+[figure fig-20.pdf]
+--- cell 71: # Average index level in 2025 (2019 = 100)
+Index           140.2
+Total retail    137.3
+dtype: float64
+--- cell 72: def multi_period_return(r):
+[figure fig-21.pdf]
+
+
+### 2026-11-15 22:32 | arm64 | Python 3.13.7 | in exercises/ch01
+$ ../../.venv/bin/python solution.py
+Weights in percent:
+                      weight_2019  weight_2022  change
+motor_vehicles               25.6         24.5    -1.1
+nonstore_online              13.1         16.5     3.4
+food_beverage_stores         15.7         14.7    -1.0
+general_merchandise          15.1         14.4    -0.7
+gasoline_stations            10.5         11.2     0.7
+building_materials            7.7          8.2     0.5
+health_personal_care          6.9          6.0    -0.9
+clothing                      5.3          4.4    -0.9
+
+Average index level in 2025 (2022 = 100): 105.2
+
+Change in monthly sales, Dec 2022 -> Dec 2025 (million USD):
+nonstore_online         28675.0
+motor_vehicles          10439.0
+health_personal_care     9675.0
+food_beverage_stores     2993.0
+clothing                 2879.0
+building_materials       -389.0
+general_merchandise      -450.0
+gasoline_stations       -1522.0
+Name: 2025-12-01 00:00:00, dtype: float64
+[exit 0]
+

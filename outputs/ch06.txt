@@ -1,0 +1,331 @@
+### ch07 | 2026-11-16 13:04 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+                     cnt  temp_c   hum  windspeed  weathersit  workingday
+2011-01-01 00:00:00   16    9.84  0.81        0.0           1           0
+2011-01-01 01:00:00   40    9.02  0.80        0.0           1           0
+2011-01-01 02:00:00   32    9.02  0.80        0.0           1           0
+2011-01-01 03:00:00   13    9.84  0.75        0.0           1           0
+2011-01-01 04:00:00    1    9.84  0.75        0.0           1           0
+--- cell 2: print(bikes.dtypes)
+cnt             int64
+temp_c        float64
+hum           float64
+windspeed     float64
+weathersit      int64
+workingday      int64
+dtype: object
+--- cell 3: # Plot the total rentals of each day
+[figure fig-1.pdf]
+--- cell 4: # One row per day: total rentals, average weather, type of day
+             cnt     temp_c       hum  windspeed  workingday
+2011-01-01   985  14.110833  0.805833   0.160446           0
+2011-01-02   801  14.902609  0.696087   0.248539           0
+2011-01-03  1349   8.050909  0.437273   0.248309           1
+2011-01-04  1562   8.200000  0.590435   0.160296           1
+2011-01-05  1600   9.305217  0.436957   0.186900           1
+--- cell 5: # Scatterplot with one variable per axis
+[figure fig-2.pdf]
+--- cell 6: # Scatterplot with color relating to time (days since the start)
+[figure fig-3.pdf]
+--- cell 7: # Fitting a simple regression model
+[-1.071  0.376 -0.955]
+--- cell 8: # Visualizing predicted values
+R-squared on the test set: -0.397
+[figure fig-4.pdf]
+--- cell 9: alphas = [.1, 1e2, 1e3]
+[figure fig-5.pdf]
+--- cell 10: # Put every hour on the clock: missing hours become NaN
+Missing hours: 165 of 17544
+2012-10-29    23
+2011-01-27    16
+2012-10-30    13
+2011-01-18    12
+Name: cnt, dtype: int64
+--- cell 11: # How many missing hours at each hour of the day?
+0     5
+1     7
+2    16
+3    34
+4    34
+5    14
+6     6
+7     4
+Name: cnt, dtype: int64
+Smallest hourly count in the file: 1
+--- cell 12: # Interpolate linearly within missing windows
+[figure fig-6.pdf]
+--- cell 13: # In this dataset, a missing hour means that no bike was rented
+--- cell 14: # Transforming to percent change with pandas
+--- cell 15: # Applying the transformation to the daily rentals
+[figure fig-7.pdf]
+--- cell 16: # Plotting a threshold on our data
+[figure fig-8.pdf]
+--- cell 17: # Center the data so the mean is 0
+2011-02-18    0.80
+2011-08-27   -0.75
+2011-10-29   -0.85
+2011-12-07   -0.77
+2011-12-25   -0.74
+2012-01-06    0.77
+2012-01-07    0.88
+2012-04-22   -0.84
+2012-10-29   -1.00
+2012-10-30   -0.84
+2012-12-24   -0.80
+2012-12-25   -0.77
+2012-12-26   -0.89
+Name: cnt, dtype: float64
+--- cell 18: fig, axs = plt.subplots(1, 2, sharey=True, figsize=(6.2, 2.8))
+[figure fig-9.pdf]
+--- cell 19: # Calculate a rolling window, then extract two features
+                   cnt            temp_c           
+                   std     max       std        max
+2011-01-20  326.316681  1927.0  2.522908  14.902609
+2011-01-21  324.158550  1927.0  2.199758  14.902609
+2011-01-22  311.783541  1927.0  2.021203  11.979130
+2011-01-23  319.905759  1927.0  2.192121  11.979130
+2011-01-24  315.066309  1927.0  2.326518  11.979130
+--- cell 20: feats['cnt'].plot()
+[figure fig-10.pdf]
+--- cell 21: # If we just take the mean, it returns a single value
+1.0
+[0. 1. 2.]
+--- cell 22: # Percentiles summarize your data
+40.0
+--- cell 23: # Combining np.percentile() with partial functions to calculate a range of percentiles
+[np.float64(20.0), np.float64(40.0), np.float64(60.0)]
+--- cell 24: # Calculate multiple percentiles of a rolling window on the daily rentals
+              p20     p40     p60
+2011-01-20  979.8  1230.4  1371.8
+2011-01-21  991.8  1257.0  1412.0
+2011-01-22  996.2  1257.0  1412.0
+2011-01-23  985.0  1230.4  1412.0
+2011-01-24  985.0  1230.4  1410.0
+--- cell 25: # datetime features using pandas
+Days of the week in numbers: [5, 6, 0, 1, 2, 3, 4]
+Days of the week in names: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+--- cell 26: # Create shifts in the daily rentals
+             lag_1   lag_2   lag_3   lag_4   lag_5   lag_6   lag_7
+2011-01-08  1510.0  1606.0  1600.0  1562.0  1349.0   801.0   985.0
+2011-01-09   959.0  1510.0  1606.0  1600.0  1562.0  1349.0   801.0
+2011-01-10   822.0   959.0  1510.0  1606.0  1600.0  1562.0  1349.0
+--- cell 27: # Fit the model using these input features
+Ridge()
+--- cell 28: # Visualize the fit model coefficients
+[figure fig-11.pdf]
+--- cell 29: # Train on all days except the last 90, test on the last 90
+MAE Ridge on 7 lags: 924
+MAE naive:           948
+--- cell 30: from sklearn.model_selection import KFold, ShuffleSplit
+Average R-squared: 0.783
+[figure fig-12.pdf]
+--- cell 31: # Create KFold cross-validation object
+Average R-squared: 0.154
+[figure fig-13.pdf]
+--- cell 32: from sklearn.model_selection import TimeSeriesSplit
+[figure fig-14.pdf]
+Average R-squared: 0.149
+--- cell 33: # Collect the model coefficients of each CV iteration
+[figure fig-15.pdf]
+--- cell 34: # Model performance over time
+Average correlation: 0.269
+Average MAE: 708
+[figure fig-16.pdf]
+--- cell 35: # Only keep the last 100 datapoints in the training data
+Average correlation, last 100 days only: 0.292
+
+Average MAE, last 100 days only: 792
+[figure fig-17.pdf]
+--- cell 36: # The hourly series, with the weather filled forward over the missing hours
+(17376, 54)
+--- cell 37: cv = TimeSeriesSplit(n_splits=8, test_size=24 * 7)
+Test period: 2012-11-06 to 2012-12-31
+Ridge                  MAE: 53.2 bikes per hour
+Seasonal naive (day)   MAE: 63.5 bikes per hour
+Seasonal naive (week)  MAE: 72.8 bikes per hour
+--- cell 38: ax = actual.plot(color='k', label='actual')
+[figure fig-18.pdf]
+--- cell 39: # Daily totals of the last test week, and the hours forecast below zero
+            actual  forecast
+2012-12-25  1013.0    3271.0
+2012-12-26   441.0    1878.0
+2012-12-27  2114.0    2523.0
+2012-12-28  3095.0    3237.0
+2012-12-29  1341.0    2052.0
+2012-12-30  1796.0    2091.0
+2012-12-31  2729.0    1993.0
+Hours forecast below zero: 28 | lowest forecast: -103
+
+### 2026-11-16 13:05 | arm64 | Python 3.13.7 | in exercises/ch07
+$ ../../.venv/bin/python solution.py
+Training window          MAE (bikes per hour)
+all past hours           53.2
+last  4 weeks            51.4
+last  8 weeks            53.9
+last 26 weeks            62.2
+last 52 weeks            55.6
+
+With the holiday column, all past hours: 53.1
+Holiday hours in the test weeks: 72
+[exit 0]
+
+### ch07 | 2026-12-03 18:24 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+                     cnt  temp_c   hum  windspeed  weathersit  workingday
+2011-01-01 00:00:00   16    9.84  0.81        0.0           1           0
+2011-01-01 01:00:00   40    9.02  0.80        0.0           1           0
+2011-01-01 02:00:00   32    9.02  0.80        0.0           1           0
+2011-01-01 03:00:00   13    9.84  0.75        0.0           1           0
+2011-01-01 04:00:00    1    9.84  0.75        0.0           1           0
+--- cell 2: print(bikes.dtypes)
+cnt             int64
+temp_c        float64
+hum           float64
+windspeed     float64
+weathersit      int64
+workingday      int64
+dtype: object
+--- cell 3: # Plot the total rentals of each day
+[figure fig-1.pdf]
+--- cell 4: # One row per day: total rentals, average weather, type of day
+             cnt     temp_c       hum  windspeed  workingday
+2011-01-01   985  14.110833  0.805833   0.160446           0
+2011-01-02   801  14.902609  0.696087   0.248539           0
+2011-01-03  1349   8.050909  0.437273   0.248309           1
+2011-01-04  1562   8.200000  0.590435   0.160296           1
+2011-01-05  1600   9.305217  0.436957   0.186900           1
+--- cell 5: # Scatterplot with one variable per axis
+[figure fig-2.pdf]
+--- cell 6: # Scatterplot with color relating to time (days since the start)
+[figure fig-3.pdf]
+--- cell 7: # Fitting a simple regression model
+[-1.071  0.376 -0.955]
+--- cell 8: # Visualizing predicted values
+R-squared on the test set: -0.397
+[figure fig-4.pdf]
+--- cell 9: alphas = [.1, 1e2, 1e3]
+[figure fig-5.pdf]
+--- cell 10: # Put every hour on the clock: missing hours become NaN
+Missing hours: 165 of 17544
+2012-10-29    23
+2011-01-27    16
+2012-10-30    13
+2011-01-18    12
+Name: cnt, dtype: int64
+--- cell 11: # How many missing hours at each hour of the day?
+0     5
+1     7
+2    16
+3    34
+4    34
+5    14
+6     6
+7     4
+Name: cnt, dtype: int64
+Smallest hourly count in the file: 1
+--- cell 12: # Interpolate linearly within missing windows
+[figure fig-6.pdf]
+--- cell 13: # In this dataset, a missing hour means that no bike was rented
+--- cell 14: # Transforming to percent change with pandas
+--- cell 15: # Applying the transformation to the daily rentals
+[figure fig-7.pdf]
+--- cell 16: # Plotting a threshold on our data
+[figure fig-8.pdf]
+--- cell 17: # Center the data so the mean is 0
+2011-02-18    0.80
+2011-08-27   -0.75
+2011-10-29   -0.85
+2011-12-07   -0.77
+2011-12-25   -0.74
+2012-01-06    0.77
+2012-01-07    0.88
+2012-04-22   -0.84
+2012-10-29   -1.00
+2012-10-30   -0.84
+2012-12-24   -0.80
+2012-12-25   -0.77
+2012-12-26   -0.89
+Name: cnt, dtype: float64
+--- cell 18: fig, axs = plt.subplots(1, 2, sharey=True, figsize=(6.2, 2.8))
+[figure fig-9.pdf]
+--- cell 19: # Calculate a rolling window, then extract two features
+                   cnt            temp_c           
+                   std     max       std        max
+2011-01-20  326.316681  1927.0  2.522908  14.902609
+2011-01-21  324.158550  1927.0  2.199758  14.902609
+2011-01-22  311.783541  1927.0  2.021203  11.979130
+2011-01-23  319.905759  1927.0  2.192121  11.979130
+2011-01-24  315.066309  1927.0  2.326518  11.979130
+--- cell 20: feats['cnt'].plot()
+[figure fig-10.pdf]
+--- cell 21: # If we just take the mean, it returns a single value
+1.0
+[0. 1. 2.]
+--- cell 22: # Percentiles summarize your data
+40.0
+--- cell 23: # Combining np.percentile() with partial functions to calculate a range of
+[np.float64(20.0), np.float64(40.0), np.float64(60.0)]
+--- cell 24: # Calculate multiple percentiles of a rolling window on the daily rentals
+              p20     p40     p60
+2011-01-20  979.8  1230.4  1371.8
+2011-01-21  991.8  1257.0  1412.0
+2011-01-22  996.2  1257.0  1412.0
+2011-01-23  985.0  1230.4  1412.0
+2011-01-24  985.0  1230.4  1410.0
+--- cell 25: # datetime features using pandas
+Days of the week in numbers: [5, 6, 0, 1, 2, 3, 4]
+Days of the week in names: ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday']
+--- cell 26: # Create shifts in the daily rentals
+             lag_1   lag_2   lag_3   lag_4   lag_5   lag_6   lag_7
+2011-01-08  1510.0  1606.0  1600.0  1562.0  1349.0   801.0   985.0
+2011-01-09   959.0  1510.0  1606.0  1600.0  1562.0  1349.0   801.0
+2011-01-10   822.0   959.0  1510.0  1606.0  1600.0  1562.0  1349.0
+--- cell 27: # Fit the model using these input features
+Ridge()
+--- cell 28: # Visualize the fit model coefficients
+[figure fig-11.pdf]
+--- cell 29: # Train on all days except the last 90, test on the last 90
+MAE Ridge on 7 lags: 924
+MAE naive:           948
+--- cell 30: from sklearn.model_selection import KFold, ShuffleSplit
+Average R-squared: 0.783
+Average MAE: 650 bikes per day
+[figure fig-12.pdf]
+--- cell 31: # Create KFold cross-validation object
+Average R-squared: 0.154
+Average MAE: 672 bikes per day
+[figure fig-13.pdf]
+--- cell 32: from sklearn.model_selection import TimeSeriesSplit
+[figure fig-14.pdf]
+Average R-squared: 0.149
+Average MAE: 723 bikes per day
+--- cell 33: # Collect the model coefficients of each CV iteration
+[figure fig-15.pdf]
+--- cell 34: # Model performance over time
+Average correlation: 0.269
+Average MAE: 708
+[figure fig-16.pdf]
+--- cell 35: # Only keep the last 100 datapoints in the training data
+Average correlation, last 100 days only: 0.292
+Average MAE, last 100 days only: 792
+[figure fig-17.pdf]
+--- cell 36: # The hourly series, with the weather (and the day type) filled forward
+(17376, 54)
+--- cell 37: cv = TimeSeriesSplit(n_splits=8, test_size=24 * 7)
+Test period: 2012-11-06 to 2012-12-31
+Ridge                  MAE: 53.2 bikes per hour
+Seasonal naive (day)   MAE: 63.5 bikes per hour
+Seasonal naive (week)  MAE: 72.8 bikes per hour
+--- cell 38: ax = actual.plot(color='k', label='actual')
+[figure fig-18.pdf]
+--- cell 39: # Daily totals of the last test week, and the hours forecast below zero
+            actual  forecast
+2012-12-25  1013.0    3271.0
+2012-12-26   441.0    1878.0
+2012-12-27  2114.0    2523.0
+2012-12-28  3095.0    3237.0
+2012-12-29  1341.0    2052.0
+2012-12-30  1796.0    2091.0
+2012-12-31  2729.0    1993.0
+Hours forecast below zero: 28 | lowest forecast: -103
+

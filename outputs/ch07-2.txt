@@ -1,0 +1,256 @@
+### ch09 | 2026-11-17 13:43 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Forecast 90 (too low):   loss 9.0
+Forecast 110 (too high): loss 1.0
+--- cell 2: # Pinball loss for different errors (actual minus forecast)
+[figure fig-1.pdf]
+--- cell 3: def check_interval(actual, lower, upper):
+--- cell 4: import holidays
+SeasonalNaiveDay 80% interval. Coverage: 71.9%  Average width: 1450
+SeasonalNaiveDay 95% interval. Coverage: 90.9%  Average width: 2218
+MSTL             80% interval. Coverage: 64.8%  Average width: 889
+MSTL             95% interval. Coverage: 84.8%  Average width: 1360
+--- cell 5: # One week of the backtest with MSTL's 80% interval
+[figure fig-2.pdf]
+--- cell 6: import lightgbm as lgb
+Median forecast MAE: 474.6 MW
+Coverage: 42.3%  Average width: 674
+Below the interval: 25.4%  Above the interval: 32.4%
+--- cell 7: # Train on the data before the backtest and check the interval on the training data itself
+Coverage: 80.4%  Average width: 536
+--- cell 8: def backtest(data, n_windows):
+Calibration: 2025-10-09 00:00:00 to 2025-11-05 23:00:00
+MAE in the calibration period: 300.1 MW
+MAE in the test period:        315.2 MW
+--- cell 9: # Absolute errors in the calibration period
+80% interval: forecast +/- 522 MW. Coverage: 79.8%  Average width: 1045
+95% interval: forecast +/- 852 MW. Coverage: 96.9%  Average width: 1704
+--- cell 10: # The same week with the conformal 80% interval
+[figure fig-3.pdf]
+--- cell 11: from mlforecast.utils import PredictionIntervals
+                    ds  LightGBM  LightGBM-lo-80  LightGBM-hi-80   actual
+0  2025-12-31 00:00:00   11825.0         11726.0         11923.0  11825.0
+3  2025-12-31 03:00:00   11933.0         11680.0         12185.0  12089.0
+6  2025-12-31 06:00:00   12962.0         12504.0         13420.0  13018.0
+9  2025-12-31 09:00:00   13278.0         12797.0         13760.0  13484.0
+12 2025-12-31 12:00:00   13189.0         12725.0         13652.0  13344.0
+15 2025-12-31 15:00:00   13174.0         12485.0         13863.0  13070.0
+18 2025-12-31 18:00:00   12929.0         12359.0         13498.0  12623.0
+21 2025-12-31 21:00:00   12641.0         12099.0         13183.0  12558.0
+--- cell 12: from mlforecast.lag_transforms import RollingMean
+Stock = average
+  Pinball loss (q=0.9): 0.224
+  Days sold out: 51.9%
+  Lost sales: 80232  Thrown away: 62867
+Stock = q90
+  Pinball loss (q=0.9): 0.115
+  Days sold out: 5.6%
+  Lost sales: 6260  Thrown away: 345028
+--- cell 13: intervals = {'MSTL formula': (cv_stat['y'], cv_stat['MSTL-lo-80'], cv_stat['MSTL-hi-80']),
+                      coverage (%)  width (MW)  pinball loss (MW)
+MSTL formula                  64.8       889.0               85.4
+LightGBM quantiles            42.3       674.0              134.6
+LightGBM + conformal          79.8      1044.5               70.5
+
+### ch09 | 2026-11-17 13:45 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Forecast 90 (too low):   loss 9.0
+Forecast 110 (too high): loss 1.0
+--- cell 2: # Pinball loss for different errors (actual minus forecast)
+[figure fig-1.pdf]
+--- cell 3: def check_interval(actual, lower, upper):
+--- cell 4: import holidays
+SeasonalNaiveDay 80% interval. Coverage: 71.9%  Average width: 1450
+SeasonalNaiveDay 95% interval. Coverage: 90.9%  Average width: 2218
+MSTL             80% interval. Coverage: 64.8%  Average width: 889
+MSTL             95% interval. Coverage: 84.8%  Average width: 1360
+--- cell 5: # One week of the backtest with MSTL's 80% interval
+[figure fig-2.pdf]
+--- cell 6: import lightgbm as lgb
+Median forecast MAE: 474.6 MW
+Coverage: 42.3%  Average width: 674
+Below the interval: 25.4%  Above the interval: 32.4%
+--- cell 7: # Train on the data before the backtest and check the interval on the training data itself
+Coverage: 80.4%  Average width: 536
+--- cell 8: def backtest(data, n_windows):
+Calibration: 2025-10-09 00:00:00 to 2025-11-05 23:00:00
+MAE in the calibration period: 300.1 MW
+MAE in the test period:        315.2 MW
+--- cell 9: # Absolute errors in the calibration period
+80% interval: forecast +/- 522 MW. Coverage: 79.8%  Average width: 1045
+95% interval: forecast +/- 852 MW. Coverage: 96.9%  Average width: 1704
+--- cell 10: # The same week with the conformal 80% interval
+[figure fig-3.pdf]
+--- cell 11: from mlforecast.utils import PredictionIntervals
+                    ds  LightGBM  LightGBM-lo-80  LightGBM-hi-80   actual
+0  2025-12-31 00:00:00   11825.0         11726.0         11923.0  11825.0
+3  2025-12-31 03:00:00   11933.0         11680.0         12185.0  12089.0
+6  2025-12-31 06:00:00   12962.0         12504.0         13420.0  13018.0
+9  2025-12-31 09:00:00   13278.0         12797.0         13760.0  13484.0
+12 2025-12-31 12:00:00   13189.0         12725.0         13652.0  13344.0
+15 2025-12-31 15:00:00   13174.0         12485.0         13863.0  13070.0
+18 2025-12-31 18:00:00   12929.0         12359.0         13498.0  12623.0
+21 2025-12-31 21:00:00   12641.0         12099.0         13183.0  12558.0
+Hours inside the 80% interval: 24 of 24
+--- cell 12: from mlforecast.lag_transforms import RollingMean
+Stock = average
+  Pinball loss (q=0.9): 0.224
+  Days sold out: 51.9%
+  Lost sales: 80232  Thrown away: 62867
+Stock = q90
+  Pinball loss (q=0.9): 0.115
+  Days sold out: 5.6%
+  Lost sales: 6260  Thrown away: 345028
+--- cell 13: intervals = {'MSTL formula': (cv_stat['y'], cv_stat['MSTL-lo-80'], cv_stat['MSTL-hi-80']),
+                      coverage (%)  width (MW)  pinball loss (MW)
+MSTL formula                  64.8       889.0               85.4
+LightGBM quantiles            42.3       674.0              134.6
+LightGBM + conformal          79.8      1044.5               70.5
+
+### ch09 | 2026-11-17 13:47 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Forecast 90 (too low):   loss 9.0
+Forecast 110 (too high): loss 1.0
+--- cell 2: # Pinball loss for different errors (actual minus forecast)
+[figure fig-1.pdf]
+--- cell 3: def check_interval(actual, lower, upper):
+--- cell 4: import holidays
+SeasonalNaiveDay 80% interval. Coverage: 71.9%  Average width: 1450
+SeasonalNaiveDay 95% interval. Coverage: 90.9%  Average width: 2218
+MSTL             80% interval. Coverage: 64.8%  Average width: 889
+MSTL             95% interval. Coverage: 84.8%  Average width: 1360
+--- cell 5: # One week of the backtest with MSTL's 80% interval
+[figure fig-2.pdf]
+--- cell 6: import lightgbm as lgb
+Median forecast MAE: 474.6 MW
+Coverage: 42.3%  Average width: 674
+Below the interval: 25.4%  Above the interval: 32.4%
+--- cell 7: # Train on the data before the backtest and check the interval on the training data itself
+Coverage: 80.4%  Average width: 536
+--- cell 8: def backtest(data, n_windows):
+Calibration: 2025-10-09 00:00:00 to 2025-11-05 23:00:00
+MAE in the calibration period: 300.1 MW
+MAE in the test period:        315.2 MW
+--- cell 9: # Absolute errors in the calibration period
+80% interval: forecast +/- 522 MW. Coverage: 79.8%  Average width: 1045
+95% interval: forecast +/- 852 MW. Coverage: 96.9%  Average width: 1704
+--- cell 10: # The same week with the conformal 80% interval
+[figure fig-3.pdf]
+--- cell 11: from mlforecast.utils import PredictionIntervals
+                    ds  LightGBM  LightGBM-lo-80  LightGBM-hi-80   actual
+0  2025-12-31 00:00:00   11825.0         11726.0         11923.0  11825.0
+3  2025-12-31 03:00:00   11933.0         11680.0         12185.0  12089.0
+6  2025-12-31 06:00:00   12962.0         12504.0         13420.0  13018.0
+9  2025-12-31 09:00:00   13278.0         12797.0         13760.0  13484.0
+12 2025-12-31 12:00:00   13189.0         12725.0         13652.0  13344.0
+15 2025-12-31 15:00:00   13174.0         12485.0         13863.0  13070.0
+18 2025-12-31 18:00:00   12929.0         12359.0         13498.0  12623.0
+21 2025-12-31 21:00:00   12641.0         12099.0         13183.0  12558.0
+Hours inside the 80% interval: 24 of 24
+--- cell 12: from mlforecast.lag_transforms import RollingMean
+Stock = average
+  Pinball loss (q=0.9): 0.224
+  Days sold out: 51.9%
+  Lost sales: 80232  Thrown away: 62867
+Stock = q90
+  Pinball loss (q=0.9): 0.115
+  Days sold out: 5.6%
+  Lost sales: 6260  Thrown away: 345028
+--- cell 13: intervals = {'MSTL formula': (cv_stat['y'], cv_stat['MSTL-lo-80'], cv_stat['MSTL-hi-80']),
+                      coverage (%)  width (MW)  pinball loss (MW)
+MSTL formula                  64.8       889.0               85.4
+LightGBM quantiles            42.3       674.0              134.6
+LightGBM + conformal          79.8      1044.5               70.5
+
+### 2026-11-17 13:48 | arm64 | Python 3.13.7 | in exercises/ch09
+$ ../../.venv/bin/python solution.py
+.venv/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py:134: UserWarning: Could not find the number of physical cores for the following reason:
+invalid literal for int() with base 10: ''
+Returning the number of logical cores instead. You can silence this warning by setting LOKY_MAX_CPU_COUNT to the number of cores you want to use.
+  warnings.warn(
+  File ".venv/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py", line 264, in _count_physical_cores
+    cpu_count_physical = _count_physical_cores_darwin()
+  File ".venv/lib/python3.13/site-packages/joblib/externals/loky/backend/context.py", line 420, in _count_physical_cores_darwin
+    return int(cpu_info)
+OMP: Warning #179: Function Can't set size of /tmp file failed:
+Newsvendor formula: q = 4 / (4 + 1) = 0.80
+          days sold out (%)  lost sales  thrown away  total cost
+quantile                                                        
+q50                    52.9     80637.0      60685.6    383233.4
+q60                    41.1     56699.5      88038.7    314836.8
+q70                    28.3     35213.9     130105.4    270961.2
+q80                    15.7     18254.3     199513.3    272530.4
+q90                     5.6      6259.6     345028.2    370066.6
+q95                     2.1      2393.6     529549.8    539124.4
+Lowest cost: q70
+[exit 0]
+
+### ch09 | 2026-11-17 13:53 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Forecast 90 (too low):   loss 9.0
+Forecast 110 (too high): loss 1.0
+--- cell 2: # Pinball loss for different errors (actual minus forecast)
+[figure fig-1.pdf]
+--- cell 3: def check_interval(actual, lower, upper):
+--- cell 4: import holidays
+SeasonalNaiveDay 80% interval. Coverage: 71.9%  Average width: 1450
+SeasonalNaiveDay 95% interval. Coverage: 90.9%  Average width: 2218
+MSTL             80% interval. Coverage: 64.8%  Average width: 889
+MSTL             95% interval. Coverage: 84.8%  Average width: 1360
+--- cell 5: import matplotlib.dates as mdates
+[figure fig-2.pdf]
+--- cell 6: import lightgbm as lgb
+Median forecast MAE: 474.6 MW
+Coverage: 42.3%  Average width: 674
+Below the interval: 25.4%  Above the interval: 32.4%
+--- cell 7: # Train on the data before the backtest and check the interval on the training data itself
+Coverage: 80.4%  Average width: 536
+--- cell 8: def backtest(data, n_windows):
+Calibration: 2025-10-09 00:00:00 to 2025-11-05 23:00:00
+MAE in the calibration period: 300.1 MW
+MAE in the test period:        315.2 MW
+--- cell 9: # Absolute errors in the calibration period
+80% interval: forecast +/- 522 MW. Coverage: 79.8%  Average width: 1045
+95% interval: forecast +/- 852 MW. Coverage: 96.9%  Average width: 1704
+--- cell 10: # The same week with the conformal 80% interval
+[figure fig-3.pdf]
+--- cell 11: from mlforecast.utils import PredictionIntervals
+                    ds  LightGBM  LightGBM-lo-80  LightGBM-hi-80   actual
+0  2025-12-31 00:00:00   11825.0         11726.0         11923.0  11825.0
+3  2025-12-31 03:00:00   11933.0         11680.0         12185.0  12089.0
+6  2025-12-31 06:00:00   12962.0         12504.0         13420.0  13018.0
+9  2025-12-31 09:00:00   13278.0         12797.0         13760.0  13484.0
+12 2025-12-31 12:00:00   13189.0         12725.0         13652.0  13344.0
+15 2025-12-31 15:00:00   13174.0         12485.0         13863.0  13070.0
+18 2025-12-31 18:00:00   12929.0         12359.0         13498.0  12623.0
+21 2025-12-31 21:00:00   12641.0         12099.0         13183.0  12558.0
+Hours inside the 80% interval: 24 of 24
+--- cell 12: from mlforecast.lag_transforms import RollingMean
+Stock = average
+  Pinball loss (q=0.9): 0.224
+  Days sold out: 51.9%
+  Lost sales: 80232  Thrown away: 62867
+Stock = q90
+  Pinball loss (q=0.9): 0.115
+  Days sold out: 5.6%
+  Lost sales: 6260  Thrown away: 345028
+--- cell 13: # Each interval: the backtest results and the names of its lower and upper bounds
+                      coverage (%)  width (MW)  pinball loss (MW)
+MSTL formula                  64.8       889.0               85.4
+LightGBM quantiles            42.3       674.0              134.6
+LightGBM + conformal          79.8      1044.5               70.5
+
+### 2026-11-17 13:53 | arm64 | Python 3.13.7 | in exercises/ch09
+$ ../../.venv/bin/python solution.py
+Newsvendor formula: q = 4 / (4 + 1) = 0.80
+          days sold out (%)  lost sales  thrown away  total cost
+quantile                                                        
+q50                    52.9     80637.0      60685.6    383233.4
+q60                    41.1     56699.5      88038.7    314836.8
+q70                    28.3     35213.9     130105.4    270961.2
+q80                    15.7     18254.3     199513.3    272530.4
+q90                     5.6      6259.6     345028.2    370066.6
+q95                     2.1      2393.6     529549.8    539124.4
+Lowest cost: q70
+[exit 0]
+

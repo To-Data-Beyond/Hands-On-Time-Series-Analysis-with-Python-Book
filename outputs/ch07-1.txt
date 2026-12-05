@@ -1,0 +1,247 @@
+### ch08 | 2026-11-16 14:41 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+|--- hour <= 6.50
+|   |--- hour <= 5.50
+|   |   |--- value: [24.28]
+|   |--- hour >  5.50
+|   |   |--- value: [75.42]
+|--- hour >  6.50
+|   |--- temp_c <= 20.09
+|   |   |--- value: [174.59]
+|   |--- temp_c >  20.09
+|   |   |--- value: [315.93]
+
+--- cell 2: from sklearn.linear_model import LinearRegression
+Highest value in training:   120194
+Highest forecast of the tree: 120194
+[figure fig-1.pdf]
+--- cell 3: # Gradient boosting by hand
+Start:     MAE 142.5
+  1 trees: MAE 120.4
+  2 trees: MAE 106.7
+  3 trees: MAE 97.9
+ 10 trees: MAE 72.2
+ 50 trees: MAE 58.5
+100 trees: MAE 56.9
+--- cell 4: import lightgbm as lgb
+LightGBM MAE: 41.4 bikes per hour (Ridge in Chapter 7: 53.2)
+Hours forecast below zero: 9
+--- cell 5: # The last test week: daily totals
+            actual  forecast
+2012-12-25  1013.0    2642.0
+2012-12-26   441.0    1046.0
+2012-12-27  2114.0    2692.0
+2012-12-28  3095.0    2868.0
+2012-12-29  1341.0    2010.0
+2012-12-30  1796.0    1507.0
+2012-12-31  2729.0    1949.0
+--- cell 6: import holidays
+                       ds        y  temperature  hour  dayofweek  holiday
+61365 2025-12-31 21:00:00  12557.5        -14.6    23          2        0
+61366 2025-12-31 22:00:00  12435.8        -14.7     0          3        1
+61367 2025-12-31 23:00:00  12259.2        -14.9     1          3        1
+--- cell 7: from mlforecast import MLForecast
+--- cell 8: cv = backtest(['hour', 'dayofweek'], lags=[24, 48, 168])
+MAE: 537.8 MW
+--- cell 9: cv = backtest(['hour', 'dayofweek', 'temperature'], lags=[24, 48, 168])
+MAE: 475.3 MW
+--- cell 10: cv = backtest(['hour', 'dayofweek', 'temperature', 'holiday'], lags=[1, 2, 24, 168],
+MAE: 344.5 MW
+--- cell 11: # Temperature changes over 1 and 24 hours
+MAE: 315.2 MW
+--- cell 12: # One week of the backtest
+[figure fig-2.pdf]
+--- cell 13: import time
+MAE: 320.1 MW
+Time: 105 seconds
+--- cell 14: # FreshRetailNet-50K with its exogenous variables
+(4500000, 8) (350000, 8)
+--- cell 15: from mlforecast.lag_transforms import RollingMean
+Trained and forecast 50,000 series in 9 seconds
+--- cell 16: from functools import partial
+  metric  LightGBM
+0    mae     0.409
+1   mase     0.911
+WAPE: 34.3%
+--- cell 17: booster = fcst.models_['LightGBM'].booster_
+                                 split  gain
+rolling_mean_lag1_window_size7     7.0  49.8
+discount                          16.5  35.9
+rolling_mean_lag1_window_size28    6.4   3.8
+lag1                              12.4   3.0
+lag7                               9.3   2.8
+dayofweek                          9.0   1.2
+holiday_flag                       3.0   1.0
+lag14                              8.4   0.9
+precpt                            13.6   0.7
+avg_temperature                   12.7   0.6
+activity_flag                      1.6   0.2
+[figure fig-3.pdf]
+
+### 2026-11-16 14:42 | arm64 | Python 3.13.7 | in exercises/ch08
+$ ../../.venv/bin/python solution.py
+chapter model (no static features)       WAPE 34.27%  (9 s)
++ city and product categories            WAPE 33.90%  (10 s)
++ categories, direct strategy (7 models) WAPE 35.41%  (57 s)
+[exit 0]
+
+### ch08 | 2026-12-03 18:27 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+|--- hour <= 6.50
+|   |--- hour <= 5.50
+|   |   |--- value: [24.28]
+|   |--- hour >  5.50
+|   |   |--- value: [75.42]
+|--- hour >  6.50
+|   |--- temp_c <= 20.09
+|   |   |--- value: [174.59]
+|   |--- temp_c >  20.09
+|   |   |--- value: [315.93]
+
+--- cell 2: from sklearn.linear_model import LinearRegression
+Highest value in training:   120194
+Highest forecast of the tree: 120194
+[figure fig-1.pdf]
+--- cell 3: # Gradient boosting by hand
+Start:     MAE 142.5
+  1 trees: MAE 120.4
+  2 trees: MAE 106.7
+  3 trees: MAE 97.9
+ 10 trees: MAE 72.2
+ 50 trees: MAE 58.5
+100 trees: MAE 56.9
+--- cell 4: import lightgbm as lgb
+LightGBM MAE: 41.4 bikes per hour (Ridge in Chapter 7: 53.2)
+Hours forecast below zero: 9
+--- cell 5: # The last test week: daily totals
+            actual  forecast
+2012-12-25  1013.0    2642.0
+2012-12-26   441.0    1046.0
+2012-12-27  2114.0    2692.0
+2012-12-28  3095.0    2868.0
+2012-12-29  1341.0    2010.0
+2012-12-30  1796.0    1507.0
+2012-12-31  2729.0    1949.0
+--- cell 6: import holidays
+                       ds        y  temperature  hour  dayofweek  holiday
+61365 2025-12-31 21:00:00  12557.5        -14.6    23          2        0
+61366 2025-12-31 22:00:00  12435.8        -14.7     0          3        1
+61367 2025-12-31 23:00:00  12259.2        -14.9     1          3        1
+--- cell 7: from mlforecast import MLForecast
+--- cell 8: cv = backtest(['hour', 'dayofweek'], lags=[24, 48, 168])
+MAE: 537.8 MW
+--- cell 9: cv = backtest(['hour', 'dayofweek', 'temperature'], lags=[24, 48, 168])
+MAE: 475.3 MW
+--- cell 10: cv = backtest(['hour', 'dayofweek', 'temperature', 'holiday'],
+MAE: 344.5 MW
+--- cell 11: # Temperature changes over 1 and 24 hours
+MAE: 315.2 MW
+--- cell 12: # One week of the backtest
+[figure fig-2.pdf]
+--- cell 13: import time
+MAE: 320.1 MW
+Time: 103 seconds
+--- cell 14: # FreshRetailNet-50K with its exogenous variables
+(4500000, 8) (350000, 8)
+--- cell 15: from mlforecast.lag_transforms import RollingMean
+Trained and forecast 50,000 series in 8 seconds
+--- cell 16: from functools import partial
+  metric  LightGBM
+0    mae     0.409
+1   mase     0.911
+WAPE: 34.3%
+--- cell 17: booster = fcst.models_['LightGBM'].booster_
+                                 split  gain
+rolling_mean_lag1_window_size7     7.0  49.8
+discount                          16.5  35.9
+rolling_mean_lag1_window_size28    6.4   3.8
+lag1                              12.4   3.0
+lag7                               9.3   2.8
+dayofweek                          9.0   1.2
+holiday_flag                       3.0   1.0
+lag14                              8.4   0.9
+precpt                            13.6   0.7
+avg_temperature                   12.7   0.6
+activity_flag                      1.6   0.2
+[figure fig-3.pdf]
+
+### ch07-1 | 2026-12-05 02:35 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+|--- hour <= 6.50
+|   |--- hour <= 5.50
+|   |   |--- value: [24.28]
+|   |--- hour >  5.50
+|   |   |--- value: [75.42]
+|--- hour >  6.50
+|   |--- temp_c <= 20.09
+|   |   |--- value: [174.59]
+|   |--- temp_c >  20.09
+|   |   |--- value: [315.93]
+
+--- cell 2: from sklearn.linear_model import LinearRegression
+Highest value in training:   120194
+Highest forecast of the tree: 120194
+[figure fig-1.pdf]
+--- cell 3: # Gradient boosting by hand
+Start:     MAE 142.5
+  1 trees: MAE 120.4
+  2 trees: MAE 106.7
+  3 trees: MAE 97.9
+ 10 trees: MAE 72.2
+ 50 trees: MAE 58.5
+100 trees: MAE 56.9
+--- cell 4: import lightgbm as lgb
+LightGBM MAE: 41.4 bikes per hour (Ridge in Chapter 6: 53.2)
+Hours forecast below zero: 9
+--- cell 5: # The last test week: daily totals
+            actual  forecast
+2012-12-25  1013.0    2642.0
+2012-12-26   441.0    1046.0
+2012-12-27  2114.0    2692.0
+2012-12-28  3095.0    2868.0
+2012-12-29  1341.0    2010.0
+2012-12-30  1796.0    1507.0
+2012-12-31  2729.0    1949.0
+--- cell 6: import holidays
+                       ds        y  temperature  hour  dayofweek  holiday
+61365 2025-12-31 21:00:00  12557.5        -14.6    23          2        0
+61366 2025-12-31 22:00:00  12435.8        -14.7     0          3        1
+61367 2025-12-31 23:00:00  12259.2        -14.9     1          3        1
+--- cell 7: from mlforecast import MLForecast
+--- cell 8: cv = backtest(['hour', 'dayofweek'], lags=[24, 48, 168])
+MAE: 537.8 MW
+--- cell 9: cv = backtest(['hour', 'dayofweek', 'temperature'], lags=[24, 48, 168])
+MAE: 475.3 MW
+--- cell 10: cv = backtest(['hour', 'dayofweek', 'temperature', 'holiday'],
+MAE: 344.5 MW
+--- cell 11: # Temperature changes over 1 and 24 hours
+MAE: 315.2 MW
+--- cell 12: # One week of the backtest
+[figure fig-2.pdf]
+--- cell 13: import time
+MAE: 320.1 MW
+Time: 99 seconds
+--- cell 14: # FreshRetailNet-50K with its exogenous variables
+(4500000, 8) (350000, 8)
+--- cell 15: from mlforecast.lag_transforms import RollingMean
+Trained and forecast 50,000 series in 9 seconds
+--- cell 16: from functools import partial
+  metric  LightGBM
+0    mae     0.409
+1   mase     0.911
+WAPE: 34.3%
+--- cell 17: booster = fcst.models_['LightGBM'].booster_
+                                 split  gain
+rolling_mean_lag1_window_size7     7.0  49.8
+discount                          16.5  35.9
+rolling_mean_lag1_window_size28    6.4   3.8
+lag1                              12.4   3.0
+lag7                               9.3   2.8
+dayofweek                          9.0   1.2
+holiday_flag                       3.0   1.0
+lag14                              8.4   0.9
+precpt                            13.6   0.7
+avg_temperature                   12.7   0.6
+activity_flag                      1.6   0.2
+[figure fig-3.pdf]
+

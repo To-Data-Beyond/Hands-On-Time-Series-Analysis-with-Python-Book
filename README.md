@@ -1,32 +1,72 @@
-# Hands-On Time Series Analysis with Python #
+# Hands-on Time Series Analysis and Forecasting (2nd Edition): code
 
-[![GitHub license](https://img.shields.io/github/license/youssefHosni/Practical-Time-Series-In-Python.svg)](https://github.com/youssefHosni/Practical-Time-Series-In-Python/blob/master/LICENSE)
-[![GitHub contributors](https://img.shields.io/github/contributors/youssefHosni/Practical-Time-Series-In-Python.svg)](https://GitHub.com/youssefHosni/Practical-Time-Series-In-Python/graphs/contributors/)
-[![GitHub issues](https://img.shields.io/github/issues/youssefHosni/Practical-Time-Series-In-Python.svg)](https://GitHub.com/youssefHosni/Practical-Time-Series-In-Python/issues/)
-[![GitHub pull-requests](https://img.shields.io/github/issues-pr/youssefHosni/Practical-Time-Series-In-Python.svg)](https://GitHub.com/youssefHosni/Practical-Time-Series-In-Python/pulls/)
-[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com)
+*A Practical Guide from Classical Models to Deep Learning and Generative AI, with Industry Projects* · by Youssef Hosni
+(To Data & Beyond)
 
-[![GitHub watchers](https://img.shields.io/github/watchers/youssefHosni/Practical-Time-Series-In-Python.svg?style=social&label=Watch)](https://GitHub.com/youssefHosni/Practical-Time-Series-In-Python/watchers/)
-[![GitHub forks](https://img.shields.io/github/forks/youssefHosni/Practical-Time-Series-In-Python.svg?style=social&label=Fork)](https://GitHub.com/youssefHosni/Practical-Time-Series-In-Python/network/)
-[![GitHub stars](https://img.shields.io/github/stars/youssefHosni/Practical-Time-Series-In-Python.svg?style=social&label=Star)](https://GitHub.com/youssefHosni/Practical-Time-Series-In-Python/stargazers/)
-![alt_text](https://github.com/youssefHosni/Practical-Time-Series-In-Python/blob/main/Time-Series-Analysis.jpg)
+<p align="center">
+  <img src="assets/front-cover.jpg" alt="Front cover of Hands-on Time Series Analysis and Forecasting, 2nd Edition" width="45%">
+  &nbsp;
+  <img src="assets/back-cover.jpg" alt="Back cover of Hands-on Time Series Analysis and Forecasting, 2nd Edition" width="45%">
+</p>
 
-Time series data is one of the most common data types in the industry and you will probably be working with it in your career. Therefore understanding how to work with it and how to apply analytical and forecasting techniques are critical for every aspiring data scientist. In this series of articles, I will go through the basic techniques to work with time-series data, starting from data manipulation, analysis, and visualization to understand your data and prepare it and then using the statistical, machine, and deep learning techniques for forecasting and classification. It will be more of a practical guide in which I will be applying each discussed and explained concept to real data.
+Time series data is one of the most common data types in the industry, and you will probably be working with it in
+your career. This repository has every notebook, script and dataset of the book, one folder per chapter. Every listing
+in the book was run before it was printed; `outputs/` holds those runs, so you can compare yours against them.
 
-This repository contains the codes and the data used in the [Time Series In Python series of articles on medium](https://medium.com/@youssefraafat57/list/time-series-in-python-a152db6b5b2c), this series will contain ten articles as the following:
+The examples use open data from industry: the hourly electricity load of Finland and Germany with the weather, the
+sales of 50,000 store products (FreshRetailNet-50K), jet engine sensors (NASA C-MAPSS), machine and pump sensors (NAB,
+SKAB), car parts sales and more. `data/DATASETS.md` lists the source and license of each one.
 
-1. Manipulating Time Series Data In Python Pandas [A Practical Guide] [Codes & Data](https://github.com/youssefHosni/Time-Series-With-Python/tree/main/Time%20Series%20Manipulation) | [Article](https://pub.towardsai.net/manipulating-time-series-data-in-python-49aed42685a0) | [Kaggle Notebook](https://www.kaggle.com/code/youssef19/manipulating-time-series-data-in-python)
-2. Time Series Analysis in Python Pandas [A Practical Guide] [Codes & Data](https://github.com/youssefHosni/Time-Series-With-Python/tree/main/Time%20Series%20Analysis) | [Article](https://pub.towardsai.net/time-series-data-analysis-in-python-1492ee4ca974) | [Kaggle Notebook](https://www.kaggle.com/code/youssef19/time-series-exploratory-data-analysis-in-python)
-3. Visualizing Time Series Data in Python [A practical Guide] [Codes & Data](https://github.com/youssefHosni/Time-Series-With-Python/tree/main/Time%20Series%20Data%20Visualization) | [Article](https://pub.towardsai.net/time-series-data-visualization-in-python-2b1959726312) | [Kaggle Notebook](https://www.kaggle.com/code/youssef19/time-series-data-visualization-in-python)
-4. Arima Models in Python [A practical Guide] [Part1] [Codes & Data](https://pub.towardsai.net/time-series-forecasting-with-arima-models-in-python-part-1-c2940a7dbc48) | [Article](https://pub.towardsai.net/time-series-forecasting-with-arima-models-in-python-part-1-c2940a7dbc48) | [Kaggle Notebook](https://www.kaggle.com/code/youssef19/time-series-forecasting-with-arima-models-part-1)
-5. Arima Models in Python [A practical Guide] [Part2] [Codes & Data](https://pub.towardsai.net/time-series-forecasting-with-arima-models-in-python-part-1-c2940a7dbc48) | [Article](https://pub.towardsai.net/time-series-forecasting-with-arima-models-in-python-part-2-91a30d10efb0) | [Kaggle Notebook](https://www.kaggle.com/code/youssef19/time-series-forecasting-with-arima-models-part-2)
-6. Machine Learning for Time Series Data [A practical Guide] [Regression] [Codes & Data](https://github.com/youssefHosni/Time-Series-With-Python/tree/main/Machine%20Learning%20For%20Time%20Series) | [Article](https://pub.towardsai.net/machine-learning-for-time-series-data-in-python-regression-5e19fa2e7471) | [Kaggle Notebook]()
+| Folder | Chapter |
+|---|---|
+| `ch01/` | 1. Manipulating Time Series Data |
+| `ch02/` | 2. Visualizing Time Series Data |
+| `ch03/` | 3. Time Series Data Analysis |
+| `ch04/` | 4. Forecasting Basics: Baselines, Metrics and Backtesting |
+| `ch05/` | 5. Time Series Forecasting with ARIMA and Exponential Smoothing |
+| `ch06/` | 6. Time Series Forecasting with Machine Learning |
+| `ch07/` | 7. Gradient Boosting, Global Models and Probabilistic Forecasting |
+| `ch08/` | 8. Neural Networks, CNNs and RNNs with PyTorch |
+| `ch09/` | 9. Attention, Transformers and Modern Neural Forecasters |
+| `ch10/` | 10. Large Language Models and Time Series Foundation Models (`moirai/`: Moirai 2.0 in its own environment) |
+| `ch11/` | 11. Synthetic Time Series and AI Agents |
+| `ch12/` | 12. Anomaly Detection and Predictive Maintenance (`aeon/`: MiniRocket in its own environment) |
+| `ch13/` | 13. Many Series: Hierarchical and Intermittent Demand |
+| `ch14/` | 14. Taking Forecasts to Production (scripts: the forecaster, the daily job, the monitor, a FastAPI service and its Dockerfile) |
+| `ch15/` | 15. Two Industry Projects: Retail Demand and Energy with Weather |
 
-## Learning Resoruces ##
-  
-10. [Ten Top Time Series Courses to Proficient This Important Data Science Skills](https://pub.towardsai.net/10-top-time-series-courses-to-proficient-this-important-data-science-skills-565212d29a0?sk=8210dcce7c3cd3d6aa61b9a1d2ee6b96)
-11. [Level Up Your Time Series Analysis Skills with These 5 Books](https://medium.com/geekculture/level-up-your-time-series-analysis-skills-with-these-5-books-53d49b0c3ab3?sk=e39c5e934a25ff0e19f60ccaa24b2473)
-12. [13 Guided Time Series Projects to Build Your Portfolio](https://pub.towardsai.net/10-top-time-series-courses-to-proficient-this-important-data-science-skills-565212d29a0?sk=8210dcce7c3cd3d6aa61b9a1d2ee6b96)
+Chapters with several parts have one notebook per part (`ch08/ch08-1.ipynb` to `ch08-3.ipynb`). `exercises/` holds
+the answer to each exercise, and `data/` the datasets with `get_data.py`, the script that downloads them.
 
+## Run a chapter
 
-    
+The repository uses [uv](https://docs.astral.sh/uv/), which installs Python 3.13 and the exact package versions of
+`uv.lock`:
+
+```bash
+git clone https://github.com/To-Data-Beyond/Hands-On-Time-Series-Analysis-with-Python-Book
+cd Hands-On-Time-Series-Analysis-with-Python-Book
+uv sync
+uv run python data/get_data.py freshretailnet cmapss skab carparts
+uv run jupyter lab
+```
+
+Four datasets are not stored here, because they are large or their license doesn't allow it: the `get_data.py` line
+downloads them. Chapters 10 and 11 call the Claude API: put your key in a `.env` file as `ANTHROPIC_API_KEY=...`
+(it is ignored by git). Appendix A of the book walks through the setup.
+
+## Versions
+
+Run in November and December 2026 on Python 3.13 with pandas 2.3, statsmodels 0.15, scikit-learn 1.9,
+LightGBM 4.7, the Nixtla libraries (StatsForecast, MLForecast, NeuralForecast), PyTorch 2.15 on CPU, Chronos-2,
+TimesFM and the Claude Agent SDK. Everything is pinned in `uv.lock`, so the examples keep working when new versions
+come out.
+
+## The first edition
+
+The code of the first edition (*Hands-On Time Series Analysis with Python*) is on the
+[`edition-1`](../../tree/edition-1) branch.
+
+## License
+
+The code is MIT, see `LICENSE`. The datasets keep their own licenses, listed in `data/DATASETS.md`.

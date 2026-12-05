@@ -1,0 +1,430 @@
+### 2026-12-03 13:20 | arm64 | Python 3.13.7 | in ch24
+$ python chronos_forecast.py 2024-02-01 2024-12-31
+W1203 13:20:52.840000 90493 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 170/170 [00:00<00:00, 22350.69it/s]
+load_mw: 335 days in 55 s
+solar_mw: 335 days in 36 s
+16,080 forecasts written to chronos_2024.parquet
+[exit 0]
+
+### 2026-12-03 13:22 | arm64 | Python 3.13.7 | in ch24
+$ python neural_forecast.py 2024-02-01 2024-12-31
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+💡 Tip: For seamless cloud logging and experiment tracking, try installing [litlogger](https://pypi.org/project/litlogger/) to enable LitLogger, which logs metrics and artifacts automatically to the Lightning Experiments platform.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+February 2024 done, 90 s
+March 2024 done, 182 s
+April 2024 done, 279 s
+May 2024 done, 377 s
+June 2024 done, 476 s
+July 2024 done, 574 s
+August 2024 done, 679 s
+September 2024 done, 788 s
+October 2024 done, 897 s
+November 2024 done, 1008 s
+December 2024 done, 1119 s
+16,080 forecasts written to nhits_2024.parquet
+[exit 0]
+
+### 2026-12-03 13:41 | arm64 | Python 3.13.7 | in ch24
+$ python chronos_forecast.py 2025-01-01 2025-12-31
+W1203 13:41:44.899000 3528 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 170/170 [00:00<00:00, 6733.51it/s]
+load_mw: 365 days in 72 s
+solar_mw: 365 days in 45 s
+17,520 forecasts written to chronos_2025.parquet
+[exit 0]
+
+### ch24 | 2026-12-03 18:07 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+61,368 hours, from 01 January 2019 to 31 December 2025 (UTC)
+                load_mw  solar_mw  capacity_gw  radiation  solar_yield
+timestamp_utc                                                         
+2019           56777.14   4756.32        47.19     132.62         0.76
+2020           55254.76   5173.91        51.28     133.10         0.76
+2021           57602.83   5172.49        56.72     128.36         0.71
+2022           55055.98   6201.79        63.13     142.35         0.69
+2023           52326.89   6153.78        73.37     135.20         0.62
+--- cell 2: week = explore.loc['2023-06-11 22:00':'2023-06-18 21:00']
+[figure fig-1.pdf]
+Correlation with the load at 13:00 on summer weekdays:
+timestamp_utc  2019  2020  2021  2022  2023
+radiation      0.04 -0.24 -0.07  0.03 -0.20
+temperature    0.14  0.14 -0.02 -0.05  0.17
+--- cell 3: profile = explore.assign(month=when.month, local_hour=when.hour,
+January  load peaks at 18:00 German time; solar at 12:00 German time = 11:00 UTC
+July     load peaks at 11:00 German time; solar at 13:00 German time = 11:00 UTC
+--- cell 4: forecasts = read_csv('germany_weather_forecast.csv').loc['2024']
+Temperature (C)   forecast 24 hours ahead: MAE 0.70
+Temperature (C)   forecast 48 hours ahead: MAE 0.67
+Radiation (W/m2)  forecast 24 hours ahead: MAE 15.41
+Radiation (W/m2)  forecast 48 hours ahead: MAE 15.03
+--- cell 5: for day in ['2024-03-31', '2024-06-12', '2024-10-27']:
+2024-03-31: last known hour 30 Mar 08:00 UTC, 23 hours, 30 Mar 23:00 to 31 Mar 21:00 UTC
+2024-06-12: last known hour 11 Jun 08:00 UTC, 24 hours, 11 Jun 22:00 to 12 Jun 21:00 UTC
+2024-10-27: last known hour 26 Oct 08:00 UTC, 25 hours, 26 Oct 22:00 to 27 Oct 22:00 UTC
+--- cell 6: VALID = ('2024-02-01', '2024-12-31')
+Validation: 8,040 hours, test: 8,760 hours
+--- cell 7: published = read_csv('germany_published_forecast.csv')
+                               load MAE load bias solar MAE solar bias
+Seasonal naive (week / 2 days)     2424       196      2022          5
+Published forecast                 1829      -226       734        524
+Average load 52,414 MW, solar 7,254 MW
+--- cell 8: def lgbm():
+28 s
+MAE, bias: (2088, 35)
+--- cell 9: for name, lags, extra in [
+LightGBM, lags of 2+ days: MAE, bias (1427, 320)
+LightGBM, daily lags + day of year: MAE, bias (1378, 92)
+--- cell 10: final = features + ['dayofyear']
+Without holiday: MAE, bias (1615, 77)
+Without radiation: MAE, bias (1401, 56)
+--- cell 11: SOLAR = ['hour_utc', 'dayofyear', 'radiation']
+LightGBM solar, MW: MAE, bias (1920, -1843)
+LightGBM solar, share of capacity: MAE, bias (1401, 1155)
+LightGBM solar, share + last 28 days: MAE, bias (909, -207)
+--- cell 12: def read_forecasts(name):
+                                     load MAE load bias solar MAE solar bias
+Seasonal naive (week / 2 days)           2424       196      2022          5
+Published forecast                       1829      -226       734        524
+LightGBM, Chapter 8 setup                2088        35                     
+LightGBM, lags of 2+ days                1427       320                     
+LightGBM, daily lags + day of year       1378        92                     
+LightGBM solar, MW                                           1920      -1843
+LightGBM solar, share of capacity                            1401       1155
+LightGBM solar, share + last 28 days                          909       -207
+N-HiTS                                   1634       -11      1624         -1
+Chronos-2                                1331        60       932       -300
+LightGBM + Chronos-2                     1193        76       863       -253
+--- cell 13: perfect = df.assign(temp_forecast=df['temperature'],
+Perfect weather, load: MAE, bias (1372, 67)
+Perfect weather, solar: MAE, bias (849, 232)
+--- cell 14: test_hours = hours_of(TEST)
+                               load MAE load bias solar MAE solar bias
+Seasonal naive (week / 2 days)     2616       -58      2269         -4
+Published forecast                 1933       396       688        379
+LightGBM                           1365       145      1014       -329
+LightGBM + Chronos-2               1204        72       949       -414
+--- cell 15: error = (ensemble['load_mw'] - df.loc[test_hours, 'load_mw']).abs()
+                mean  size
+clock change  1348.0    48
+holiday       1616.0   480
+normal day    1179.0  8232
+Worst days: {'2025-03-07': 3181, '2025-12-24': 3244, '2025-11-23': 3704, '2025-10-03': 4235, '2025-04-18': 4966}
+2025-04-18 {'actual': 44963, 'LightGBM': 44262, 'Chronos-2': 55595, 'published': 46293}
+2025-10-03 {'actual': 45681, 'LightGBM': 45070, 'Chronos-2': 54753, 'published': 47515}
+--- cell 16: def conformal(forecast, errors, level=0.8, days=28):
+load_mw: conformal 80% range covers 77.6% (average width 3,748 MW); Chronos-2 75.3% (width 3,957 MW)
+  load coverage by quarter: {'Q1': '78%', 'Q2': '78%', 'Q3': '80%', 'Q4': '75%'}
+solar_mw: conformal 80% range covers 76.7% (average width 3,872 MW); Chronos-2 72.4% (width 2,562 MW)
+--- cell 17: weekly = pd.DataFrame({
+Weeks: 53, ours better than published in 50
+Alert limit 1,790 MW, weeks above it:
+              ours  published
+2025-01-05  1893.0     2326.0
+2025-01-12  1888.0     4090.0
+2025-10-05  2072.0     1897.0
+2025-11-23  1957.0     2608.0
+2025-12-28  1901.0     2320.0
+[figure fig-2.pdf]
+
+### 2026-12-03 18:07 | arm64 | Python 3.13.7 | in exercises/ch24
+$ python solution.py
+Chapter model                  MAE   1378 MW, bias    92 MW, summer 10:00-15:59 MAE  1544 MW
+With the solar generation      MAE   1363 MW, bias    42 MW, summer 10:00-15:59 MAE  1474 MW
+Solar instead of radiation     MAE   1368 MW, bias    40 MW, summer 10:00-15:59 MAE  1468 MW
+Solar forecast MAE in these hours: 909 MW
+[exit 0]
+
+### ch15-2 | 2026-12-05 03:03 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+61,368 hours, from 01 January 2019 to 31 December 2025 (UTC)
+                load_mw  solar_mw  capacity_gw  radiation  solar_yield
+timestamp_utc                                                         
+2019           56777.14   4756.32        47.19     132.62         0.76
+2020           55254.76   5173.91        51.28     133.10         0.76
+2021           57602.83   5172.49        56.72     128.36         0.71
+2022           55055.98   6201.79        63.13     142.35         0.69
+2023           52326.89   6153.78        73.37     135.20         0.62
+--- cell 2: week = explore.loc['2023-06-11 22:00':'2023-06-18 21:00']
+[figure fig-1.pdf]
+Correlation with the load at 13:00 on summer weekdays:
+timestamp_utc  2019  2020  2021  2022  2023
+radiation      0.04 -0.24 -0.07  0.03 -0.20
+temperature    0.14  0.14 -0.02 -0.05  0.17
+--- cell 3: profile = explore.assign(month=when.month, local_hour=when.hour,
+January  load peaks at 18:00 German time; solar at 12:00 German time = 11:00 UTC
+July     load peaks at 11:00 German time; solar at 13:00 German time = 11:00 UTC
+--- cell 4: forecasts = read_csv('germany_weather_forecast.csv').loc['2024']
+Temperature (C)   forecast 24 hours ahead: MAE 0.70
+Temperature (C)   forecast 48 hours ahead: MAE 0.67
+Radiation (W/m2)  forecast 24 hours ahead: MAE 15.41
+Radiation (W/m2)  forecast 48 hours ahead: MAE 15.03
+--- cell 5: for day in ['2024-03-31', '2024-06-12', '2024-10-27']:
+2024-03-31: last known hour 30 Mar 08:00 UTC, 23 hours, 30 Mar 23:00 to 31 Mar 21:00 UTC
+2024-06-12: last known hour 11 Jun 08:00 UTC, 24 hours, 11 Jun 22:00 to 12 Jun 21:00 UTC
+2024-10-27: last known hour 26 Oct 08:00 UTC, 25 hours, 26 Oct 22:00 to 27 Oct 22:00 UTC
+--- cell 6: VALID = ('2024-02-01', '2024-12-31')
+Validation: 8,040 hours, test: 8,760 hours
+--- cell 7: published = read_csv('germany_published_forecast.csv')
+                               load MAE load bias solar MAE solar bias
+Seasonal naive (week / 2 days)     2424       196      2022          5
+Published forecast                 1829      -226       734        524
+Average load 52,414 MW, solar 7,254 MW
+--- cell 8: def lgbm():
+60 s
+MAE, bias: (2088, 35)
+--- cell 9: for name, lags, extra in [
+LightGBM, lags of 2+ days: MAE, bias (1427, 320)
+LightGBM, daily lags + day of year: MAE, bias (1378, 92)
+--- cell 10: final = features + ['dayofyear']
+Without holiday: MAE, bias (1615, 77)
+Without radiation: MAE, bias (1401, 56)
+--- cell 11: SOLAR = ['hour_utc', 'dayofyear', 'radiation']
+LightGBM solar, MW: MAE, bias (1920, -1843)
+LightGBM solar, share of capacity: MAE, bias (1401, 1155)
+LightGBM solar, share + last 28 days: MAE, bias (909, -207)
+--- cell 12: def read_forecasts(name):
+                                     load MAE load bias solar MAE solar bias
+Seasonal naive (week / 2 days)           2424       196      2022          5
+Published forecast                       1829      -226       734        524
+LightGBM, Chapter 7 setup                2088        35                     
+LightGBM, lags of 2+ days                1427       320                     
+LightGBM, daily lags + day of year       1378        92                     
+LightGBM solar, MW                                           1920      -1843
+LightGBM solar, share of capacity                            1401       1155
+LightGBM solar, share + last 28 days                          909       -207
+N-HiTS                                   1634       -11      1624         -1
+Chronos-2                                1331        60       932       -300
+LightGBM + Chronos-2                     1193        76       863       -253
+--- cell 13: perfect = df.assign(temp_forecast=df['temperature'],
+Perfect weather, load: MAE, bias (1372, 67)
+Perfect weather, solar: MAE, bias (849, 232)
+--- cell 14: test_hours = hours_of(TEST)
+                               load MAE load bias solar MAE solar bias
+Seasonal naive (week / 2 days)     2616       -58      2269         -4
+Published forecast                 1933       396       688        379
+LightGBM                           1365       145      1014       -329
+LightGBM + Chronos-2               1204        72       949       -414
+--- cell 15: error = (ensemble['load_mw'] - df.loc[test_hours, 'load_mw']).abs()
+                mean  size
+clock change  1348.0    48
+holiday       1616.0   480
+normal day    1179.0  8232
+Worst days: {'2025-03-07': 3181, '2025-12-24': 3244, '2025-11-23': 3704, '2025-10-03': 4235, '2025-04-18': 4966}
+2025-04-18 {'actual': 44963, 'LightGBM': 44262, 'Chronos-2': 55595, 'published': 46293}
+2025-10-03 {'actual': 45681, 'LightGBM': 45070, 'Chronos-2': 54753, 'published': 47515}
+--- cell 16: def conformal(forecast, errors, level=0.8, days=28):
+load_mw: conformal 80% range covers 77.6% (average width 3,748 MW); Chronos-2 75.3% (width 3,957 MW)
+  load coverage by quarter: {'Q1': '78%', 'Q2': '78%', 'Q3': '80%', 'Q4': '75%'}
+solar_mw: conformal 80% range covers 76.7% (average width 3,872 MW); Chronos-2 72.4% (width 2,562 MW)
+--- cell 17: weekly = pd.DataFrame({
+Weeks: 53, ours better than published in 50
+Alert limit 1,790 MW, weeks above it:
+              ours  published
+2025-01-05  1893.0     2326.0
+2025-01-12  1888.0     4090.0
+2025-10-05  2072.0     1897.0
+2025-11-23  1957.0     2608.0
+2025-12-28  1901.0     2320.0
+[figure fig-2.pdf]
+

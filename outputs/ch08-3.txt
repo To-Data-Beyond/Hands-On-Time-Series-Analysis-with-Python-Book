@@ -1,0 +1,190 @@
+### ch12 | 2026-11-17 23:11 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Load:  [10517.5 10269.8 10234.2 10238.5 10374.8 10434.  10489.5 10501.5]
+Level: [10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 2: import torch
+Output:     torch.Size([1, 8, 1])
+Last state: torch.Size([1, 1, 1])
+[10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 3: for weight in [0.9, 1.1]:
+Weight 0.9: after 1 step 0.90, after 24 steps 0.08, after 168 steps 2.1e-08
+Weight 1.1: after 1 step 1.10, after 24 steps 9.85, after 168 steps 9e+06
+--- cell 4: torch.manual_seed(0)
+By hand: [0.1962 0.0102 0.0922]
+PyTorch: [0.1962 0.0102 0.0922]
+Forget gate at the last step: [0.61 0.58 0.52]
+--- cell 5: for cell in [nn.RNN, nn.LSTM, nn.GRU]:
+RNN  1152 weights
+LSTM 4608 weights
+GRU  3456 weights
+--- cell 6: lstm = nn.LSTM(input_size=2, hidden_size=32, num_layers=2, bidirectional=True, batch_first=True)
+Output:     torch.Size([5, 168, 64])
+Last state: torch.Size([4, 5, 32])
+--- cell 7: from torch.utils.data import Dataset, DataLoader
+--- cell 8: class Forecaster(nn.Module):
+--- cell 9: class RecurrentBody(nn.Module):
+RNN: validation MAE 224.1 MW, test MAE per seed 305.7 to 325.7 MW (86 seconds)
+RNN: test MAE of the average of 5 networks: 311.4 MW
+LSTM: validation MAE 228.4 MW, test MAE per seed 307.9 to 319.7 MW (196 seconds)
+LSTM: test MAE of the average of 5 networks: 309.7 MW
+GRU: validation MAE 228.2 MW, test MAE per seed 308.0 to 317.2 MW (165 seconds)
+GRU: test MAE of the average of 5 networks: 310.1 MW
+--- cell 10: def sensitivity(models):
+RNN  24 hours back: 0.0999, 48 hours: 0.0042, 168 hours: 0.0000
+LSTM 24 hours back: 0.0895, 48 hours: 0.0050, 168 hours: 0.0000
+GRU  24 hours back: 0.0296, 48 hours: 0.0064, 168 hours: 0.0015
+[figure fig-1.pdf]
+--- cell 11: def by_day(past):
+Daily LSTM: validation MAE 215.3 MW, test MAE per seed 287.3 to 300.1 MW (32 seconds)
+Daily LSTM: test MAE of the average of 5 networks: 288.2 MW
+Daily LSTM 24 hours back: 1.2937, 48 hours: 0.4749, 168 hours: 0.1094
+--- cell 12: class Seq2Seq(nn.Module):
+Seq2seq: validation MAE 224.0 MW, test MAE per seed 305.2 to 313.2 MW (62 seconds)
+Seq2seq: test MAE of the average of 5 networks: 305.9 MW
+
+### ch12 | 2026-11-17 23:20 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Load:  [10517.5 10269.8 10234.2 10238.5 10374.8 10434.  10489.5 10501.5]
+Level: [10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 2: import torch
+Output:     torch.Size([1, 8, 1])
+Last state: torch.Size([1, 1, 1])
+[10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 3: for weight in [0.9, 1.1]:
+Weight 0.9: after 1 step 0.90, after 24 steps 0.08, after 168 steps 2.1e-08
+Weight 1.1: after 1 step 1.10, after 24 steps 9.85, after 168 steps 9e+06
+--- cell 4: torch.manual_seed(0)
+By hand: [0.1962 0.0102 0.0922]
+PyTorch: [0.1962 0.0102 0.0922]
+Forget gate at the last step: [0.61 0.58 0.52]
+--- cell 5: for cell in [nn.RNN, nn.LSTM, nn.GRU]:
+RNN  1152 weights
+LSTM 4608 weights
+GRU  3456 weights
+--- cell 6: lstm = nn.LSTM(input_size=2, hidden_size=32, num_layers=2, bidirectional=True, batch_first=True)
+Output:     torch.Size([5, 168, 64])
+Last state: torch.Size([4, 5, 32])
+--- cell 7: from torch.utils.data import Dataset, DataLoader
+--- cell 8: class Forecaster(nn.Module):
+--- cell 9: class RecurrentBody(nn.Module):
+RNN: validation MAE 224.1 MW, test MAE per seed 305.7 to 325.7 MW (83 seconds)
+RNN: test MAE of the average of 5 networks: 311.4 MW
+LSTM: validation MAE 228.4 MW, test MAE per seed 307.9 to 319.7 MW (180 seconds)
+LSTM: test MAE of the average of 5 networks: 309.7 MW
+GRU: validation MAE 228.2 MW, test MAE per seed 308.0 to 317.2 MW (158 seconds)
+GRU: test MAE of the average of 5 networks: 310.1 MW
+--- cell 10: def sensitivity(models):
+RNN  24 hours back: 0.0999, 48 hours: 0.0042, 168 hours: 0.0000
+LSTM 24 hours back: 0.0895, 48 hours: 0.0050, 168 hours: 0.0000
+GRU  24 hours back: 0.0296, 48 hours: 0.0064, 168 hours: 0.0015
+[figure fig-1.pdf]
+--- cell 11: def by_day(past):
+Daily LSTM: validation MAE 215.3 MW, test MAE per seed 287.3 to 300.1 MW (31 seconds)
+Daily LSTM: test MAE of the average of 5 networks: 288.2 MW
+Daily LSTM 24 hours back: 1.2937, 48 hours: 0.4749, 168 hours: 0.1094
+--- cell 12: class Seq2Seq(nn.Module):
+Seq2seq: validation MAE 224.0 MW, test MAE per seed 305.2 to 313.2 MW (59 seconds)
+Seq2seq: test MAE of the average of 5 networks: 305.9 MW
+
+### 2026-11-17 23:20 | arm64 | Python 3.13.7 | in exercises/ch12
+$ ../../.venv/bin/python solution.py
+Daily LSTM (chapter):       validation MAE 215.3 MW, test MAE of the average 288.2 MW
+Daily GRU:                  validation MAE 214.1 MW, test MAE of the average 288.1 MW
+2 LSTM layers, dropout 0.2: validation MAE 214.0 MW, test MAE of the average 296.4 MW
+[exit 0]
+
+### ch12 | 2026-11-17 23:35 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Load:  [10517.5 10269.8 10234.2 10238.5 10374.8 10434.  10489.5 10501.5]
+Level: [10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 2: import torch
+Output:     torch.Size([1, 8, 1])
+Last state: torch.Size([1, 1, 1])
+[10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 3: for weight in [0.9, 1.1]:
+Weight 0.9: after 1 step 0.90, after 24 steps 0.08, after 168 steps 2.1e-08
+Weight 1.1: after 1 step 1.10, after 24 steps 9.85, after 168 steps 9e+06
+--- cell 4: torch.manual_seed(0)
+By hand: [0.1962 0.0102 0.0922]
+PyTorch: [0.1962 0.0102 0.0922]
+Forget gate at the last step: [0.61 0.58 0.52]
+--- cell 5: for cell in [nn.RNN, nn.LSTM, nn.GRU]:
+RNN  1152 weights
+LSTM 4608 weights
+GRU  3456 weights
+--- cell 6: lstm = nn.LSTM(input_size=2, hidden_size=32, num_layers=2, bidirectional=True, batch_first=True)
+Output:     torch.Size([5, 168, 64])
+Last state: torch.Size([4, 5, 32])
+--- cell 7: from torch.utils.data import Dataset, DataLoader
+--- cell 8: class Forecaster(nn.Module):
+--- cell 9: class RecurrentBody(nn.Module):
+RNN: validation MAE 224.1 MW, test MAE per seed 305.7 to 325.7 MW (85 seconds)
+RNN: test MAE of the average of 5 networks: 311.4 MW
+LSTM: validation MAE 228.4 MW, test MAE per seed 307.9 to 319.7 MW (187 seconds)
+LSTM: test MAE of the average of 5 networks: 309.7 MW
+GRU: validation MAE 228.2 MW, test MAE per seed 308.0 to 317.2 MW (160 seconds)
+GRU: test MAE of the average of 5 networks: 310.1 MW
+--- cell 10: def sensitivity(models):
+RNN  24 hours back: 0.0999, 48 hours: 0.0042, 168 hours: 0.0000
+LSTM 24 hours back: 0.0895, 48 hours: 0.0050, 168 hours: 0.0000
+GRU  24 hours back: 0.0296, 48 hours: 0.0064, 168 hours: 0.0015
+[figure fig-1.pdf]
+--- cell 11: def by_day(past):
+Daily LSTM: validation MAE 215.3 MW, test MAE per seed 287.3 to 300.1 MW (31 seconds)
+Daily LSTM: test MAE of the average of 5 networks: 288.2 MW
+Daily LSTM 24 hours back: 1.2937, 48 hours: 0.4749, 168 hours: 0.1094
+--- cell 12: class Seq2Seq(nn.Module):
+Seq2seq: validation MAE 224.0 MW, test MAE per seed 305.2 to 313.2 MW (60 seconds)
+Seq2seq: test MAE of the average of 5 networks: 305.9 MW
+
+### 2026-11-17 23:35 | arm64 | Python 3.13.7 | in exercises/ch12
+$ ../../.venv/bin/python solution.py
+Daily LSTM (chapter):       validation MAE 215.3 MW, test MAE of the average 288.2 MW
+Daily GRU:                  validation MAE 214.1 MW, test MAE of the average 288.1 MW
+2 LSTM layers, dropout 0.2: validation MAE 214.0 MW, test MAE of the average 296.4 MW
+[exit 0]
+
+### ch12 | 2026-12-04 21:57 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+Load:  [10517.5 10269.8 10234.2 10238.5 10374.8 10434.  10489.5 10501.5]
+Level: [10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 2: import torch
+Output:     torch.Size([1, 8, 1])
+Last state: torch.Size([1, 1, 1])
+[10517.5 10393.6 10313.9 10276.2 10325.5 10379.7 10434.6 10468.1]
+--- cell 3: for weight in [0.9, 1.1]:
+Weight 0.9: after 1 step 0.90, after 24 steps 0.08, after 168 steps 2.1e-08
+Weight 1.1: after 1 step 1.10, after 24 steps 9.85, after 168 steps 9e+06
+--- cell 4: torch.manual_seed(0)
+By hand: [0.1962 0.0102 0.0922]
+PyTorch: [0.1962 0.0102 0.0922]
+Forget gate at the last step: [0.61 0.58 0.52]
+--- cell 5: for cell in [nn.RNN, nn.LSTM, nn.GRU]:
+RNN  1152 weights
+LSTM 4608 weights
+GRU  3456 weights
+--- cell 6: lstm = nn.LSTM(input_size=2, hidden_size=32, num_layers=2,
+Output:     torch.Size([5, 168, 64])
+Last state: torch.Size([4, 5, 32])
+--- cell 7: from torch.utils.data import Dataset, DataLoader
+--- cell 8: class Forecaster(nn.Module):
+--- cell 9: class RecurrentBody(nn.Module):
+RNN: validation MAE 224.1 MW, test MAE per seed 305.7 to 325.7 MW (95 seconds)
+RNN: test MAE of the average of 5 networks: 311.4 MW
+LSTM: validation MAE 228.4 MW, test MAE per seed 307.9 to 319.7 MW (218 seconds)
+LSTM: test MAE of the average of 5 networks: 309.7 MW
+GRU: validation MAE 228.2 MW, test MAE per seed 308.0 to 317.2 MW (180 seconds)
+GRU: test MAE of the average of 5 networks: 310.1 MW
+--- cell 10: def sensitivity(models):
+RNN  24 hours back: 0.0999, 48 hours: 0.0042, 168 hours: 0.0000
+LSTM 24 hours back: 0.0895, 48 hours: 0.0050, 168 hours: 0.0000
+GRU  24 hours back: 0.0296, 48 hours: 0.0064, 168 hours: 0.0015
+[figure fig-1.pdf]
+--- cell 11: def by_day(past):
+Daily LSTM: validation MAE 215.3 MW, test MAE per seed 287.3 to 300.1 MW (32 seconds)
+Daily LSTM: test MAE of the average of 5 networks: 288.2 MW
+Daily LSTM 24 hours back: 1.2937, 48 hours: 0.4749, 168 hours: 0.1094
+--- cell 12: class Seq2Seq(nn.Module):
+Seq2seq: validation MAE 224.0 MW, test MAE per seed 305.2 to 313.2 MW (63 seconds)
+Seq2seq: test MAE of the average of 5 networks: 305.9 MW
+

@@ -1,0 +1,230 @@
+### ch14 | 2026-11-19 12:46 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+(61368, 7)
+--- cell 2: from neuralforecast import NeuralForecast
+              future  historical  static  many series
+NHITS           True        True    True        False
+NBEATSx         True        True    True        False
+TiDE            True        True    True        False
+PatchTST       False       False   False        False
+iTransformer    True       False   False         True
+TFT             True        True    True        False
+--- cell 3: def backtest(model):
+--- cell 4: nf, cv = backtest(NHITS(alias='N-HiTS, load only', **settings))
+Seed set to 0
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+Seed set to 0
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+N-HiTS, load only: MAE 395.7 MW (20 seconds)
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+N-HiTS: MAE 315.9 MW (29 seconds)
+--- cell 5: week = cv_nhits.set_index('ds').loc['2025-12-24':, ['y', 'N-HiTS']]
+[figure fig-1.pdf]
+--- cell 6: nf, cv = backtest(TiDE(alias='TiDE', futr_exog_list=calendar_weather, **settings))
+Seed set to 0
+.venv/lib/python3.13/site-packages/torch/nn/modules/linear.py:124: UserWarning: Initializing zero-element tensors is a no-op
+  init.kaiming_uniform_(self.weight, a=math.sqrt(5))
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+TiDE: MAE 380.0 MW (119 seconds)
+--- cell 7: nf, cv = backtest(PatchTST(alias='PatchTST', **settings))
+Seed set to 0
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+PatchTST: MAE 351.7 MW (409 seconds)
+--- cell 8: tft = TFT(alias='TFT', futr_exog_list=calendar_weather, hidden_size=64, windows_batch_size=128,
+Seed set to 0
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+TFT: MAE 361.6 MW (177 seconds)
+--- cell 9: importance = nf_tft.models[0].feature_importances()
+Past hours:
+observed_target    0.391
+temperature        0.224
+hour               0.174
+dayofweek          0.149
+holiday            0.062
+dtype: float32
+Forecast hours:
+dayofweek      0.362
+hour           0.274
+temperature    0.183
+holiday        0.181
+dtype: float32
+[figure fig-2.pdf]
+--- cell 10: # FreshRetailNet-50K with its exogenous variables, as in Chapter 8
+Seed set to 0
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+`Trainer.fit` stopped: `max_steps=1000` reached.
+GPU available: True (mps), used: False
+TPU available: False, using: 0 TPU cores
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Trained and forecast 50,000 series in 25 seconds
+--- cell 11: from functools import partial
+  metric  NHITS
+0    mae  0.410
+1   mase  0.918
+WAPE: 34.3%
+Negative forecasts: 0.2%
+
+### ch14 | 2026-11-19 13:01 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+(61368, 7)
+--- cell 2: from neuralforecast import NeuralForecast
+              future  historical  static  many series
+NHITS           True        True    True        False
+NBEATSx         True        True    True        False
+TiDE            True        True    True        False
+PatchTST       False       False   False        False
+iTransformer    True       False   False         True
+TFT             True        True    True        False
+--- cell 3: def backtest(model):
+--- cell 4: nf, cv = backtest(NHITS(alias='N-HiTS, load only', **settings))
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+N-HiTS, load only: MAE 395.7 MW (20 seconds)
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+N-HiTS: MAE 315.9 MW (29 seconds)
+--- cell 5: week = cv_nhits.set_index('ds').loc['2025-12-24':, ['y', 'N-HiTS']]
+[figure fig-1.pdf]
+--- cell 6: nf, cv = backtest(TiDE(alias='TiDE', futr_exog_list=calendar_weather, **settings))
+.venv/lib/python3.13/site-packages/torch/nn/modules/linear.py:124: UserWarning: Initializing zero-element tensors is a no-op
+  init.kaiming_uniform_(self.weight, a=math.sqrt(5))
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+TiDE: MAE 380.0 MW (121 seconds)
+--- cell 7: nf, cv = backtest(PatchTST(alias='PatchTST', **settings))
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+PatchTST: MAE 351.7 MW (406 seconds)
+--- cell 8: tft = TFT(alias='TFT', futr_exog_list=calendar_weather, hidden_size=64, windows_batch_size=128,
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+TFT: MAE 361.6 MW (181 seconds)
+--- cell 9: importance = nf_tft.models[0].feature_importances()
+Past hours:
+observed_target    0.391
+temperature        0.224
+hour               0.174
+dayofweek          0.149
+holiday            0.062
+dtype: float32
+Forecast hours:
+dayofweek      0.362
+hour           0.274
+temperature    0.183
+holiday        0.181
+dtype: float32
+[figure fig-2.pdf]
+--- cell 10: # FreshRetailNet-50K with its exogenous variables, as in Chapter 8
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Trained and forecast 50,000 series in 25 seconds
+--- cell 11: from functools import partial
+  metric  NHITS
+0    mae  0.410
+1   mase  0.918
+WAPE: 34.3%
+Negative forecasts: 0.2%
+
+### 2026-11-19 13:01 | arm64 | Python 3.13.7 | in exercises/ch14
+$ ../../.venv/bin/python solution.py
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Trained 6 models in 191 seconds
+N-BEATSx: MAE 322.2 MW
+N-HiTS seed 0: MAE 315.9 MW
+N-HiTS seed 1: MAE 317.9 MW
+N-HiTS seed 2: MAE 338.5 MW
+N-HiTS seed 3: MAE 327.8 MW
+N-HiTS seed 4: MAE 326.3 MW
+N-HiTS, average of 5 seeds: MAE 315.5 MW
+[exit 0]
+
+### ch14 | 2026-11-19 13:24 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+(61368, 7)
+--- cell 2: from neuralforecast import NeuralForecast
+              future  historical  static  many series
+NHITS           True        True    True        False
+NBEATSx         True        True    True        False
+TiDE            True        True    True        False
+PatchTST       False       False   False        False
+iTransformer    True       False   False         True
+TFT             True        True    True        False
+--- cell 3: def backtest(model):
+--- cell 4: nf, cv = backtest(NHITS(alias='N-HiTS, load only', **settings))
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+N-HiTS, load only: MAE 395.7 MW (21 seconds)
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+N-HiTS: MAE 315.9 MW (30 seconds)
+--- cell 5: week = cv_nhits.set_index('ds').loc['2025-12-24':, ['y', 'N-HiTS']]
+[figure fig-1.pdf]
+--- cell 6: nf, cv = backtest(TiDE(alias='TiDE', futr_exog_list=calendar_weather, **settings))
+.venv/lib/python3.13/site-packages/torch/nn/modules/linear.py:124: UserWarning: Initializing zero-element tensors is a no-op
+  init.kaiming_uniform_(self.weight, a=math.sqrt(5))
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+TiDE: MAE 380.0 MW (128 seconds)
+--- cell 7: nf, cv = backtest(PatchTST(alias='PatchTST', **settings))
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+PatchTST: MAE 351.7 MW (407 seconds)
+--- cell 8: tft = TFT(alias='TFT', futr_exog_list=calendar_weather, hidden_size=64,
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+TFT: MAE 361.6 MW (175 seconds)
+--- cell 9: importance = nf_tft.models[0].feature_importances()
+Past hours:
+observed_target    0.391
+temperature        0.224
+hour               0.174
+dayofweek          0.149
+holiday            0.062
+dtype: float32
+Forecast hours:
+dayofweek      0.362
+hour           0.274
+temperature    0.183
+holiday        0.181
+dtype: float32
+[figure fig-2.pdf]
+--- cell 10: # FreshRetailNet-50K with its exogenous variables, as in Chapter 8
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Trained and forecast 50,000 series in 23 seconds
+--- cell 11: from functools import partial
+  metric  NHITS
+0    mae  0.410
+1   mase  0.918
+WAPE: 34.3%
+Negative forecasts: 0.2%
+
+### 2026-11-19 13:24 | arm64 | Python 3.13.7 | in exercises/ch14
+$ ../../.venv/bin/python solution.py
+.venv/lib/python3.13/site-packages/pytorch_lightning/utilities/_pytree.py:21: `isinstance(treespec, LeafSpec)` is deprecated, use `isinstance(treespec, TreeSpec) and treespec.is_leaf()` instead.
+Trained 6 models in 172 seconds
+N-BEATSx: MAE 322.2 MW
+N-HiTS seed 0: MAE 315.9 MW
+N-HiTS seed 1: MAE 317.9 MW
+N-HiTS seed 2: MAE 338.5 MW
+N-HiTS seed 3: MAE 327.8 MW
+N-HiTS seed 4: MAE 326.3 MW
+N-HiTS, average of 5 seeds: MAE 315.5 MW
+[exit 0]
+

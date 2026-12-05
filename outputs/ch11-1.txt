@@ -1,0 +1,81 @@
+### ch17 | 2026-11-20 23:49 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+8784 hours, missing: 0
+Residual standard deviation: 296 MW
+Residual autocorrelation, lag 1 and 24: [0.98 0.28]
+--- cell 2: rng = np.random.default_rng(0)
+Autocorrelation of the bootstrapped residual, lag 1 and 24: [ 0.   -0.01]
+--- cell 3: def block_bootstrap(values, block, rng):
+Autocorrelation of the block-bootstrapped residual, lag 1 and 24: [0.98 0.26]
+--- cell 4: # The same three weeks in the real and the two synthetic years
+[figure fig-1.pdf]
+--- cell 5: def worst_week(series):
+Real 2024: 13799 MW
+Bootstrap        5%: 13645   median: 13683   95%: 13720 MW
+Block bootstrap  5%: 13511   median: 13683   95%: 13832 MW
+--- cell 6: # One week of the load, standardized
+Signal left after 100, 300 and 1,000 steps: [0.947 0.63  0.006]
+[figure fig-2.pdf]
+--- cell 7: # Sensor names from the C-MAPSS paper (Table 2)
+Train: 100 engines, 20631 cycles
+Test:  100 engines, 13096 cycles
+Engine life in cycles: min 128, median 199, max 362
+Sensors that never change: ['T2', 'P2', 'epr', 'farB', 'Nf_dmd', 'PCNfR_dmd']
+--- cell 8: fig, ax = plt.subplots()
+[figure fig-3.pdf]
+--- cell 9: sensors = ['Ps30', 'T50', 'phi', 'P30', 'W32', 'BPR']
+10 engines:  (1831, 30, 6) windows close to failure: 310
+100 engines: (17731, 30, 6) windows close to failure: 3100
+Test:        (10196, 30, 6) windows close to failure: 332 (3.3%)
+--- cell 10: import torch
+Weights: 64772
+--- cell 11: x = torch.tensor(X_few.reshape(len(X_few), -1))
+Trained in 2 seconds
+Last batch: reconstruction error 40.5, KL 2.7
+--- cell 12: n_healthy, n_failing = (y_few == 0).sum(), (y_few == 1).sum()
+Synthetic windows: (1831, 30, 6)
+Mean T50 at the last cycle (standardized), healthy vs failing:
+  real       -0.57  1.37
+  synthetic  -0.52  1.31
+--- cell 13: def window_stats(X):
+      real                synthetic               
+       std lag-1 autocorr       std lag-1 autocorr
+Ps30  0.90           0.09      0.77           0.93
+T50   0.92           0.06      0.76           0.91
+phi   0.90           0.02      0.75           0.91
+P30   0.91           0.02      0.73           0.87
+W32   0.91           0.03      0.70           0.90
+BPR   0.94           0.03      0.74           0.88
+--- cell 14: # How much noise the decoder leaves out, for each of the 180 values
+Noise standard deviation by sensor: [0.38 0.46 0.41 0.47 0.55 0.54]
+      real                synthetic + noise               
+       std lag-1 autocorr               std lag-1 autocorr
+Ps30  0.90           0.09              0.86           0.08
+T50   0.92           0.06              0.89           0.04
+phi   0.90           0.02              0.86           0.06
+P30   0.91           0.02              0.87           0.04
+W32   0.91           0.03              0.88           0.02
+BPR   0.94           0.03              0.92           0.03
+
+--- cell 15: fig, axes = plt.subplots(1, 3, figsize=(6.2, 2.4), sharey=True)
+[figure fig-4.pdf]
+--- cell 16: from sklearn.linear_model import LogisticRegression
+VAE          logistic regression 0.515   LightGBM 0.999
+VAE + noise  logistic regression 0.410   LightGBM 0.483
+--- cell 17: from sklearn.metrics import average_precision_score
+Real, 10 engines               AP 0.818   recall 0.732   false alarms 0.009
+Synthetic (VAE)                AP 0.747   recall 0.672   false alarms 0.012
+Synthetic (VAE + noise)        AP 0.790   recall 0.735   false alarms 0.012
+Real, 100 engines (reference)  AP 0.846   recall 0.651   false alarms 0.004
+--- cell 18: X_extra = add_noise(vae.generate(2000, label=1))
+Real + 2,000 synthetic failing AP 0.807   recall 0.880   false alarms 0.036
+
+### 2026-11-20 23:51 | arm64 | Python 3.13.7 | in exercises/ch17
+$ ../../.venv/bin/python solution.py
+Real residual autocorrelation, lag 1, 24, 168, 720: [ 0.98  0.28 -0.29 -0.14]
+Real 2024 worst week: 13799 MW
+Blocks of  24 hours: 5%: 13528   median: 13689   95%: 13843 MW   (range 315 MW)
+Blocks of 168 hours: 5%: 13507   median: 13683   95%: 13867 MW   (range 361 MW)
+Blocks of 720 hours: 5%: 13520   median: 13687   95%: 13837 MW   (range 317 MW)
+[exit 0]
+

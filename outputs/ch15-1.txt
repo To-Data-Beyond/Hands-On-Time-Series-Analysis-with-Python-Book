@@ -1,0 +1,531 @@
+### 2026-11-24 00:01 | arm64 | Python 3.13.7 | in ch23
+$ python chronos_forecast.py
+W1124 00:01:45.127000 2815 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/170 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 170/170 [00:00<00:00, 8476.26it/s]
+Chronos-2 with covariates: 437 s
+350,000 forecasts written to chronos_valid.parquet
+[exit 0]
+
+### ch23 | 2026-11-24 00:16 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+4,850,000 rows loaded in 9 s
+50,000 series: 898 stores in 18 cities, 865 products in 32 categories
+From 28 March to 02 July 2024
+--- cell 2: daily = df.groupby('ds')[['sale_amount', 'demand']].sum()
+Weekend days sell 29% more than weekdays
+First week              from 28 Mar:   277,880
+Week before validation  from 12 Jun:   370,209
+Validation week         from 19 Jun:   418,726
+Test week               from 26 Jun:   417,569
+[figure fig-1.pdf]
+--- cell 3: full_price = df['discount'] >= 0.95
+            share of rows  relative demand
+discount                                  
+< 0.6                0.02             2.29
+0.6-0.7              0.05             1.63
+0.7-0.8              0.10             1.55
+0.8-0.9              0.19             1.53
+0.9-0.95             0.09             1.22
+full price           0.56             1.00
+Store-days with a stock-out: 44.0%
+[figure fig-2.pdf]
+--- cell 4: train = df[df['ds'] < VALID_START]               # 83 days, for choosing
+--- cell 5: models = [SeasonalNaive(season_length=7),
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+50,000 series x 4 models in 154 s
+               WAPE %  bias %
+SeasonalNaive    46.4   -10.6
+SeasWA           42.2   -13.1
+AutoETS          40.1    -8.9
+AutoTheta        39.1    -8.8
+--- cell 6: def lgbm(**options):
+--- cell 7: versions = [('LightGBM, sales', 'sale_amount', []),
+LightGBM, sales: 8 s
+LightGBM, demand: 7 s
+LightGBM, demand + static: 9 s
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+--- cell 8: chronos = pd.read_parquet('chronos_valid.parquet')
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+Chronos-2                    38.3   -15.7
+LightGBM + Chronos-2         36.2   -12.7
+--- cell 9: final = {}
+Chosen model trained and forecast in 9 s
+                             WAPE %  bias %
+LightGBM, demand + static      36.0    -3.4
+LightGBM, sales (Chapter 8)    39.1   -18.6
+SeasonalNaive                  47.3     1.6
+WAPE against the sales, chosen model: 36.2%
+WAPE against the sales, Chapter 8: 34.3%
+--- cell 10: keys = df[['unique_id', 'store_id', 'city_id']].drop_duplicates()
+                     AutoETS direct  LightGBM bottom-up
+validation store_id            14.8                13.5
+           city_id             13.9                10.9
+           total               13.4                 9.9
+test       store_id            11.2                10.6
+           city_id              8.0                 7.6
+           total                5.6                 4.6
+--- cell 11: LOST, WASTE = 2, 1       # cost of a lost sale and of a unit thrown away
+      sold out %      lost  thrown away      cost
+mean        52.1  114642.8      66398.4  295684.0
+q50         59.5  130350.3      51937.4  312637.9
+q60         47.8   98966.0      79273.8  277205.8
+q70         35.4   70007.4     121704.2  261719.0
+q80         22.7   43883.8     190450.2  278217.7
+--- cell 12: print(costs.loc['test'].round(1))
+      sold out %      lost  thrown away      cost
+mean        46.9   96938.7      80348.3  274225.8
+q50         54.0  110386.7      64277.6  285051.0
+q60         42.3   81523.8      96164.1  259211.8
+q70         29.7   54849.6     146924.7  256623.8
+q80         17.5   31985.3     231053.4  295023.9
+q70 trained on the sales: {'sold out %': np.float64(41.7), 'lost': np.float64(85206.1), 'thrown away': np.float64(98958.8), 'cost': np.float64(269371.1)}
+[figure fig-3.pdf]
+--- cell 13: test_orders = test_orders.merge(
+                   forecast  orders  demand  WAPE %  sold out %  share %
+first_category_id                                                       
+4                    120515  151399  127107      37          32       26
+20                    74091   94482   76837      34          28       16
+21                    57196   64539   58698      20          29       12
+16                    47271   57371   48753      40          29       10
+29                    43573   52459   45063      30          28        9
+[figure fig-4.pdf]
+--- cell 14: plan = test_orders.merge(keys[['unique_id', 'store_id']], on='unique_id')
+350,000 orders written
+--- cell 15: from fastapi.testclient import TestClient
+200 40 products, total order 73.1
+{'product_id': 267, 'forecast': 23.13, 'order': 26.22}
+{'product_id': 300, 'forecast': 2.37, 'order': 3.1}
+{'product_id': 191, 'forecast': 2.04, 'order': 2.67}
+/orders/122/2024-07-09 404
+/orders/122/next-monday 422
+
+### ch23 | 2026-11-24 00:24 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+4,850,000 rows loaded in 10 s
+50,000 series: 898 stores in 18 cities, 865 products in 32 categories
+From 28 March to 02 July 2024
+--- cell 2: daily = df.groupby('ds')[['sale_amount', 'demand']].sum()
+Weekend days sell 29% more than weekdays
+First week              from 28 Mar:   277,880
+Week before validation  from 12 Jun:   370,209
+Validation week         from 19 Jun:   418,726
+Test week               from 26 Jun:   417,569
+[figure fig-1.pdf]
+--- cell 3: full_price = df['discount'] >= 0.95
+            share of rows  relative demand
+discount                                  
+< 0.6                0.02             2.29
+0.6-0.7              0.05             1.63
+0.7-0.8              0.10             1.55
+0.8-0.9              0.19             1.53
+0.9-0.95             0.09             1.22
+full price           0.56             1.00
+Store-days with a stock-out: 44.0%
+[figure fig-2.pdf]
+--- cell 4: train = df[df['ds'] < VALID_START]               # 83 days, for choosing
+--- cell 5: models = [SeasonalNaive(season_length=7),
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+50,000 series x 4 models in 169 s
+               WAPE %  bias %
+SeasonalNaive    46.4   -10.6
+SeasWA           42.2   -13.1
+AutoETS          40.1    -8.9
+AutoTheta        39.1    -8.8
+--- cell 6: def lgbm(**options):
+--- cell 7: versions = [('LightGBM, sales', 'sale_amount', []),
+LightGBM, sales: 8 s
+LightGBM, demand: 8 s
+LightGBM, demand + static: 10 s
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+--- cell 8: chronos = pd.read_parquet('chronos_valid.parquet')
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+Chronos-2                    38.3   -15.7
+LightGBM + Chronos-2         36.2   -12.7
+--- cell 9: final = {}
+Chosen model trained and forecast in 10 s
+                             WAPE %  bias %
+LightGBM, demand + static      36.0    -3.4
+LightGBM, sales (Chapter 8)    39.1   -18.6
+SeasonalNaive                  47.3     1.6
+WAPE against the sales, chosen model: 36.2%
+WAPE against the sales, Chapter 8: 34.3%
+--- cell 10: keys = df[['unique_id', 'store_id', 'city_id']].drop_duplicates()
+                     AutoETS direct  LightGBM bottom-up
+validation store_id            14.8                13.5
+           city_id             13.9                10.9
+           total               13.4                 9.9
+test       store_id            11.2                10.6
+           city_id              8.0                 7.6
+           total                5.6                 4.6
+--- cell 11: LOST, WASTE = 2, 1       # cost of a lost sale and of a unit thrown away
+      sold out %      lost  thrown away      cost
+mean        52.1  114642.8      66398.4  295684.0
+q50         59.5  130350.3      51937.4  312637.9
+q60         47.8   98966.0      79273.8  277205.8
+q70         35.4   70007.4     121704.2  261719.0
+q80         22.7   43883.8     190450.2  278217.7
+--- cell 12: print(costs.loc['test'].round(1))
+      sold out %      lost  thrown away      cost
+mean        46.9   96938.7      80348.3  274225.8
+q50         54.0  110386.7      64277.6  285051.0
+q60         42.3   81523.8      96164.1  259211.8
+q70         29.7   54849.6     146924.7  256623.8
+q80         17.5   31985.3     231053.4  295023.9
+q70 trained on the sales:
+sold out %         41.7
+lost            85206.1
+thrown away     98958.8
+cost           269371.1
+[figure fig-3.pdf]
+--- cell 13: test_orders = test_orders.merge(
+                   forecast  orders  demand  WAPE %  sold out %  share %
+first_category_id                                                       
+4                    120515  151399  127107      37          32       26
+20                    74091   94482   76837      34          28       16
+21                    57196   64539   58698      20          29       12
+16                    47271   57371   48753      40          29       10
+29                    43573   52459   45063      30          28        9
+[figure fig-4.pdf]
+--- cell 14: plan = test_orders.merge(keys[['unique_id', 'store_id']], on='unique_id')
+350,000 orders written
+--- cell 15: from fastapi.testclient import TestClient
+200 40 products, total order 73.1
+{'product_id': 267, 'forecast': 23.13, 'order': 26.22}
+{'product_id': 300, 'forecast': 2.37, 'order': 3.1}
+{'product_id': 191, 'forecast': 2.04, 'order': 2.67}
+/orders/122/2024-07-09 404
+/orders/122/next-monday 422
+
+### 2026-11-24 00:24 | arm64 | Python 3.13.7 | in exercises/ch23
+$ python solution.py
+Quantiles chosen on the validation week: {0.5: 4, 0.6: 3, 0.7: 21, 0.8: 4}
+Test week cost, 0.7 for all:            256,624
+Test week cost, chosen per category:    257,286 (+0.3%)
+Test week cost, best per category (known only afterwards): 254,044 (-1.0%)
+                   chosen  test cost at 0.7  test cost chosen
+first_category_id                                            
+21                    1.0           17848.0           19716.0
+28                    0.0           11488.0           10006.0
+0                     1.0            1172.0            1166.0
+23                    1.0            1042.0            1220.0
+14                    1.0             898.0            1012.0
+26                    0.0             236.0             246.0
+12                    1.0              97.0              93.0
+19                    0.0              23.0              15.0
+2                     1.0              19.0              18.0
+1                     0.0              16.0              12.0
+9                     1.0               9.0               7.0
+[exit 0]
+
+### 2026-11-24 00:26 | arm64 | Python 3.13.7 | in exercises/ch23
+$ python solution.py
+Quantiles chosen on the validation week: {0.5: 4, 0.6: 3, 0.7: 21, 0.8: 4}
+Test week cost, 0.7 for all:            256,624
+Test week cost, chosen per category:    257,286 (+0.3%)
+Test week cost, best per category (known only afterwards): 254,044 (-1.0%)
+                   chosen  test cost at 0.7  test cost chosen
+first_category_id                                            
+21                    0.8             17848             19716
+28                    0.5             11488             10006
+0                     0.6              1172              1166
+23                    0.8              1042              1220
+14                    0.6               898              1012
+26                    0.5               236               246
+12                    0.6                97                93
+19                    0.5                23                15
+2                     0.8                19                18
+1                     0.5                16                12
+9                     0.8                 9                 7
+[exit 0]
+
+### ch23 | 2026-12-03 18:33 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+4,850,000 rows loaded in 9 s
+50,000 series: 898 stores in 18 cities, 865 products in 32 categories
+From 28 March to 02 July 2024
+--- cell 2: test_start = VALID_START + pd.Timedelta(days=7)
+Weekend days sell 29% more than weekdays
+Recovered demand: 23% above the sales, above them on 100% of the days
+First week              from 28 Mar:   277,880
+Week before validation  from 12 Jun:   370,209
+Validation week         from 19 Jun:   418,726
+[figure fig-1.pdf]
+--- cell 3: full_price = df['discount'] >= 0.95
+            share of rows  relative demand
+discount                                  
+< 0.6                0.02             2.29
+0.6-0.7              0.05             1.63
+0.7-0.8              0.10             1.55
+0.8-0.9              0.19             1.53
+0.9-0.95             0.09             1.22
+full price           0.56             1.00
+Store-days with a stock-out: 44.0%
+[figure fig-2.pdf]
+--- cell 4: train = df[df['ds'] < VALID_START]               # 83 days, for choosing
+--- cell 5: models = [SeasonalNaive(season_length=7),
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+50,000 series x 4 models in 155 s
+               WAPE %  bias %
+SeasonalNaive    46.4   -10.6
+SeasWA           42.2   -13.1
+AutoETS          40.1    -8.9
+AutoTheta        39.1    -8.8
+--- cell 6: def lgbm(**options):
+--- cell 7: versions = [('LightGBM, sales', 'sale_amount', []),
+LightGBM, sales: 9 s
+LightGBM, demand: 8 s
+LightGBM, demand + static: 10 s
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+--- cell 8: chronos = pd.read_parquet('chronos_valid.parquet')
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+Chronos-2                    38.3   -15.7
+LightGBM + Chronos-2         36.2   -12.7
+--- cell 9: final = {}
+Chosen model trained and forecast in 10 s
+                             WAPE %  bias %
+LightGBM, demand + static      36.0    -3.4
+LightGBM, sales (Chapter 8)    39.1   -18.6
+SeasonalNaive                  47.3     1.6
+WAPE against the sales, chosen model: 36.2%
+WAPE against the sales, Chapter 8: 34.3%
+--- cell 10: keys = df[['unique_id', 'store_id', 'city_id']].drop_duplicates()
+                     AutoETS direct  LightGBM bottom-up
+validation store_id            14.8                13.5
+           city_id             13.9                10.9
+           total               13.4                 9.9
+test       store_id            11.2                10.6
+           city_id              8.0                 7.6
+           total                5.6                 4.6
+--- cell 11: LOST, WASTE = 2, 1       # cost of a lost sale and of a unit thrown away
+      sold out %      lost  thrown away      cost
+mean        52.1  114642.8      66398.4  295684.0
+q50         59.5  130350.3      51937.4  312637.9
+q60         47.8   98966.0      79273.8  277205.8
+q70         35.4   70007.4     121704.2  261719.0
+q80         22.7   43883.8     190450.2  278217.7
+--- cell 12: print(costs.loc['test'].round(1))
+      sold out %      lost  thrown away      cost
+mean        46.9   96938.7      80348.3  274225.8
+q50         54.0  110386.7      64277.6  285051.0
+q60         42.3   81523.8      96164.1  259211.8
+q70         29.7   54849.6     146924.7  256623.8
+q80         17.5   31985.3     231053.4  295023.9
+q70 trained on the sales:
+sold out %         41.7
+lost            85206.1
+thrown away     98958.8
+cost           269371.1
+[figure fig-3.pdf]
+--- cell 13: test_orders = test_orders.merge(
+                   forecast  orders  demand  WAPE %  sold out %  share %
+first_category_id                                                       
+4                    120515  151399  127107      37          32       26
+20                    74091   94482   76837      34          28       16
+21                    57196   64539   58698      20          29       12
+16                    47271   57371   48753      40          29       10
+29                    43573   52459   45063      30          28        9
+[figure fig-4.pdf]
+--- cell 14: plan = test_orders.merge(keys[['unique_id', 'store_id']], on='unique_id')
+350,000 orders written
+--- cell 15: from fastapi.testclient import TestClient
+200 40 products, total order 73.1
+{'product_id': 267, 'forecast': 23.13, 'order': 26.22}
+{'product_id': 300, 'forecast': 2.37, 'order': 3.1}
+{'product_id': 191, 'forecast': 2.04, 'order': 2.67}
+/orders/122/2024-07-09 404
+/orders/122/next-monday 422
+
+### ch15-1 | 2026-12-05 02:51 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+4,850,000 rows loaded in 12 s
+50,000 series: 898 stores in 18 cities, 865 products in 32 categories
+From 28 March to 02 July 2024
+--- cell 2: test_start = VALID_START + pd.Timedelta(days=7)
+Weekend days sell 29% more than weekdays
+Recovered demand: 23% above the sales, above them on 100% of the days
+First week              from 28 Mar:   277,880
+Week before validation  from 12 Jun:   370,209
+Validation week         from 19 Jun:   418,726
+[figure fig-1.pdf]
+--- cell 3: full_price = df['discount'] >= 0.95
+            share of rows  relative demand
+discount                                  
+< 0.6                0.02             2.29
+0.6-0.7              0.05             1.63
+0.7-0.8              0.10             1.55
+0.8-0.9              0.19             1.53
+0.9-0.95             0.09             1.22
+full price           0.56             1.00
+Store-days with a stock-out: 44.0%
+[figure fig-2.pdf]
+--- cell 4: train = df[df['ds'] < VALID_START]               # 83 days, for choosing
+--- cell 5: models = [SeasonalNaive(season_length=7),
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+.venv/lib/python3.13/site-packages/statsforecast/ets.py:808: RuntimeWarning: divide by zero encountered in divide
+  fits = y / (1 + e)
+50,000 series x 4 models in 171 s
+               WAPE %  bias %
+SeasonalNaive    46.4   -10.6
+SeasWA           42.2   -13.1
+AutoETS          40.1    -8.9
+AutoTheta        39.1    -8.8
+--- cell 6: def lgbm(**options):
+--- cell 7: versions = [('LightGBM, sales', 'sale_amount', []),
+LightGBM, sales: 9 s
+LightGBM, demand: 9 s
+LightGBM, demand + static: 10 s
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+--- cell 8: chronos = pd.read_parquet('chronos_valid.parquet')
+                           WAPE %  bias %
+SeasonalNaive                46.4   -10.6
+SeasWA                       42.2   -13.1
+AutoETS                      40.1    -8.9
+AutoTheta                    39.1    -8.8
+LightGBM, sales              41.2   -25.2
+LightGBM, demand             37.3    -9.8
+LightGBM, demand + static    36.2    -9.7
+Chronos-2                    38.3   -15.7
+LightGBM + Chronos-2         36.2   -12.7
+--- cell 9: final = {}
+Chosen model trained and forecast in 11 s
+                             WAPE %  bias %
+LightGBM, demand + static      36.0    -3.4
+LightGBM, sales (Chapter 7)    39.1   -18.6
+SeasonalNaive                  47.3     1.6
+WAPE against the sales, chosen model: 36.2%
+WAPE against the sales, Chapter 7: 34.3%
+--- cell 10: keys = df[['unique_id', 'store_id', 'city_id']].drop_duplicates()
+                     AutoETS direct  LightGBM bottom-up
+validation store_id            14.8                13.5
+           city_id             13.9                10.9
+           total               13.4                 9.9
+test       store_id            11.2                10.6
+           city_id              8.0                 7.6
+           total                5.6                 4.6
+--- cell 11: LOST, WASTE = 2, 1       # cost of a lost sale and of a unit thrown away
+      sold out %      lost  thrown away      cost
+mean        52.1  114642.8      66398.4  295684.0
+q50         59.5  130350.3      51937.4  312637.9
+q60         47.8   98966.0      79273.8  277205.8
+q70         35.4   70007.4     121704.2  261719.0
+q80         22.7   43883.8     190450.2  278217.7
+--- cell 12: print(costs.loc['test'].round(1))
+      sold out %      lost  thrown away      cost
+mean        46.9   96938.7      80348.3  274225.8
+q50         54.0  110386.7      64277.6  285051.0
+q60         42.3   81523.8      96164.1  259211.8
+q70         29.7   54849.6     146924.7  256623.8
+q80         17.5   31985.3     231053.4  295023.9
+q70 trained on the sales:
+sold out %         41.7
+lost            85206.1
+thrown away     98958.8
+cost           269371.1
+[figure fig-3.pdf]
+--- cell 13: test_orders = test_orders.merge(
+                   forecast  orders  demand  WAPE %  sold out %  share %
+first_category_id                                                       
+4                    120515  151399  127107      37          32       26
+20                    74091   94482   76837      34          28       16
+21                    57196   64539   58698      20          29       12
+16                    47271   57371   48753      40          29       10
+29                    43573   52459   45063      30          28        9
+[figure fig-4.pdf]
+--- cell 14: plan = test_orders.merge(keys[['unique_id', 'store_id']], on='unique_id')
+350,000 orders written
+--- cell 15: from fastapi.testclient import TestClient
+200 40 products, total order 73.1
+{'product_id': 267, 'forecast': 23.13, 'order': 26.22}
+{'product_id': 300, 'forecast': 2.37, 'order': 3.1}
+{'product_id': 191, 'forecast': 2.04, 'order': 2.67}
+/orders/122/2024-07-09 404
+/orders/122/next-monday 422
+

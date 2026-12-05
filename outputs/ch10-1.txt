@@ -1,0 +1,127 @@
+### ch15 | 2026-11-19 19:47 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+First day as tokens: [14 13 13 13 13 13 14 14 14 15 15 15 15 16 17 17 17 17 17 16 17 16 15 14]
+Load of tokens 0, 10 and 19: 6747, 9166 and 12646 MW
+--- cell 2: # Count how often each token is followed by each other token
+After token 10, the next token is:
+7     0.01
+8     0.05
+9     0.22
+10    0.48
+11    0.19
+12    0.04
+13    0.01
+dtype: float64
+--- cell 3: rng = np.random.default_rng(0)
+[figure fig-1.pdf]
+--- cell 4: import anthropic
+A time series is a sequence of data points collected or indexed in chronological order, typically at regular time intervals.
+Input tokens: 20  Output tokens: 35
+--- cell 5: def count_tokens(text):
+10484, 10287, 10053, 10126, 10133, 10198, 10523, 10688, 1090 ...
+168 values: 669 tokens, 4.0 tokens per value
+--- cell 6: # Claude Haiku 5.5 prices in dollars per million tokens, on 19 November 2026
+--- cell 7: # Facts computed by code, not by the model
+Finland's mean load dipped to its lowest point of the period on 25 December at 9842 MW, with the daily maximum at 10287 MW. From 28 to 31 December, both the mean and maximum loads climbed each day, reaching a mean of 12772 MW and a maximum of 13560 MW on 31 December. The highest mean and maximum values of the week both fell on the final day, 31 December.
+--- cell 8: question = ('\n\nWhat is the mean and the maximum of these values? '
+Week, Claude: 10879.25, 13328
+Week, pandas: 10879.2, 13328
+Output tokens used: 3435
+Year, Claude: **Mean ≈ 9,600 MW, Max = 13,328 MW**
+
+I estimated the mean from the overall range of the data rather than summing all the values, so it is approximate. The maximum is exact.
+Year, pandas: 9643.7, 13328
+--- cell 9: import time
+Claude Haiku: MAE 676.5 MW
+Seasonal naive: MAE 541.2 MW
+360 seconds, 0.05 dollars spent in this chapter
+
+### 2026-11-19 19:48 | arm64 | Python 3.13.7 | in exercises/ch15
+$ ../../.venv/bin/python solution.py
+Claude Haiku with temperature and weekday: MAE 619.6 MW
+Seasonal naive: MAE 541.2 MW
+299 seconds, 0.04 dollars
+[exit 0]
+
+### ch15 | 2026-11-19 19:59 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+First day as tokens: [14 13 13 13 13 13 14 14 14 15 15 15 15 16 17 17 17 17 17 16 17 16 15 14]
+Load of tokens 0, 10 and 19: 6747, 9166 and 12646 MW
+--- cell 2: # Count how often each token is followed by each other token
+After token 10, the next token is:
+7     0.01
+8     0.05
+9     0.22
+10    0.48
+11    0.19
+12    0.04
+13    0.01
+dtype: float64
+--- cell 3: rng = np.random.default_rng(0)
+[figure fig-1.pdf]
+--- cell 4: import anthropic
+A time series is a sequence of data points collected or recorded at successive, typically equally spaced, points in time.
+Input tokens: 20  Output tokens: 35
+--- cell 5: def count_tokens(text):
+10484, 10287, 10053, 10126, 10133, 10198, 10523, 10688, 1090 ...
+168 values: 669 tokens, 4.0 tokens per value
+--- cell 6: # Claude Haiku 5.5 prices in dollars per million tokens, on 19 November 2026
+--- cell 7: # Facts computed by code, not by the model
+Mean load fell from 10754 MW on 24 December to a low of 9842 MW on 25 December, then held near 10000 MW through 27 December. From 28 to 31 December it climbed steadily, reaching a mean of 12772 MW on 31 December. The daily maximum followed the same pattern, peaking at 13560 MW on 31 December.
+--- cell 8: question = ('\n\nWhat is the mean and the maximum of these values? '
+Week, Claude: **10879.25, 13328**
+Week, pandas: 10879.2, 13328
+Output tokens used: 3006
+Year, Claude: **Mean:** ≈10,050 MW (approximate; I could not sum all values exactly)
+**Max:** 13328
+Year, pandas: 9643.7, 13328
+--- cell 9: import time
+Claude Haiku: MAE 610.7 MW
+Seasonal naive: MAE 541.2 MW
+341 seconds, 0.05 dollars spent in this chapter
+
+### 2026-11-19 19:59 | arm64 | Python 3.13.7 | in exercises/ch15
+$ ../../.venv/bin/python solution.py
+Claude Haiku with temperature and weekday: MAE 631.0 MW
+Seasonal naive: MAE 541.2 MW
+305 seconds, 0.04 dollars
+[exit 0]
+
+### ch15 | 2026-11-19 20:12 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+First day as tokens: [14 13 13 13 13 13 14 14 14 15 15 15 15 16 17 17 17 17 17 16 17 16 15 14]
+Load of tokens 0, 10 and 19: 6747, 9166 and 12646 MW
+--- cell 2: # Count how often each token is followed by each other token
+After token 10, the next token is:
+7     0.01
+8     0.05
+9     0.22
+10    0.48
+11    0.19
+12    0.04
+13    0.01
+dtype: float64
+--- cell 3: rng = np.random.default_rng(0)
+[figure fig-1.pdf]
+--- cell 4: import anthropic
+A time series is a sequence of data points collected or indexed in chronological order, typically at equally spaced time intervals.
+Input tokens: 20  Output tokens: 38
+--- cell 5: def count_tokens(text):
+10484, 10287, 10053, 10126, 10133, 10198, 10523, 10688, 1090 ...
+168 values: 669 tokens, 4.0 tokens per value
+--- cell 6: # Claude Haiku 5.5 prices in dollars per million tokens, on 19 November 2026
+--- cell 7: # Facts computed by code, not by the model
+Mean load was lowest on 25 December at 9842 MW, the Christmas holiday low, and it climbed over the following days to 12772 MW on 31 December. The daily maximum followed the same pattern, falling from 11606 MW on 24 December to 10287 MW on 25 December before reaching its highest value of 13560 MW on 31 December. Loads stayed roughly flat between 26 and 27 December, then rose more sharply from 28 December onward.
+--- cell 8: question = ('\n\nWhat is the mean and the maximum of these values? '
+Week, Claude: **Mean: 10879.25, Max: 13328**
+Week, pandas: 10879.2, 13328
+Output tokens used: 2315
+Year, Claude: **Mean ≈ 9,900 MW, Max = 13,328 MW**
+
+I scanned the list for the maximum, which is exact. The mean is an estimate: I could not sum this many values exactly by hand, so it may be off by a few hundred MW.
+Year, pandas: 9643.7, 13328
+--- cell 9: import time
+Claude Haiku: MAE 631.8 MW
+Seasonal naive: MAE 541.2 MW
+319 seconds, 0.04 dollars spent in this chapter
+

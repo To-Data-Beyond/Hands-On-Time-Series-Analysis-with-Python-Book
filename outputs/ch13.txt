@@ -1,0 +1,104 @@
+### ch21 | 2026-11-21 23:07 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import time
+total                1 series, e.g. Total
+total/city          18 series, e.g. Total/city9
+total/city/store   898 series, e.g. Total/city9/store54
+--- cell 2: # Base forecasts: one AutoETS model per series, at every level
+917 series forecast in 7 s
+            Total  Sum of cities  Sum of stores
+ds                                             
+2024-06-26  50524          52273          52757
+2024-06-27  49098          50639          51218
+2024-06-28  52123          53772          54156
+2024-06-29  66016          68024          67909
+2024-06-30  67364          69631          69396
+2024-07-01  52453          54558          54882
+2024-07-02  53353          55433          55583
+--- cell 3: from hierarchicalforecast.core import HierarchicalReconciliation
+        Base  Bottom-up  Top-down  MinT ols  MinT wls  MinT shrink
+Total   6.38       4.10      6.38      6.20      4.74         4.03
+Cities  5.93       5.63      7.37      7.41      6.04         5.54
+Stores  8.62       8.62      9.87     10.19      8.96         8.46
+--- cell 4: total = results[results['unique_id'] == 'Total'].set_index('ds')
+[figure fig-1.pdf]
+--- cell 5: from statsforecast.models import (Naive, HistoricAverage, ADIDA, IMAPA, TSB,
+2674 parts, 51 months
+2509 parts with complete data
+Months with no sales: 74.9%
+--- cell 6: fig, axes = plt.subplots(4, 1, sharex=True, figsize=(6.2, 4.6))
+[figure fig-2.pdf]
+--- cell 7: # The last 12 months are the test period
+2404 parts sold in at least 2 of the first 39 months
+intermittent    2001
+lumpy            384
+smooth            14
+erratic            5
+Name: count, dtype: int64
+--- cell 8: def ses(x, alpha):
+Sizes:     [2. 1. 1. 1. 1. 1. 1. 2.]
+Intervals: [ 1 12  2  3  2  6  1  3]
+By hand:        0.6435
+CrostonClassic: 0.6435
+Plain SES:      0.2065
+--- cell 9: def to_long(table):
+Naive              0.533
+HistoricAverage    0.555
+SES                0.505
+CrostonClassic     0.545
+CrostonSBA         0.518
+TSB                0.535
+ADIDA              0.447
+IMAPA              0.464
+Actual sales       0.422
+Zero               0.000
+dtype: float64
+--- cell 10: models = ['Naive', 'HistoricAverage', 'SES', 'CrostonClassic',
+                   MAE   RMSE   Bias %  12-month WAPE %
+Naive            0.706  1.749   26.440          151.664
+HistoricAverage  0.686  1.169   31.675          100.613
+SES              0.621  1.103   19.723           74.203
+CrostonClassic   0.716  1.224   29.316          114.258
+CrostonSBA       0.699  1.212   22.850          109.853
+TSB              0.643  1.129   26.781           81.217
+ADIDA            0.598  1.106    5.996           73.932
+IMAPA            0.600  1.102    9.964           72.122
+Zero             0.422  1.202 -100.000          100.000
+--- cell 11: # Sales and stock-outs of every product, store and day, hour by hour
+Store-days with a stock-out: 44.3%
+Average sales per hour, in stock:     0.0729
+Average sales per hour, out of stock: 0.0049
+--- cell 12: # Product 267 in store 122: its average day, and one day it sold out
+Sales on 9 April: 12.0, average day in stock: 24.0
+[figure fig-3.pdf]
+--- cell 13: def hourly_profile(hourly, use, series):
+--- cell 14: rng = np.random.default_rng(0)
+True sales  total   97,006   WAPE   0.0%
+Sales seen  total   59,772   WAPE  38.4%
+Recovered   total   87,023   WAPE  29.2%
+--- cell 15: profile = hourly_profile(hourly, full_day, sales['series'])
+sale_amount    4493661.0
+demand         5506852.0
+dtype: float64
+                dt  sale_amount  demand
+604992  2024-04-09         12.0    20.1
+--- cell 16: n_days = 90                                     # days per product
+1315 products in stock on at least 80% of the days
+True sales        bias  +9.1%   WAPE 55.8%
+Censored sales    bias -15.4%   WAPE 55.6%
+Recovered demand  bias  +5.0%   WAPE 58.1%
+
+### 2026-11-21 23:08 | arm64 | Python 3.13.7 | in exercises/ch21
+$ ../../.venv/bin/python solution.py
+Total           1 series
+Groups          7 series
+First cat.     32 series
+Second cat.    84 series
+Third cat.    233 series
+              Base  Bottom-up  Top-down  MinT ols  MinT wls  MinT shrink
+Total         6.38       4.27      6.38      5.64      3.88         4.58
+Groups        5.94       5.74      7.62      7.98      5.76         6.02
+First cat.    7.29       7.20      9.29      9.88      7.50         7.54
+Second cat.   9.01       9.18     10.77     12.27      9.38         9.14
+Third cat.   13.11      13.11     14.05     17.00     13.92        12.77
+[exit 0]
+

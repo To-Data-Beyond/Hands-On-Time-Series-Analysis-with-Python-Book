@@ -1,0 +1,175 @@
+### ch10 | 2026-11-17 14:15 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+             mean  count
+temperature             
+(-25, -20]   13.9      4
+(-20, -15]   13.3     14
+(-15, -10]   12.4     60
+(-10, -5]    11.5    186
+(-5, 0]      10.5    450
+(0, 5]        9.8    587
+(5, 10]       8.8    353
+(10, 15]      8.0    404
+(15, 20]      7.7    407
+(20, 25]      8.0     92
+--- cell 2: from sklearn.linear_model import LinearRegression
+w = -0.148 GW per degree, b = 10.16 GW
+[figure fig-1.pdf]
+--- cell 3: def relu(z):
+   temperature  hidden neuron  prediction (GW)
+0          -20             35             14.1
+1          -10             25             12.3
+2            0             15             10.5
+3           10              5              8.7
+4           15              0              7.8
+5           20              0              7.8
+--- cell 4: import torch
+torch.Size([2557]) torch.float32
+tensor([  0.7556,  -6.8708, -11.3639])
+Mean temperature: 5.746299743652344
+--- cell 5: # The two parameters of the neuron, starting at zero
+Loss: 88.76
+Gradients from PyTorch: w -83.981, b -18.615
+Gradients by hand:      w -83.981, b -18.615
+--- cell 6: w = torch.tensor(0.0, requires_grad=True)
+Step    0: loss 88.759, w 0.420, b 0.09
+Step   10: loss 63.097, w 0.342, b 0.77
+Step  100: loss 18.130, w 0.113, b 5.17
+Step 1000: loss 0.425, w -0.148, b 10.15
+--- cell 7: def gradient_descent(learning_rate, steps=1000):
+Learning rate 0.0001: loss after 1,000 steps 54.953
+Learning rate 0.0010: loss after 1,000 steps 4.818
+Learning rate 0.0050: loss after 1,000 steps 0.425
+Learning rate 0.0100: loss after 1,000 steps nan
+--- cell 8: from torch import nn
+Step    0: loss 99.481
+Step  500: loss 0.346
+Step 1000: loss 0.345
+Step 1500: loss 0.344
+Step 2000: loss 0.343
+Number of weights: 49
+--- cell 9: with torch.no_grad(): # no gradients needed to predict
+MAE of the line:    517 MW
+MAE of the network: 459 MW
+[figure fig-2.pdf]
+--- cell 10: # The hourly series as NumPy arrays
+2494 training windows, 56 test windows
+--- cell 11: from torch.utils.data import Dataset, DataLoader
+Inputs: torch.Size([201])  Target: torch.Size([24])
+--- cell 12: n_valid = len(train_origins) // 10
+One batch: torch.Size([32, 201]) torch.Size([32, 24])
+Validation: torch.Size([249, 201])  Test: torch.Size([56, 201])
+--- cell 13: import copy
+--- cell 14: model, history = train_network(seed=0)
+Epochs: 43, best epoch: 23
+[figure fig-3.pdf]
+--- cell 15: last_values = load_mw[test_origins].reshape(-1, 1)
+Test MAE: 317.6 MW
+--- cell 16: forecasts = []
+Seed 0: MAE 317.6 MW
+Seed 1: MAE 331.3 MW
+Seed 2: MAE 308.5 MW
+Seed 3: MAE 309.8 MW
+Seed 4: MAE 309.6 MW
+Average of the 5 networks: MAE 310.0 MW
+--- cell 17: linear_forecasts = [forecast(train_network(seed, hidden=0)[0]) for seed in range(5)]
+Average of 5 linear models: MAE 322.3 MW
+
+### 2026-11-17 14:16 | arm64 | Python 3.13.7 | in exercises/ch10
+$ ../../.venv/bin/python solution.py
+chapter model (L1 loss, 168 h)     seeds: 317.6, 331.3, 308.5, 309.8, 309.6  average: 310.0 MW
+(1) MSE loss                       seeds: 317.6, 331.3, 308.5, 309.8, 309.6  average: 310.0 MW
+(2) two weeks of history (336 h)   seeds: 313.0, 313.6, 309.2, 304.5, 316.5  average: 303.9 MW
+[exit 0]
+
+### 2026-11-17 14:17 | arm64 | Python 3.13.7 | in exercises/ch10
+$ ../../.venv/bin/python solution.py
+chapter model (L1 loss, 168 h)     seeds: 317.6, 331.3, 308.5, 309.8, 309.6  average: 310.0 MW
+(1) MSE loss                       seeds: 311.3, 308.2, 317.4, 309.7, 312.3  average: 306.3 MW
+(2) two weeks of history (336 h)   seeds: 313.0, 313.6, 309.2, 304.5, 316.5  average: 303.9 MW
+[exit 0]
+
+### ch10 | 2026-11-17 14:19 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+             mean  count
+temperature             
+(-25, -20]   13.9      4
+(-20, -15]   13.3     14
+(-15, -10]   12.4     60
+(-10, -5]    11.5    186
+(-5, 0]      10.5    450
+(0, 5]        9.8    587
+(5, 10]       8.8    353
+(10, 15]      8.0    404
+(15, 20]      7.7    407
+(20, 25]      8.0     92
+--- cell 2: from sklearn.linear_model import LinearRegression
+w = -0.148 GW per degree, b = 10.16 GW
+[figure fig-1.pdf]
+--- cell 3: def relu(z):
+   temperature  hidden neuron  prediction (GW)
+0          -20             35             14.1
+1          -10             25             12.3
+2            0             15             10.5
+3           10              5              8.7
+4           15              0              7.8
+5           20              0              7.8
+--- cell 4: import torch
+torch.Size([2557]) torch.float32
+tensor([  0.7556,  -6.8708, -11.3639])
+Mean temperature: 5.746299743652344
+--- cell 5: # The two parameters of the neuron, starting at zero
+Loss: 88.76
+Gradients from PyTorch: w -83.981, b -18.615
+Gradients by hand:      w -83.981, b -18.615
+--- cell 6: w = torch.tensor(0.0, requires_grad=True)
+Step    0: loss 88.759, w 0.420, b 0.09
+Step   10: loss 63.097, w 0.342, b 0.77
+Step  100: loss 18.130, w 0.113, b 5.17
+Step 1000: loss 0.425, w -0.148, b 10.15
+--- cell 7: def gradient_descent(learning_rate, steps=1000):
+Learning rate 0.0001: loss after 1,000 steps 54.953
+Learning rate 0.0010: loss after 1,000 steps 4.818
+Learning rate 0.0050: loss after 1,000 steps 0.425
+Learning rate 0.0100: loss after 1,000 steps nan
+--- cell 8: from torch import nn
+Step    0: loss 99.481
+Step  500: loss 0.346
+Step 1000: loss 0.345
+Step 1500: loss 0.344
+Step 2000: loss 0.343
+Number of weights: 49
+--- cell 9: with torch.no_grad(): # no gradients needed to predict
+MAE of the line:    517 MW
+MAE of the network: 459 MW
+[figure fig-2.pdf]
+--- cell 10: # The hourly series as NumPy arrays
+2494 training windows, 56 test windows
+--- cell 11: from torch.utils.data import Dataset, DataLoader
+Inputs: torch.Size([201])  Target: torch.Size([24])
+--- cell 12: n_valid = len(train_origins) // 10
+One batch: torch.Size([32, 201]) torch.Size([32, 24])
+Validation: torch.Size([249, 201])  Test: torch.Size([56, 201])
+--- cell 13: import copy
+--- cell 14: model, history = train_network(seed=0)
+Epochs: 43, best epoch: 23
+[figure fig-3.pdf]
+--- cell 15: last_values = load_mw[test_origins].reshape(-1, 1)
+Test MAE: 317.6 MW
+--- cell 16: forecasts = []
+Seed 0: MAE 317.6 MW
+Seed 1: MAE 331.3 MW
+Seed 2: MAE 308.5 MW
+Seed 3: MAE 309.8 MW
+Seed 4: MAE 309.6 MW
+Average of the 5 networks: MAE 310.0 MW
+--- cell 17: linear_forecasts = [forecast(train_network(seed, hidden=0)[0]) for seed in range(5)]
+Average of 5 linear models: MAE 322.3 MW
+
+### 2026-11-17 14:19 | arm64 | Python 3.13.7 | in exercises/ch10
+$ ../../.venv/bin/python solution.py
+chapter model (L1 loss, 168 h)     seeds: 317.6, 331.3, 308.5, 309.8, 309.6  average: 310.0 MW
+(1) MSE loss                       seeds: 311.3, 308.2, 317.4, 309.7, 312.3  average: 306.3 MW
+(2) two weeks of history (336 h)   seeds: 313.0, 313.6, 309.2, 304.5, 316.5  average: 303.9 MW
+[exit 0]
+

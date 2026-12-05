@@ -1,0 +1,236 @@
+### ch02 | 2026-11-15 22:32 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+[figure fig-1.pdf]
+--- cell 2: with plt.style.context('fivethirtyeight'):
+[figure fig-2.pdf]
+--- cell 3: print(plt.style.available)
+['Solarize_Light2', 'bmh', 'classic', 'dark_background', 'fast', 'fivethirtyeight', 'ggplot', 'grayscale', 'petroff10', 'petroff6', 'petroff8', 'seaborn-v0_8', 'seaborn-v0_8-bright', 'seaborn-v0_8-colorblind', 'seaborn-v0_8-dark', 'seaborn-v0_8-dark-palette', 'seaborn-v0_8-darkgrid', 'seaborn-v0_8-deep', 'seaborn-v0_8-muted', 'seaborn-v0_8-notebook', 'seaborn-v0_8-paper', 'seaborn-v0_8-pastel', 'seaborn-v0_8-poster', 'seaborn-v0_8-talk', 'seaborn-v0_8-ticks', 'seaborn-v0_8-white', 'seaborn-v0_8-whitegrid', 'tableau-colorblind10']
+--- cell 4: ax = df.plot(color='blue')
+[figure fig-3.pdf]
+--- cell 5: ax = df.plot(color='red')
+[figure fig-4.pdf]
+--- cell 6: ax = df.plot(color='blue')
+[figure fig-5.pdf]
+--- cell 7: df_subset = df.loc['2012-10-01':'2012-11-30']
+[figure fig-6.pdf]
+--- cell 8: # adding markers
+[figure fig-7.pdf]
+--- cell 9: # Highlighting regions of interest
+[figure fig-8.pdf]
+--- cell 10: # Load the weekly CO2 record from NOAA
+               co2
+1974-05-19  333.37
+1974-05-26  332.95
+1974-06-02  332.35
+1974-06-09  332.20
+1974-06-16  332.37
+--- cell 11: # count missing values
+co2    20
+dtype: int64
+--- cell 12: # Replacing missing values in a DataFrame
+co2    0
+dtype: int64
+--- cell 13: # The moving average model
+[figure fig-9.pdf]
+--- cell 14: # Plotting aggregate values of your time series
+[figure fig-10.pdf]
+--- cell 15: # Plotting aggregate values of your time series
+[figure fig-11.pdf]
+--- cell 16: # Summarizing your data with boxplots
+[figure fig-12.pdf]
+--- cell 17: # Summarizing your data with histograms
+[figure fig-13.pdf]
+--- cell 18: # Summarizing your data with density plots
+[figure fig-14.pdf]
+--- cell 19: # Plotting autocorrelations
+[figure fig-15.pdf]
+--- cell 20: # Plotting partial autocorrelations
+[figure fig-16.pdf]
+--- cell 21: co2_levels.plot(title='Weekly CO2 levels at Mauna Loa (ppm)')
+[figure fig-17.pdf]
+--- cell 22: # Time series decomposition
+[figure fig-18.pdf]
+--- cell 23: # Seasonality component in time series
+[figure fig-19.pdf]
+--- cell 24: # Trend component in time series
+[figure fig-20.pdf]
+--- cell 25: # Noise component in time series
+[figure fig-21.pdf]
+--- cell 26: # STL decomposition
+[figure fig-22.pdf]
+--- cell 27: # Finland's electricity load, hourly, in Finnish time
+--- cell 28: # Seasonal plot: one line per year
+[figure fig-23.pdf]
+--- cell 29: # Average load by day of the week (0 = Monday) and hour of the day
+[figure fig-24.pdf]
+--- cell 30: # upload the air travel data
+[figure fig-25.pdf]
+--- cell 31: # Print out the number of missing values
+passenger_miles    0
+dtype: int64
+       passenger_miles
+count       312.000000
+mean      70432.919433
+std       16563.019718
+min        3086.801000
+25%       61515.344250
+50%       69807.407500
+75%       80044.092000
+max      110272.196000
+--- cell 32: # Display boxplot of air values
+[figure fig-26.pdf]
+--- cell 33: # Get the month for each date from the index of air
+[figure fig-27.pdf]
+--- cell 34: # Perform time series decomposition
+                   Trend      Seasonal
+date                                  
+2000-01-01           NaN  -6598.484486
+2000-02-01           NaN -11101.073106
+2000-03-01           NaN   2111.573570
+2000-04-01           NaN  -2197.747856
+2000-05-01           NaN   1776.555174
+2000-06-01           NaN   7109.453942
+2000-07-01  59214.141208  11432.250130
+2000-08-01  59353.636500   8479.296920
+2000-09-01  59391.384417  -4425.432881
+2000-10-01  59460.752583   -673.799196
+[figure fig-28.pdf]
+--- cell 35: gen = pd.read_csv('../data/fi_generation_monthly.csv', parse_dates=['month'], index_col='month')
+            nuclear   hydro    wind  biomass   peat    gas  coal  solar
+month                                                                  
+2025-08-01   3777.7   929.9  1678.9    846.3   23.1   50.0   7.4  253.2
+2025-09-01   3306.9  1041.7  2386.5    713.6   38.0   36.3   6.6  155.6
+2025-10-01   4002.5  1295.6  3081.8    756.4  145.5   89.4   8.3   62.4
+2025-11-01   4106.6  1457.2  2944.5   1033.6  202.4  165.0  29.5   15.3
+2025-12-01   4116.5  1597.1  3237.6   1026.5  196.6  121.2  16.0    5.1
+--- cell 36: # plotting multiple time series
+[figure fig-29.pdf]
+--- cell 37: # Area charts
+[figure fig-30.pdf]
+--- cell 38: ax = gen.plot(colormap='Dark2')
+[figure fig-31.pdf]
+
+--- cell 39: # Plot the series and add a table of summary statistics
+[figure fig-32.pdf]
+--- cell 40: # Facet plots
+[figure fig-33.pdf]
+--- cell 41: # Correlation and p-value between two series
+PearsonRResult(statistic=np.float64(-0.2620865928664542), pvalue=np.float64(0.0160256531289122))
+SignificanceResult(statistic=np.float64(-0.21959319219593193), pvalue=np.float64(0.04474780986384041))
+--- cell 42: # Computing Correlation Matrices
+Pearson correlation matrix
+          nuclear      wind      coal
+nuclear  1.000000  0.607116 -0.275655
+wind     0.607116  1.000000 -0.262087
+coal    -0.275655 -0.262087  1.000000
+Spearman correlation matrix
+          nuclear      wind      coal
+nuclear  1.000000  0.636576 -0.211149
+wind     0.636576  1.000000 -0.219593
+coal    -0.211149 -0.219593  1.000000
+--- cell 43: corr_mat = gen.drop(columns='solar').corr(method='pearson')
+[figure fig-34.pdf]
+--- cell 44: # Clustermap
+[figure fig-35.pdf]
+--- cell 45: # Read in the daily load file
+         date  Finland   Sweden   Norway  Germany  Netherlands   Poland  \
+0  2019-01-01  10523.1  16042.8  17133.7  45731.9      11999.6  14925.9   
+1  2019-01-02  11921.0  19484.9  18993.9  58157.6      14080.9  20222.8   
+2  2019-01-03  12849.9  19696.8  19064.7  61135.5      14379.6  21628.6   
+
+    France    Spain    Italy  
+0  57831.5  23082.5  24029.7  
+1  65785.2  29611.6  31168.2  
+2  71853.4  31296.2  33084.0  
+date            object
+Finland        float64
+Sweden         float64
+Norway         float64
+Germany        float64
+Netherlands    float64
+Poland         float64
+France         float64
+Spain          float64
+Italy          float64
+dtype: object
+--- cell 46: # Convert the date column to a datetime object
+0
+[figure fig-36.pdf]
+--- cell 47: # Generate numerical summaries
+       Finland  Sweden  Norway  Germany  Netherlands  Poland  France  Spain  \
+count     84.0    84.0    84.0     84.0         84.0    84.0    84.0   84.0   
+mean       9.3    15.2    15.4     54.8         12.6    19.1    50.8   27.2   
+std        1.4     2.7     2.8      4.1          1.2     1.3     8.9    1.8   
+min        7.2    11.0    11.4     47.5         10.5    16.3    40.2   22.6   
+25%        8.1    12.6    12.7     51.4         11.9    18.2    43.2   25.9   
+50%        9.2    15.0    15.2     54.8         12.3    19.0    47.3   27.4   
+75%       10.3    17.6    18.1     57.6         13.4    20.3    58.9   28.4   
+max       12.4    20.7    21.0     63.0         15.2    21.8    71.7   31.5   
+
+       Italy  
+count   84.0  
+mean    32.2  
+std      2.4  
+min     24.2  
+25%     30.7  
+50%     32.0  
+75%     33.6  
+max     39.0  
+Germany
+France
+--- cell 48: # Facet plots of the europe dataset
+[figure fig-37.pdf]
+--- cell 49: # Annotating events in the europe dataset
+[figure fig-38.pdf]
+--- cell 50: # Monthly averages in the europe dataset
+      Finland  Sweden  Norway  Germany  Netherlands  Poland  France  Spain  \
+date                                                                         
+1        1.21    1.26    1.26     1.10         1.11    1.09    1.32   1.09   
+2        1.18    1.24    1.23     1.10         1.08    1.09    1.21   1.05   
+3        1.10    1.14    1.13     1.04         0.99    1.03    1.09   1.00   
+4        0.99    1.00    0.99     0.97         0.93    0.96    0.94   0.91   
+5        0.89    0.87    0.87     0.93         0.91    0.93    0.85   0.92   
+6        0.83    0.81    0.80     0.93         0.93    0.94    0.85   0.99   
+7        0.83    0.76    0.76     0.94         0.93    0.95    0.86   1.08   
+8        0.86    0.81    0.80     0.92         0.93    0.94    0.81   1.03   
+9        0.88    0.86    0.84     0.96         0.97    0.96    0.86   0.98   
+10       0.98    0.96    0.98     1.00         1.01    1.00    0.91   0.94   
+11       1.09    1.11    1.13     1.06         1.09    1.05    1.09   1.00   
+12       1.15    1.19    1.21     1.04         1.11    1.06    1.21   1.02   
+
+      Italy  
+date         
+1      1.04  
+2      1.05  
+3      0.98  
+4      0.89  
+5      0.91  
+6      1.03  
+7      1.15  
+8      0.99  
+9      1.02  
+10     0.97  
+11     1.00  
+12     0.98  
+[figure fig-39.pdf]
+--- cell 51: # Decomposing multiple time series with Python dictionaries
+Index(['Finland', 'Sweden', 'Norway', 'Germany', 'Netherlands', 'Poland',
+       'France', 'Spain', 'Italy'],
+      dtype='object')
+--- cell 52: # Run time series decomposition
+--- cell 53: seasonal_df.plot(subplots=True, layout=(3, 3), figsize=(6.2, 5.5), sharex=True,
+[figure fig-40.pdf]
+--- cell 54: trend_df.plot(subplots=True, layout=(3, 3), figsize=(6.2, 5.5), sharex=True,
+[figure fig-41.pdf]
+--- cell 55: resid_df.plot(subplots=True, layout=(3, 3), figsize=(6.2, 5.5), sharex=True,
+[figure fig-42.pdf]
+--- cell 56: # Plotting a clustermap of the europe trend correlation matrix
+[figure fig-43.pdf]
+
+### 2026-11-15 22:32 | arm64 | Python 3.13.7 | in exercises/ch02
+$ ../../.venv/bin/python solution.py
+Busiest hours on working days: [17, 18, 8]
+Busiest hours on weekends and holidays: [13, 12, 14]
+Average rentals per hour, working days vs weekends: 192.0 180.7
+[exit 0]
+

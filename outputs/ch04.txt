@@ -1,0 +1,183 @@
+### ch04 | 2026-11-15 22:35 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+timestamp_utc
+2025-12-31 19:00:00    12359.50
+2025-12-31 20:00:00    12620.50
+2025-12-31 21:00:00    12557.50
+2025-12-31 22:00:00    12435.75
+2025-12-31 23:00:00    12259.25
+Name: load_mw, dtype: float64
+--- cell 2: y.loc['2025-11-06':].plot(title='Electricity load of Finland, hourly (MW)')
+[figure fig-1.pdf]
+--- cell 3: # Split the data into a train and test set
+60456 168
+--- cell 4: ax = train.loc['2025-10-27':].plot(label='train')
+[figure fig-2.pdf]
+--- cell 5: # Baseline forecasts for the next h hours
+                            mean     naive  snaive_day  snaive_week  \
+timestamp_utc                                                         
+2025-11-24 00:00:00  9280.795679  9657.525   10500.500     9667.700   
+2025-11-24 01:00:00  9280.795679  9657.525   10211.000     9562.650   
+2025-11-24 02:00:00  9280.795679  9657.525   10103.250     9554.475   
+2025-11-24 03:00:00  9280.795679  9657.525    9922.775     9690.050   
+2025-11-24 04:00:00  9280.795679  9657.525    9906.900    10325.500   
+
+                           drift  
+timestamp_utc                     
+2025-11-24 00:00:00  9657.516821  
+2025-11-24 01:00:00  9657.508642  
+2025-11-24 02:00:00  9657.500462  
+2025-11-24 03:00:00  9657.492283  
+2025-11-24 04:00:00  9657.484104  
+--- cell 6: ax = test.plot(color='black', linewidth=2, label='actual')
+[figure fig-3.pdf]
+--- cell 7: # Forecast accuracy metrics
+--- cell 8: # Compare the baselines on the test week
+                 MAE     RMSE   MAPE  sMAPE   WAPE  MASE
+mean         1961.04  2204.03  16.79  18.68  17.44  5.55
+naive        1597.35  1876.73  13.55  14.87  14.21  4.52
+snaive_day   1020.52  1309.28   8.60   9.18   9.08  2.89
+snaive_week   649.28   785.19   5.72   5.71   5.78  1.84
+drift        1598.01  1877.29  13.55  14.88  14.21  4.52
+--- cell 9: # Hourly bike rentals: forecast each hour with the same hour of the previous day
+Smallest hourly count: 1.0
+MAPE: 83.2%   WAPE: 34.3%
+--- cell 10: # Rolling-origin backtest: one day-ahead forecast per day, for 56 days
+count      56.0
+mean      541.2
+std       285.7
+min       138.9
+25%       340.5
+50%       478.5
+75%       671.7
+max      1431.6
+Name: MAE, dtype: float64
+--- cell 11: # StatsForecast's format: one row per series and timestamp
+  unique_id                  ds        y
+0        FI 2019-01-01 00:00:00  10152.0
+1        FI 2019-01-01 01:00:00   9920.0
+2        FI 2019-01-01 02:00:00   9844.8
+--- cell 12: from statsforecast import StatsForecast
+  unique_id                  ds              cutoff        y  HistoricAverage  \
+0        FI 2025-11-06 00:00:00 2025-11-05 23:00:00  8937.75      9271.549086   
+1        FI 2025-11-06 01:00:00 2025-11-05 23:00:00  8841.45      9271.549086   
+2        FI 2025-11-06 02:00:00 2025-11-05 23:00:00  8839.95      9271.549086   
+
+     Naive  SeasonalNaiveDay  SeasonalNaiveWeek          RWD  
+0  9038.05          8766.825           8695.200  9038.031441  
+1  9038.05          8605.625           8686.575  9038.012883  
+2  9038.05          8610.700           8784.100  9037.994324  
+--- cell 13: from utilsforecast.evaluation import evaluate
+metric                  mae      rmse   mape
+HistoricAverage    1648.035  1884.150  0.145
+Naive               778.943   932.389  0.069
+SeasonalNaiveDay    541.170   665.290  0.049
+SeasonalNaiveWeek   761.294   962.577  0.069
+RWD                 778.936   932.377  0.069
+--- cell 14: # MAE of each daily forecast, for the two seasonal naive models
+[figure fig-4.pdf]
+--- cell 15: # The three worst days of the weekly seasonal naive forecast, with the temperature
+               MAE  temperature  temperature a week before
+2025-12-31  2018.0        -10.9                       -1.4
+2025-12-04  1908.0          3.2                       -0.1
+2025-11-15  1906.0          0.2                        8.4
+
+### 2026-11-15 22:35 | arm64 | Python 3.13.7 | in exercises/ch04
+$ ../../.venv/bin/python solution.py
+Cutoffs: ['2020-12', '2021-12', '2022-12', '2023-12', '2024-12']
+metric               mae   mase
+HistoricAverage  567.696  4.972
+Naive            607.508  5.321
+SeasonalNaive    102.220  0.895
+RWD              621.044  5.439
+[exit 0]
+
+### ch04 | 2026-11-16 14:23 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+timestamp_utc
+2025-12-31 19:00:00    12359.50
+2025-12-31 20:00:00    12620.50
+2025-12-31 21:00:00    12557.50
+2025-12-31 22:00:00    12435.75
+2025-12-31 23:00:00    12259.25
+Name: load_mw, dtype: float64
+--- cell 2: y.loc['2025-11-06':].plot(title='Electricity load of Finland, hourly (MW)')
+[figure fig-1.pdf]
+--- cell 3: # Split the data into a train and test set
+60456 168
+--- cell 4: ax = train.loc['2025-10-27':].plot(label='train')
+[figure fig-2.pdf]
+--- cell 5: # Baseline forecasts for the next h hours
+                            mean     naive  snaive_day  snaive_week  \
+timestamp_utc                                                         
+2025-11-24 00:00:00  9280.795679  9657.525   10500.500     9667.700   
+2025-11-24 01:00:00  9280.795679  9657.525   10211.000     9562.650   
+2025-11-24 02:00:00  9280.795679  9657.525   10103.250     9554.475   
+2025-11-24 03:00:00  9280.795679  9657.525    9922.775     9690.050   
+2025-11-24 04:00:00  9280.795679  9657.525    9906.900    10325.500   
+
+                           drift  
+timestamp_utc                     
+2025-11-24 00:00:00  9657.516821  
+2025-11-24 01:00:00  9657.508642  
+2025-11-24 02:00:00  9657.500462  
+2025-11-24 03:00:00  9657.492283  
+2025-11-24 04:00:00  9657.484104  
+--- cell 6: ax = test.plot(color='black', linewidth=2, label='actual')
+[figure fig-3.pdf]
+--- cell 7: # Forecast accuracy metrics
+--- cell 8: # Compare the baselines on the test week
+                 MAE     RMSE   MAPE  sMAPE   WAPE  MASE
+mean         1961.04  2204.03  16.79  18.68  17.44  5.55
+naive        1597.35  1876.73  13.55  14.87  14.21  4.52
+snaive_day   1020.52  1309.28   8.60   9.18   9.08  2.89
+snaive_week   649.28   785.19   5.72   5.71   5.78  1.84
+drift        1598.01  1877.29  13.55  14.88  14.21  4.52
+--- cell 9: # Hourly bike rentals, with every hour on the clock (a missing hour = no rentals)
+Hours with zero rentals: 165
+MAPE: nan%   WAPE: 34.0%
+MAPE without the zero hours: 74.8%
+/tmp/ipykernel_3528/150549258.py:9: RuntimeWarning: divide by zero encountered in divide
+  return np.mean(np.abs((y - y_hat) / y)) * 100
+/tmp/ipykernel_3528/150549258.py:9: RuntimeWarning: invalid value encountered in divide
+  return np.mean(np.abs((y - y_hat) / y)) * 100
+--- cell 10: # Rolling-origin backtest: one day-ahead forecast per day, for 56 days
+count      56.0
+mean      541.2
+std       285.7
+min       138.9
+25%       340.5
+50%       478.5
+75%       671.7
+max      1431.6
+Name: MAE, dtype: float64
+--- cell 11: # StatsForecast's format: one row per series and timestamp
+  unique_id                  ds        y
+0        FI 2019-01-01 00:00:00  10152.0
+1        FI 2019-01-01 01:00:00   9920.0
+2        FI 2019-01-01 02:00:00   9844.8
+--- cell 12: from statsforecast import StatsForecast
+  unique_id                  ds              cutoff        y  HistoricAverage  \
+0        FI 2025-11-06 00:00:00 2025-11-05 23:00:00  8937.75      9271.549086   
+1        FI 2025-11-06 01:00:00 2025-11-05 23:00:00  8841.45      9271.549086   
+2        FI 2025-11-06 02:00:00 2025-11-05 23:00:00  8839.95      9271.549086   
+
+     Naive  SeasonalNaiveDay  SeasonalNaiveWeek          RWD  
+0  9038.05          8766.825           8695.200  9038.031441  
+1  9038.05          8605.625           8686.575  9038.012883  
+2  9038.05          8610.700           8784.100  9037.994324  
+--- cell 13: from utilsforecast.evaluation import evaluate
+metric                  mae      rmse   mape
+HistoricAverage    1648.035  1884.150  0.145
+Naive               778.943   932.389  0.069
+SeasonalNaiveDay    541.170   665.290  0.049
+SeasonalNaiveWeek   761.294   962.577  0.069
+RWD                 778.936   932.377  0.069
+--- cell 14: # MAE of each daily forecast, for the two seasonal naive models
+[figure fig-4.pdf]
+--- cell 15: # The three worst days of the weekly seasonal naive forecast, with the temperature
+               MAE  temperature  temperature a week before
+2025-12-31  2018.0        -10.9                       -1.4
+2025-12-04  1908.0          3.2                       -0.1
+2025-11-15  1906.0          0.2                        8.4
+

@@ -1,0 +1,141 @@
+### ch18 | 2026-11-21 00:11 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import json
+Load and temperature from 2019-01-01 to 2025-12-31
+--- cell 2: def check_period(start, end):
+{'2025-06-16': 7848, '2025-06-17': 7950, '2025-06-18': 7927}
+{'2025-06-16': 16.5, '2025-06-17': 15.3, '2025-06-18': 14.2}
+{'2025-06-20': 'Midsummer Eve', '2025-06-21': 'Midsummer Day'}
+--- cell 3: def compare_periods(start_a, end_a, start_b, end_b):
+{'mean_load_mw_a': 8289, 'mean_temperature_c_a': 13.9, 'mean_load_mw_b': 7640, 'mean_temperature_c_b': 14.1, 'load_change_mw': -649, 'load_change_percent': -7.8, 'temperature_change_c': 0.2}
+--- cell 4: def plot_load(start, end):
+--- cell 5: from statsforecast import StatsForecast
+{'day': '2025-12-31', 'mean_load_mw': 12697, 'lowest_load_mw': 11631, 'peak_hour_utc': '15:00', 'peak_load_mw': 13403, 'peak_low_80_mw': 12734, 'peak_high_80_mw': 14072}
+--- cell 6: def describe(name, description, inputs):
+{
+ "name": "daily_load",
+ "description": "Daily mean electricity load of Finland in MW, from start to end (at most 63 days).",
+ "input_schema": {
+  "type": "object",
+  "properties": {
+   "start": {
+    "type": "string",
+    "description": "A date, YYYY-MM-DD"
+   },
+   "end": {
+    "type": "string",
+    "description": "A date, YYYY-MM-DD"
+   }
+  },
+  "required": [
+   "start",
+   "end"
+  ]
+ }
+}
+--- cell 7: import anthropic
+Stop reason: tool_use
+Tool request: plot_load {'start': '2025-06-16', 'end': '2025-06-22'}
+Tool request: daily_load {'start': '2025-06-09', 'end': '2025-06-29'}
+Tool request: daily_temperature {'start': '2025-06-09', 'end': '2025-06-29'}
+Tool request: finnish_holidays {'start': '2025-06-09', 'end': '2025-06-29'}
+--- cell 8: def run_agent(question, system=SYSTEM, tools=TOOLS, max_steps=10):
+Step 1: daily_load({'start': '2025-06-09', 'end': '2025-06-29'})
+Step 1: daily_temperature({'start': '2025-06-09', 'end': '2025-06-29'})
+Step 1: finnish_holidays({'start': '2025-06-09', 'end': '2025-06-29'})
+Step 1: plot_load({'start': '2025-06-16', 'end': '2025-06-22'})
+[figure fig-1.pdf]
+Step 2: compare_periods({'start_a': '2025-06-09', 'end_a': '2025-06-15', 'start_b': '2025-06-16', 'end_b': '2025-06-22'})
+The week of 16–22 June 2025 averaged 7,640 MW, down 649 MW (7.8%) from the previous week's 8,289 MW. Temperature didn't explain it: the mean was 14.1 °C, versus 13.9 °C the week before.
+
+The main driver was Midsummer. Midsummer Eve (20 June) and Midsummer Day (21 June) are public holidays, and those days were the lowest of the week at 7,309 MW and 7,337 MW. The weekend day 22 June was lower still at 7,166 MW.
+
+The tools don't explain the rest of the drop. Monday to Thursday (16–19 June) ran at 7,848–7,950 MW, which is below the 8,346–8,742 MW seen on 9–12 June, even though temperatures were similar. The data here can't say why those ordinary weekdays were lower. Many Finns take holidays around Midsummer, which may be a factor, but I can't confirm that from these tools.
+
+I've shown the hourly load and temperature chart for 16–22 June.
+(8 seconds)
+--- cell 9: NUMBER = re.compile(r'\d[\d,]*(?:\.\d+)?')
+Untraced numbers: []
+--- cell 10: loose_system = ('You are an analyst for the Finnish electricity grid. '
+Step 1: daily_load({'start': '2025-06-09', 'end': '2025-06-22'})
+Step 1: daily_temperature({'start': '2025-06-09', 'end': '2025-06-22'})
+The mean load for 16–22 June 2025 was about **7.8% lower** than for 9–15 June (7,640 MW vs. 8,289 MW).
+
+It was **barely warmer**: the mean temperature was 14.1 °C versus 13.9 °C, a difference of only about 0.2 °C. The lower load was therefore not driven by a temperature change.
+Untraced numbers: ['7.8', '7,640', '8,289', '14.1', '0.2']
+--- cell 11: question = 'What will the peak load be on 15 January 2026?'
+Step 1: forecast_day({'day': '2026-01-15'})
+I can't forecast the peak load for 15 January 2026. The forecast tool only covers days up to 31 December 2025. I can produce a forecast for any day up to that date, or look at historical load for mid-January if that would help.
+--- cell 12: question = ('Write a short forecast note for the control room for '
+Step 1: forecast_day({'day': '2025-12-31'})
+Step 1: backtest({'day': '2025-12-31'})
+**Forecast note: Wednesday 31 December 2025**
+
+- **Expected peak:** 13,403 MW at 15:00 UTC, with an 80% range of 12,734 to 14,072 MW.
+- **Mean load:** 12,697 MW (lowest hourly load 11,631 MW).
+- **Model accuracy, last 8 weeks (5 Nov to 30 Dec 2025):** The MSTL model had a MAE of 359.5 MW, versus 542.2 MW for the seasonal naive forecast. MSTL was more accurate.
+- **Caution:** The MSTL 80% interval covered only 64.7% of actual values over that period, below its nominal 80%. Treat the peak range as likely too narrow.
+Untraced numbers: []
+(12 seconds)
+--- cell 13: actual = load['2025-12-31']
+Actual peak: 13560 MW at 10:00 UTC, mean 12772 MW
+--- cell 14: from claude_agent_sdk import (ClaudeAgentOptions, HookMatcher,
+--- cell 15: sdk_results = []
+Tool: mcp__grid__daily_load {'start': '2025-04-07', 'end': '2025-04-27'}
+Tool: mcp__grid__daily_temperature {'start': '2025-04-07', 'end': '2025-04-27'}
+Tool: mcp__grid__finnish_holidays {'start': '2025-04-07', 'end': '2025-04-27'}
+Tool: mcp__grid__compare_periods {'start_a': '2025-04-07', 'end_a': '2025-04-13', 'start_b': '2025-04-14', 'end_b': '2025-04-20'}
+The load fell mainly because the weather turned much milder. Mean load dropped from 10,238 MW (7–13 April) to 9,145 MW (14–20 April), down 1,093 MW or 10.7%. Mean temperature rose from 0.9 °C to 8.1 °C, a change of 7.2 °C. Lower winter heating demand explains most of the drop.
+
+Easter also falls in the week. Good Friday (18 April) and Easter Sunday (20 April) are public holidays, and the lowest day, 19 April at 8,579 MW, came just before Easter Sunday. The tools don't split the drop between weather and holidays, so the holiday effect is my inference, not a measured figure.
+Untraced numbers: []
+Turns: 5, cost: $0.0009
+
+### 2026-11-21 00:12 | arm64 | Python 3.13.7 | in exercises/ch18
+$ ../../.venv/bin/python solution.py
+=== Without compare_periods
+Step 1: daily_load({'start': '2025-06-09', 'end': '2025-06-22'})
+Step 1: daily_temperature({'start': '2025-06-09', 'end': '2025-06-22'})
+--- Answer after step 2:
+**Load:** The mean load for 16–22 June 2025 (≈7,639 MW) was about **7.8% lower** than for 9–15 June (≈8,289 MW).
+
+**Temperature:** It was marginally warmer: the mean was about 14.1 °C versus 13.9 °C, a difference of only about 0.2 °C.
+
+The drop in load likely reflects the Midsummer holiday (Juhannus, 20–21 June), which I didn't verify with the holiday tool.
+Untraced numbers: ['7,639', '7.8', '8,289', '14.1', '0.2']
+Step 3: finnish_holidays({'start': '2025-06-09', 'end': '2025-06-22'})
+--- Answer after step 4:
+The earlier figures were my own calculations from the daily tool values, not values the tools returned. Here they are with their derivations:
+
+- **Load, 9–15 June:** sum 58,026 MW·days ÷ 7 = **8,289 MW** mean
+- **Load, 16–22 June:** sum 53,481 ÷ 7 = **7,640 MW** mean (I previously wrote 7,639, which was a rounding slip)
+- **Change:** (7,640 − 8,289) ÷ 8,289 = **−7.8%**
+- **Temperature, 9–15 June:** sum 97.4 °C ÷ 7 = **13.9 °C**
+- **Temperature, 16–22 June:** sum 98.5 °C ÷ 7 = **14.1 °C**
+- **Difference:** **+0.16 °C**, so the later week was slightly warmer (I previously wrote 0.2, which rounds the same value less precisely).
+
+The holiday tool confirms Midsummer Eve (20 June) and Midsummer Day (21 June) fall in the 16–22 June week, which is the likely reason for the lower load.
+Untraced numbers: ['58,026', '7', '8,289', '53,481', '7', '7,640', '7,639,', '7,640', '8,289', '8,289', '7.8', '97.4', '7', '98.5', '7', '14.1', '0.16', '0.2']
+--- Answer after step 5:
+I can't get those figures directly from a tool. No tool computes sums or means, so they are my own arithmetic on the daily values. Here are only the tool-returned values:
+
+**Daily mean load (MW)**
+- 9 June: 8,547; 10 June: 8,398; 11 June: 8,346; 12 June: 8,742; 13 June: 8,477; 14 June: 8,001; 15 June: 7,515
+- 16 June: 7,848; 17 June: 7,950; 18 June: 7,927; 19 June: 7,944; 20 June: 7,309; 21 June: 7,337; 22 June: 7,166
+
+**Daily mean temperature (°C)**
+- 9 June: 12.5; 10 June: 13.0; 11 June: 11.6; 12 June: 13.1; 13 June: 13.9; 14 June: 15.8; 15 June: 17.5
+- 16 June: 16.5; 17 June: 15.3; 18 June: 14.2; 19 June: 13.3; 20 June: 13.5; 21 June: 11.9; 22 June: 13.8
+
+**Holidays:** 20 June (Midsummer Eve) and 21 June (Midsummer Day).
+
+From these values alone: daily load in 16–22 June is lower than in 9–15 June on most days, and the drop is clearest from 20 June onward, coinciding with the Midsummer holidays. Temperatures in the two weeks are similar, with no clear pattern of one week being warmer.
+Untraced numbers: []
+=== With compare_periods
+Step 1: compare_periods({'start_a': '2025-06-09', 'end_a': '2025-06-15', 'start_b': '2025-06-16', 'end_b': '2025-06-22'})
+--- Answer after step 2:
+The mean load for 16–22 June 2025 was 7.8% lower than the week before (7,640 MW vs. 8,289 MW).
+
+Yes, it was slightly warmer: 14.1 °C vs. 13.9 °C, a difference of 0.2 °C.
+Untraced numbers: []
+[exit 0]
+

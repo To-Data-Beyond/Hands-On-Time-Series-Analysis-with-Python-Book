@@ -1,0 +1,112 @@
+### ch13 | 2026-11-18 00:21 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+                   load  temperature  weekday  score  weight
+timestamp_utc                                               
+2025-02-04     12229.57       -11.26        1   1.77    0.73
+2025-01-04     11475.12       -10.15       -1   0.25    0.16
+2025-10-07      8709.75        10.59        1  -0.29    0.09
+2025-09-27      7862.91        10.01       -1  -1.65    0.02
+Query: -13.4 degrees, weekday
+Attention estimate: 11682 MW, actual load: 12772 MW
+--- cell 2: weights = softmax(keys @ (3 * query) / np.sqrt(len(query)))
+Weights: [0.988 0.01  0.002 0.   ]
+Attention estimate: 12214 MW
+--- cell 3: import torch
+Attention estimate: 11682 MW
+--- cell 4: torch.manual_seed(0)
+Output:  torch.Size([5, 7, 32])
+Weights: torch.Size([5, 7, 7])
+Weights of step 7 add up to: 0.9999999403953552
+--- cell 5: order = torch.tensor([6, 0, 1, 2, 3, 4, 5]) # put the last step first
+Same outputs, in the shuffled order: True
+--- cell 6: class EncoderBlock(nn.Module):
+Our block:               8544 weights
+nn.TransformerEncoderLayer: 8544 weights
+--- cell 7: from torch.utils.data import Dataset, DataLoader
+--- cell 8: class TransformerBody(nn.Module):
+Transformer, hourly tokens: validation MAE 219.4 MW, test MAE per seed 301.3 to 320.2 MW (346 seconds)
+Transformer, hourly tokens: test MAE of the average of 5 networks: 298.6 MW
+Transformer, daily tokens: validation MAE 213.3 MW, test MAE per seed 278.2 to 321.9 MW (35 seconds)
+Transformer, daily tokens: test MAE of the average of 5 networks: 287.0 MW
+--- cell 9: attention_rows = []
+Days before the forecast day: [7 6 5 4 3 2 1]
+Attention of the last day:    [0.29 0.11 0.1  0.11 0.18 0.15 0.07]
+[figure fig-1.pdf]
+
+### ch13 | 2026-11-18 00:29 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+                   load  temperature  weekday  score  weight
+timestamp_utc                                               
+2025-02-04     12229.57       -11.26        1   1.77    0.73
+2025-01-04     11475.12       -10.15       -1   0.25    0.16
+2025-10-07      8709.75        10.59        1  -0.29    0.09
+2025-09-27      7862.91        10.01       -1  -1.65    0.02
+Query: -13.4 degrees, weekday
+Attention estimate: 11682 MW, actual load: 12772 MW
+--- cell 2: weights = softmax(keys @ (3 * query) / np.sqrt(len(query)))
+Weights: [0.988 0.01  0.002 0.   ]
+Attention estimate: 12214 MW
+--- cell 3: import torch
+Attention estimate: 11682 MW
+--- cell 4: torch.manual_seed(0)
+Output:  torch.Size([5, 7, 32])
+Weights: torch.Size([5, 7, 7])
+Weights of step 7 add up to: 1.000
+--- cell 5: order = torch.tensor([6, 0, 1, 2, 3, 4, 5]) # put the last step first
+Same outputs, in the shuffled order: True
+--- cell 6: class EncoderBlock(nn.Module):
+Our block:               8544 weights
+nn.TransformerEncoderLayer: 8544 weights
+--- cell 7: from torch.utils.data import Dataset, DataLoader
+--- cell 8: class TransformerBody(nn.Module):
+Transformer, hourly tokens: validation MAE 219.4 MW, test MAE per seed 301.3 to 320.2 MW (397 seconds)
+Transformer, hourly tokens: test MAE of the average of 5 networks: 298.6 MW
+Transformer, daily tokens: validation MAE 213.3 MW, test MAE per seed 278.2 to 321.9 MW (33 seconds)
+Transformer, daily tokens: test MAE of the average of 5 networks: 287.0 MW
+--- cell 9: attention_rows = []
+Days before the forecast day: [7 6 5 4 3 2 1]
+Attention of the last day:    [0.29 0.11 0.1  0.11 0.18 0.15 0.07]
+[figure fig-1.pdf]
+
+### 2026-11-18 00:29 | arm64 | Python 3.13.7 | in exercises/ch13
+$ ../../.venv/bin/python solution.py
+2 blocks, positions (chapter): validation MAE 213.3 MW, test MAE of the average 287.0 MW
+2 blocks, no positions:        validation MAE 212.2 MW, test MAE of the average 283.1 MW
+1 block, positions:            validation MAE 209.0 MW, test MAE of the average 295.3 MW
+[exit 0]
+
+### ch13 | 2026-12-04 22:03 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+                   load  temperature  weekday  score  weight
+timestamp_utc                                               
+2025-02-04     12229.57       -11.26        1   1.77    0.73
+2025-01-04     11475.12       -10.15       -1   0.25    0.16
+2025-10-07      8709.75        10.59        1  -0.29    0.09
+2025-09-27      7862.91        10.01       -1  -1.65    0.02
+Query: -13.4 degrees, weekday
+Attention estimate: 11682 MW, actual load: 12772 MW
+--- cell 2: weights = softmax(keys @ (3 * query) / np.sqrt(len(query)))
+Weights: [0.988 0.01  0.002 0.   ]
+Attention estimate: 12214 MW
+--- cell 3: import torch
+Attention estimate: 11682 MW
+--- cell 4: torch.manual_seed(0)
+Output:  torch.Size([5, 7, 32])
+Weights: torch.Size([5, 7, 7])
+Weights of step 7 add up to: 1.000
+--- cell 5: order = torch.tensor([6, 0, 1, 2, 3, 4, 5]) # put the last step first
+Same outputs, in the shuffled order: True
+--- cell 6: class EncoderBlock(nn.Module):
+Our block:               8544 weights
+nn.TransformerEncoderLayer: 8544 weights
+--- cell 7: from torch.utils.data import Dataset, DataLoader
+--- cell 8: class TransformerBody(nn.Module):
+Transformer, hourly tokens: validation MAE 219.4 MW, test MAE per seed 301.3 to 320.2 MW (343 seconds)
+Transformer, hourly tokens: test MAE of the average of 5 networks: 298.6 MW
+Transformer, daily tokens: validation MAE 213.3 MW, test MAE per seed 278.2 to 321.9 MW (32 seconds)
+Transformer, daily tokens: test MAE of the average of 5 networks: 287.0 MW
+--- cell 9: attention_rows = []
+Days before the forecast day: [7 6 5 4 3 2 1]
+Attention of the last day:    [0.29 0.11 0.1  0.11 0.18 0.15 0.07]
+[figure fig-1.pdf]
+

@@ -1,0 +1,93 @@
+### ch19 | 2026-11-21 00:48 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import json
+22695 readings from 2013-12-02 21:15:00 to 2014-02-19 15:25:00
+Duplicated timestamps: 12
+Anomaly window: 2013-12-10 06:25:00 to 2013-12-12 05:35:00
+Anomaly window: 2013-12-15 17:50:00 to 2013-12-17 17:00:00
+Anomaly window: 2014-01-27 14:20:00 to 2014-01-29 13:30:00
+Anomaly window: 2014-02-07 14:55:00 to 2014-02-09 14:05:00
+--- cell 2: # Keep the first reading of each duplicated timestamp
+Readings: 22683  in time order: True
+[figure fig-1.pdf]
+--- cell 3: window = 288   # one day of 5-minute readings
+count    22395.00
+mean        -0.07
+std          1.45
+min         -7.44
+25%         -0.96
+50%          0.15
+75%          0.86
+max         12.54
+Name: value, dtype: float64
+--- cell 4: def alerts(flags, gap):
+|z| > 3              alerts  59  false  54  windows found 4/4  first: 10 Dec 23:40, 15 Dec 19:30, 28 Jan 13:45, 09 Feb 11:55
+|z| > 4              alerts  22  false  20  windows found 2/4  first: -, 15 Dec 19:30, -, 09 Feb 11:55
+|z| > 5              alerts  11  false   9  windows found 2/4  first: -, 15 Dec 20:35, -, 09 Feb 11:55
+--- cell 5: median = temp.rolling(window).median().shift(1)
+robust |z| > 3       alerts  45  false  41  windows found 3/4  first: -, 15 Dec 19:30, 27 Jan 19:05, 09 Feb 11:55
+robust |z| > 4       alerts  26  false  24  windows found 2/4  first: -, 15 Dec 20:25, -, 09 Feb 11:55
+robust |z| > 5       alerts  15  false  13  windows found 2/4  first: -, 15 Dec 20:35, -, 09 Feb 12:00
+--- cell 6: period = slice('2014-01-20', '2014-02-12')
+[figure fig-2.pdf]
+--- cell 7: taxi = pd.read_csv('../data/nab_nyc_taxi.csv', parse_dates=['timestamp'],
+10320 half hours from 2014-07-01 00:00:00 to 2015-01-31 23:30:00
+raw |z| > 3          alerts   5  false   4  windows found 1/5  first: 02 Nov 01:00, -, -, -, -
+raw |z| > 4          alerts   0  false   0  windows found 0/5  first: -, -, -, -, -
+--- cell 8: # Expected value: the same half hour one week earlier
+week-ago |z| > 4     alerts  64  false  42  windows found 5/5  first: 01 Nov 01:30, 25 Nov 18:00, 23 Dec 21:00, 31 Dec 19:30, 26 Jan 07:30
+week-ago |z| > 5     alerts  50  false  29  windows found 5/5  first: 01 Nov 02:00, 25 Nov 20:00, 24 Dec 07:00, 31 Dec 19:30, 26 Jan 07:30
+--- cell 9: # Expected value: median of the same half hour in the last 4 weeks
+4-week |z| > 4       alerts  49  false  25  windows found 5/5  first: 01 Nov 01:30, 25 Nov 20:00, 23 Dec 20:00, 30 Dec 07:00, 26 Jan 15:00
+4-week |z| > 5       alerts  36  false  14  windows found 5/5  first: 01 Nov 01:30, 25 Nov 21:00, 23 Dec 20:00, 30 Dec 07:30, 26 Jan 15:30
+4-week |z| > 6       alerts  27  false   7  windows found 5/5  first: 01 Nov 02:30, 25 Nov 21:30, 23 Dec 21:00, 01 Jan 00:30, 26 Jan 17:00
+--- cell 10: period = slice('2014-11-01', '2014-12-31')
+[figure fig-3.pdf]
+--- cell 11: import torch
+.venv/lib/python3.13/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+173 daily forecasts in 1.2 seconds
+Share of values inside the 80% interval: 77.4%
+Toto score > 1       alerts  33  false  22  windows found 5/5  first: 01 Nov 02:30, 25 Nov 22:00, 24 Dec 07:30, 31 Dec 20:00, 26 Jan 15:00
+Toto score > 2       alerts   8  false   2  windows found 4/5  first: 01 Nov 12:30, 27 Nov 07:00, -, 01 Jan 00:30, 26 Jan 17:30
+Toto score > 3       alerts   2  false   0  windows found 2/5  first: 02 Nov 01:00, -, -, 01 Jan 01:00, -
+--- cell 12: week_of = ranges['2014-11-24':'2014-11-30']
+[figure fig-4.pdf]
+--- cell 13: from pathlib import Path
+34 experiments, 37401 seconds
+Sensors: Accelerometer1RMS, Accelerometer2RMS, Current, Pressure
+         Temperature, Thermocouple, Voltage, Volume Flow RateRMS
+Share of anomalous seconds: 34.9%
+--- cell 14: from sklearn.ensemble import IsolationForest
+--- cell 15: from sklearn.metrics import f1_score, precision_score, recall_score
+Max |z|           {'precision': 0.696, 'recall': 0.856, 'F1': 0.767}
+Isolation Forest  {'precision': 0.762, 'recall': 0.411, 'F1': 0.534}
+--- cell 16: from torch import nn
+Autoencoder       {'precision': 0.642, 'recall': 0.931, 'F1': 0.76}
+(34 autoencoders trained in 3 seconds)
+--- cell 17: data = experiments['valve1/0']
+[figure fig-5.pdf]
+--- cell 18: def runs(flags):
+                          precision  recall     F1 caught  delay (s)  false alarms
+detector         persist                                                          
+Max |z|          1            0.696   0.856  0.767  32/34        2.0           343
+Isolation Forest 1            0.762   0.411  0.534  34/34        6.0          1009
+Autoencoder      1            0.642   0.931  0.760  34/34        1.0           392
+Max |z|          3            0.700   0.799  0.747  32/34        8.5            93
+Isolation Forest 3            0.878   0.215  0.346  30/34       54.5           112
+Autoencoder      3            0.659   0.917  0.767  34/34        3.0           193
+
+### 2026-11-21 00:51 | arm64 | Python 3.13.7 | in exercises/ch19
+$ ../../.venv/bin/python solution.py
+.venv/lib/python3.13/site-packages/gluonts/json.py:102: UserWarning: Using `json`-module for json-handling. Consider installing one of `orjson`, `ujson` to speed up serialization and deserialization.
+  warnings.warn(
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+71 daily forecasts in 0.8 seconds
+Scored from 2013-12-09T23:55:00.000000000  inside the 80% interval: 77.5%
+Toto score > 1       alerts  22  false  20  windows found 2/4  first: -, 15 Dec 22:05, 27 Jan 19:15, -
+Toto score > 2       alerts   2  false   2  windows found 0/4  first: -, -, -, -
+Toto score > 3       alerts   0  false   0  windows found 0/4  first: -, -, -, -
+robust |z| > 3       alerts  41  false  37  windows found 3/4  first: -, 15 Dec 19:30, 27 Jan 19:05, 09 Feb 11:55
+robust |z| > 4       alerts  24  false  22  windows found 2/4  first: -, 15 Dec 20:25, -, 09 Feb 11:55
+[exit 0]
+

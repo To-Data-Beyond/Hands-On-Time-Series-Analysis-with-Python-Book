@@ -1,0 +1,283 @@
+### 2026-11-22 00:39 | arm64 | Python 3.13.7 | in ch22
+$ ../.venv/bin/python experiments.py
+Temperature forecast made a day ahead, 2025: MAE 1.15 C
+
+Temperature of the next day   MAE in 2025
+  measured (Chapter 8)        282.8 MW
+  weather forecast            284.3 MW
+
+Model trained up to       MAE in 2025
+  end of 2020             298.5 MW
+  end of 2021             295.2 MW
+  end of 2022             287.1 MW
+  end of 2023             285.7 MW
+  end of 2024             284.3 MW
+
+Retraining      models  MAE in 2025  time
+  never              1     284.3 MW    12 s
+  every 28 days     14     282.7 MW    67 s
+  every 7 days      53     282.5 MW   242 s
+
+Load data late by   MAE in 2025
+   0 h               284.3 MW
+   1 h               297.7 MW
+   3 h               330.7 MW
+   6 h               403.3 MW
+  24 h               451.4 MW
+  48 h               528.5 MW
+  seasonal naive     556.1 MW
+[exit 0]
+
+### 2026-11-22 00:48 | arm64 | Python 3.13.7 | in ch22
+$ ../.venv/bin/python daily_job.py 2025-01-01 2025-12-31
+00:48:45 INFO new model lgbm-20241231: MAE 368.8 MW, seasonal naive 1303.5 MW
+00:48:55 INFO new model lgbm-20250128: MAE 287.7 MW, seasonal naive 701.2 MW
+00:49:05 INFO new model lgbm-20250225: MAE 225.0 MW, seasonal naive 693.2 MW
+00:49:15 INFO new model lgbm-20250325: MAE 328.2 MW, seasonal naive 639.7 MW
+00:49:24 INFO new model lgbm-20250422: MAE 371.5 MW, seasonal naive 864.3 MW
+00:49:34 INFO new model lgbm-20250520: MAE 263.8 MW, seasonal naive 489.0 MW
+00:49:45 INFO new model lgbm-20250617: MAE 269.0 MW, seasonal naive 354.5 MW
+00:49:55 INFO new model lgbm-20250715: MAE 210.1 MW, seasonal naive 274.7 MW
+00:50:06 INFO new model lgbm-20250812: MAE 169.1 MW, seasonal naive 189.8 MW
+00:50:15 INFO new model lgbm-20250909: MAE 227.6 MW, seasonal naive 297.8 MW
+00:50:25 INFO new model lgbm-20251007: MAE 375.5 MW, seasonal naive 575.7 MW
+00:50:35 INFO new model lgbm-20251104: MAE 276.8 MW, seasonal naive 435.7 MW
+00:50:44 INFO new model lgbm-20251202: MAE 300.2 MW, seasonal naive 571.1 MW
+00:50:54 INFO new model lgbm-20251230: MAE 325.3 MW, seasonal naive 877.9 MW
+00:50:54 INFO 365 day(s) done
+[exit 0]
+
+### 2026-11-22 00:50 | arm64 | Python 3.13.7 | in ch22
+$ ../.venv/bin/python monitor.py 2025-12-31
+Forecasts from 2025-01-01 to 2025-12-31
+Usual MAE (mean of the last 365 days): 282.7 MW
+Model versions used: 14, days with the fallback: 0
+
+Last 14 days
+            error  naive_error          model  week_mae  alert
+ds                                                            
+2025-12-18  173.3        510.8  lgbm-20251202     298.6  False
+2025-12-19  380.3        713.4  lgbm-20251202     296.9  False
+2025-12-20  230.2       1586.1  lgbm-20251202     254.2  False
+2025-12-21  269.1       1636.9  lgbm-20251202     255.5  False
+2025-12-22  266.1        891.0  lgbm-20251202     266.2  False
+2025-12-23  602.5        891.3  lgbm-20251202     324.2  False
+2025-12-24  243.3        406.9  lgbm-20251202     309.3  False
+2025-12-25  206.4       1558.2  lgbm-20251202     314.0  False
+2025-12-26  410.8       1060.9  lgbm-20251202     318.3  False
+2025-12-27  161.3        410.0  lgbm-20251202     308.5  False
+2025-12-28  205.9        502.8  lgbm-20251202     299.5  False
+2025-12-29  315.3       1156.3  lgbm-20251202     306.5  False
+2025-12-30  486.7        877.6  lgbm-20251202     289.9  False
+2025-12-31  156.9       2017.6  lgbm-20251230     277.6  False
+
+Weeks with an alert (7-day MAE, MW)
+2025-01-07 to 2025-01-07: up to 457 (seasonal naive 1539)
+2025-03-20 to 2025-03-21: up to 486 (seasonal naive 693)
+2025-04-13 to 2025-04-13: up to 433 (seasonal naive 612)
+2025-04-17 to 2025-04-17: up to 448 (seasonal naive 743)
+2025-04-23 to 2025-04-30: up to 564 (seasonal naive 1013)
+2025-06-12 to 2025-06-13: up to 240 (seasonal naive 229)
+2025-07-09 to 2025-07-12: up to 262 (seasonal naive 229)
+2025-09-08 to 2025-09-08: up to 225 (seasonal naive 219)
+2025-10-01 to 2025-10-02: up to 401 (seasonal naive 379)
+2025-10-18 to 2025-10-19: up to 490 (seasonal naive 555)
+2025-11-11 to 2025-11-11: up to 275 (seasonal naive 236)
+[exit 0]
+
+### 2026-11-22 00:50 | arm64 | Python 3.13.7 | in ch22
+$ ../.venv/bin/python daily_job.py 2025-12-31 --late 3 --verbose
+00:50:58 DEBUG 2025-12-31: forecast stored, model lgbm-20251230, load 3 h late
+00:50:58 INFO 1 day(s) done
+[exit 0]
+
+### 2026-11-22 00:50 | arm64 | Python 3.13.7 | in ch22
+$ ../.venv/bin/python daily_job.py 2025-12-31 --late 50 --verbose
+00:51:00 WARNING 2025-12-31: load data 50 h late: seasonal naive used
+00:51:00 DEBUG 2025-12-31: forecast stored, model seasonal-naive, load 50 h late
+00:51:00 INFO 1 day(s) done
+[exit 0]
+
+### 2026-11-22 00:51 | arm64 | Python 3.13.7 | in ch22
+$ ../.venv/bin/python daily_job.py 2025-12-31 --verbose
+00:51:02 DEBUG 2025-12-31: forecast stored, model lgbm-20251230
+00:51:02 INFO 1 day(s) done
+[exit 0]
+
+### 2026-11-22 00:54 | arm64 | Python 3.13.7 | in ch22
+$ ../.venv/bin/uvicorn api:app --port 8000 > api.log 2>&1 &
+sleep 4
+curl -s localhost:8000/health; echo
+curl -s localhost:8000/forecast/2025-12-31 | python3 -m json.tool
+curl -s localhost:8000/forecast/2026-01-15; echo
+curl -s localhost:8000/forecast/yesterday; echo
+kill %1
+{"last_run":"2025-12-30 23:00:00","hours":8760}
+{
+    "day": "2025-12-31",
+    "model": "lgbm-20251230",
+    "issued_at": "2025-12-30 23:00:00",
+    "load_mw": [
+        11796.5,
+        11742.1,
+        11780.1,
+        11917.0,
+        12364.0,
+        12632.2,
+        12906.3,
+        12953.6,
+        13097.8,
+        13205.6,
+        13251.5,
+        13167.5,
+        13142.3,
+        13160.9,
+        13153.5,
+        13128.0,
+        13058.0,
+        13004.3,
+        12851.6,
+        12492.1,
+        12674.3,
+        12520.5,
+        12264.6,
+        12066.3
+    ]
+}
+{"detail":"no forecast for 2026-01-15"}
+{"detail":[{"type":"date_from_datetime_parsing","loc":["path","day"],"msg":"Input should be a valid date or datetime, input is too short","input":"yesterday","ctx":{"error":"input is too short"}}]}
+[exit 0]
+
+### 2026-11-22 00:51 | arm64 | Python 3.13.7 | in ch22
+$ docker build -t load-forecast-api .
+[+] Building 6.4s (10/10) FINISHED                                docker:colima
+ => [internal] load build definition from Dockerfile                       0.0s
+ => => transferring dockerfile: 348B                                       0.0s
+ => [internal] load metadata for docker.io/library/python:3.13-slim        1.6s
+ => [internal] load .dockerignore                                          0.0s
+ => => transferring context: 2B                                            0.0s
+ => [1/5] FROM docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cb  1.8s
+ => => resolve docker.io/library/python:3.13-slim@sha256:e48f59cdba69a3cb  0.0s
+ => => sha256:174bfd419dd81cd676d1a8618deb0ba079dc16f9e 11.86MB / 11.86MB  0.5s
+ => => sha256:42ebab0032b11085076fe636a4286d0178552541033ccc9 250B / 250B  0.3s
+ => => sha256:0e670227450615dd602171dd44b95920546465dfe60 1.27MB / 1.27MB  0.6s
+ => => sha256:acd43e9bebc37bc4ba7a5f47bd7598913337803e5 30.21MB / 30.21MB  1.3s
+ => => extracting sha256:acd43e9bebc37bc4ba7a5f47bd7598913337803e53d468f3  0.3s
+ => => extracting sha256:0e670227450615dd602171dd44b95920546465dfe6074f45  0.0s
+ => => extracting sha256:174bfd419dd81cd676d1a8618deb0ba079dc16f9e053afe6  0.1s
+ => => extracting sha256:42ebab0032b11085076fe636a4286d0178552541033ccc92  0.0s
+ => [internal] load build context                                          0.0s
+ => => transferring context: 1.45kB                                        0.0s
+ => [2/5] WORKDIR /app                                                     0.1s
+ => [3/5] COPY requirements-api.txt .                                      0.0s
+ => [4/5] RUN pip install --no-cache-dir -r requirements-api.txt           2.2s
+ => [5/5] COPY api.py .                                                    0.0s
+ => exporting to image                                                     0.6s
+ => => exporting layers                                                    0.5s
+ => => exporting manifest sha256:d610b9fb6d29ff3ff073f6c8dd39779cc927f641  0.0s
+ => => exporting config sha256:560470d503cdd052a0ee336fa7d63e4d7ee8ea935d  0.0s
+ => => exporting attestation manifest sha256:cbf9fbc6ce4842386214082fb3c2  0.0s
+ => => exporting manifest list sha256:d0a6b693d7bc20bff65e102eaa96089244e  0.0s
+ => => naming to docker.io/library/load-forecast-api:latest                0.0s
+ => => unpacking to docker.io/library/load-forecast-api:latest             0.1s
+[exit 0]
+
+### 2026-11-22 00:51 | arm64 | Python 3.13.7 | in ch22
+$ docker run -d --name load-forecast -p 8000:8000 -v "$PWD/forecasts.db:/data/forecasts.db:ro" load-forecast-api > /dev/null
+sleep 4
+curl -s localhost:8000/health; echo
+docker images load-forecast-api --format "{{.Repository}} {{.Size}}"
+{"last_run":"2025-12-30 23:00:00","hours":8760}
+load-forecast-api 239MB
+[exit 0]
+
+### 2026-11-22 00:52 | arm64 | Python 3.13.7 | in exercises/ch22
+$ ../../.venv/bin/python solution.py
+width per hour of the day  coverage 78.1%   average width 879 MW
+one width for all hours    coverage 79.9%   average width 930 MW
+Coverage by month: Feb 82%, Mar 72%, Apr 74%, May 93%, Jun 76%, Jul 84%, Aug 69%, Sep 69%, Oct 78%, Nov 80%, Dec 81%
+[exit 0]
+
+### 2026-12-03 18:13 | arm64 | Python 3.13.7 | in ch22
+$ docker build -t load-forecast-api .
+[+] Building 6.5s (11/11) FINISHED                                docker:colima
+ => [internal] load build definition from Dockerfile                       0.0s
+ => => transferring dockerfile: 423B                                       0.0s
+ => [internal] load metadata for docker.io/library/python:3.13-slim        1.5s
+ => [internal] load .dockerignore                                          0.0s
+ => => transferring context: 2B                                            0.0s
+ => [1/6] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f  1.9s
+ => => resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f  0.0s
+ => => sha256:cda0d73a344742ea41760acd07d884d384ede45b4 11.86MB / 11.86MB  0.6s
+ => => sha256:48fb00926fe468d83ca04ee6775f36350d17e0f32 30.20MB / 30.20MB  1.4s
+ => => sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb 1.27MB / 1.27MB  0.7s
+ => => sha256:5a68082d8c2a89d359aeceb86b41906db17bb84f454d9ea 246B / 246B  0.4s
+ => => extracting sha256:48fb00926fe468d83ca04ee6775f36350d17e0f328dfcb03  0.3s
+ => => extracting sha256:374d74f3f7088077af53ff5725d7942c1f65ebe6eeb72161  0.0s
+ => => extracting sha256:cda0d73a344742ea41760acd07d884d384ede45b49e9efc2  0.1s
+ => => extracting sha256:5a68082d8c2a89d359aeceb86b41906db17bb84f454d9ea6  0.0s
+ => [internal] load build context                                          0.0s
+ => => transferring context: 67B                                           0.0s
+ => [2/6] WORKDIR /app                                                     0.1s
+ => [3/6] COPY requirements-api.txt .                                      0.0s
+ => [4/6] RUN pip install --no-cache-dir -r requirements-api.txt           2.2s
+ => [5/6] COPY api.py .                                                    0.0s
+ => [6/6] RUN useradd --create-home app                                    0.1s
+ => exporting to image                                                     0.6s
+ => => exporting layers                                                    0.5s
+ => => exporting manifest sha256:f9449ddd94e1a1344040ae6fad31f528c023e4a1  0.0s
+ => => exporting config sha256:9176a689225f6063a6350043294335d0cddc4b0c6e  0.0s
+ => => exporting attestation manifest sha256:1c2ab3f9fdc7ab1c49dca63b18cb  0.0s
+ => => exporting manifest list sha256:44afdf0c7e83df7a25f5f32c3f78922f543  0.0s
+ => => naming to docker.io/library/load-forecast-api:latest                0.0s
+ => => unpacking to docker.io/library/load-forecast-api:latest             0.1s
+[exit 0]
+
+### 2026-12-03 18:13 | arm64 | Python 3.13.7 | in ch22
+$ docker run -d --name load-forecast -p 127.0.0.1:8000:8000 -v "$PWD/forecasts.db:/data/forecasts.db:ro" load-forecast-api > /dev/null
+sleep 4
+curl -s localhost:8000/health; echo
+docker exec load-forecast whoami
+docker images load-forecast-api --format "{{.Repository}} {{.Size}}"
+{"last_run":"2025-12-30 23:00:00","hours":8760}
+app
+load-forecast-api 239MB
+[exit 0]
+
+### 2026-12-03 18:13 | arm64 | Python 3.13.7 | in ch22
+$ docker rm -f load-forecast && docker rmi load-forecast-api
+load-forecast
+Untagged: load-forecast-api:latest
+Deleted: sha256:44afdf0c7e83df7a25f5f32c3f78922f54342729cf88aa0cd7d0ae0a12f3de84
+[exit 0]
+
+### 2026-12-05 02:35 | arm64 | Python 3.13.7 | in ch14
+$ ../.venv/bin/python experiments.py
+Temperature forecast made a day ahead, 2025: MAE 1.15 C
+
+Temperature of the next day   MAE in 2025
+  measured (Chapter 7)        282.8 MW
+  weather forecast            284.3 MW
+
+Model trained up to       MAE in 2025
+  end of 2020             298.5 MW
+  end of 2021             295.2 MW
+  end of 2022             287.1 MW
+  end of 2023             285.7 MW
+  end of 2024             284.3 MW
+
+Retraining      models  MAE in 2025  time
+  never              1     284.3 MW    13 s
+  every 28 days     14     282.7 MW    69 s
+  every 7 days      53     282.5 MW   229 s
+
+Load data late by   MAE in 2025
+   0 h               284.3 MW
+   1 h               297.7 MW
+   3 h               330.7 MW
+   6 h               403.3 MW
+  24 h               451.4 MW
+  48 h               528.5 MW
+  seasonal naive     556.1 MW
+[exit 0]
+

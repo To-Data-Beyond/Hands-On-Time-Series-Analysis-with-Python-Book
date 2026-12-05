@@ -1,0 +1,101 @@
+### ch06 | 2026-11-16 12:09 | arm64 | Python 3.13.7 | pandas 2.3.3 | statsmodels 0.15.0 | matplotlib 3.11.2
+--- cell 1: import pandas as pd
+        alpha=0.2  alpha=0.5  alpha=0.8
+y(t)        0.200      0.500      0.800
+y(t-1)      0.160      0.250      0.160
+y(t-2)      0.128      0.125      0.032
+y(t-3)      0.102      0.062      0.006
+y(t-4)      0.082      0.031      0.001
+--- cell 2: # Monthly average Brent oil price (USD per barrel)
+Forecast for every month of 2025: 74.74
+Last price of 2024: 73.86
+--- cell 3: from statsmodels.tsa.holtwinters import SimpleExpSmoothing
+Estimated alpha: 1.000
+MAE SES:   5.92
+MAE naive: 5.92
+--- cell 4: from statsmodels.tsa.holtwinters import Holt
+Holt           2493.0
+Holt damped    2458.0
+drift          1536.0
+dtype: float64
+--- cell 5: ax = co2.loc['1990':].plot(color='black')
+[figure fig-1.pdf]
+--- cell 6: retail = pd.read_csv('../data/retail_sales_monthly.csv', parse_dates=['date'],
+[figure fig-2.pdf]
+--- cell 7: from statsmodels.tsa.holtwinters import ExponentialSmoothing
+MAE additive:       5871
+MAE multiplicative: 2954
+MAE seasonal naive: 7353
+--- cell 8: ax = online['2020':].plot(color='black', label='actual')
+[figure fig-3.pdf]
+--- cell 9: from statsforecast import StatsForecast
+Chosen model: ETS(M,N,A)
+MAE AutoETS: 4307
+  unique_id         ds       AutoETS  AutoETS-lo-95  AutoETS-hi-95
+0    online 2024-01-01  95240.171875   86795.304688  103685.031250
+1    online 2024-02-01  88602.664062   79418.671875   97786.656250
+2    online 2024-03-01  99307.078125   88363.804688  110250.359375
+--- cell 10: from statsforecast.models import AutoTheta, SeasonalNaive
+AutoETS        MAE: 4307
+AutoTheta      MAE: 5196
+SeasonalNaive  MAE: 7353
+--- cell 11: # FreshRetailNet-50K: 90 days to train on and the 7 days that follow
+50000 series
+2024-03-28 to 2024-06-25 | test: 2024-06-26 to 2024-07-02
+--- cell 12: some = train_df['unique_id'].drop_duplicates().sample(3, random_state=1)
+[figure fig-4.pdf]
+--- cell 13: import time
+Forecast 50000 series in 178 seconds
+--- cell 14: from functools import partial
+metric           mae   mase    wape
+AutoETS        0.436  0.971  36.570
+AutoTheta      0.426  0.951  35.695
+Ensemble       0.426  0.950  35.704
+SeasonalNaive  0.499  1.123  41.831
+Naive          0.512  1.164  42.885
+--- cell 15: # Which model wins in how many series? The MAE of each model in each series:
+AutoTheta        12486
+Naive            12402
+AutoETS          12199
+SeasonalNaive     9888
+Ensemble          3025
+Name: count, dtype: int64
+--- cell 16: from statsforecast.models import MSTL
+MSTL              MAE: 357.8 MW
+ETS24             MAE: 779.0 MW
+SeasonalNaiveDay  MAE: 541.2 MW
+
+### 2026-11-16 12:10 | arm64 | Python 3.13.7 | in exercises/ch06
+$ ../../.venv/bin/python solution.py
+Average MASE over the eight categories:
+AutoETS          1.070
+AutoARIMA        1.137
+SeasonalNaive    1.305
+AutoTheta        1.471
+dtype: float64
+
+MASE per category:
+                      AutoETS  AutoTheta  AutoARIMA  SeasonalNaive
+unique_id                                                         
+building_materials       0.93       1.11       1.35           0.89
+clothing                 0.67       1.64       0.72           0.75
+food_beverage_stores     1.35       0.58       1.09           1.07
+gasoline_stations        0.47       0.30       0.42           0.85
+general_merchandise      1.75       2.22       2.32           1.22
+health_personal_care     0.98       1.49       1.33           2.76
+motor_vehicles           0.71       0.97       0.67           0.85
+nonstore_online          1.71       3.44       1.19           2.05
+
+Best model per category:
+unique_id
+building_materials      SeasonalNaive
+clothing                      AutoETS
+food_beverage_stores        AutoTheta
+gasoline_stations           AutoTheta
+general_merchandise     SeasonalNaive
+health_personal_care          AutoETS
+motor_vehicles              AutoARIMA
+nonstore_online             AutoARIMA
+dtype: object
+[exit 0]
+

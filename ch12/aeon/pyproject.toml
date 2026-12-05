@@ -1,0 +1,7 @@
+# A separate environment for aeon (Chapter 12).
+# aeon 1.6.0 pins numba < 0.64, which needs older numpy and scipy than the book's environment.
+[project]
+name = "ch20-aeon"
+version = "0.1.0"
+requires-python = "==3.13.*"
+dependencies = ["aeon==1.6.0", "pandas>=2.3,<3", "scikit-learn"]
