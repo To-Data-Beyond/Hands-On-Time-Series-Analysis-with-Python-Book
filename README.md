@@ -1,4 +1,4 @@
-# Hands-on Time Series Analysis and Forecasting (2nd Edition): code
+# Hands-on Time Series Analysis and Forecasting Book (2nd Edition)
 
 *A Practical Guide from Classical Models to Deep Learning and Generative AI, with Industry Projects* · by Youssef Hosni
 (To Data & Beyond)
