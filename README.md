@@ -9,6 +9,8 @@
   <img src="assets/back-cover.jpg" alt="Back cover of Hands-on Time Series Analysis and Forecasting, 2nd Edition" width="45%">
 </p>
 
+> **More at [To Data & Beyond](https://todatabeyond.com)**: [articles](https://todatabeyond.com/blog), [books](https://todatabeyond.com/books) and [courses](https://todatabeyond.com/courses) on AI, LLMs and data science from the author of this repository. This book has its own page there: [Hands-on Time Series Analysis and Forecasting](https://todatabeyond.com/books/hands-on-time-series-analysis-and-forecasting).
+
 Time series data is one of the most common data types in the industry, and you will probably be working with it in
 your career. This repository has every notebook, script and dataset of the book, one folder per chapter. Every listing
 in the book was run before it was printed; `outputs/` holds those runs, so you can compare yours against them.
